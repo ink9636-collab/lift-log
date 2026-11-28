@@ -14,9 +14,9 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="핏로그">
-<link rel="apple-touch-icon" sizes="180x180" href="./assets/app-icon-180.png">
-<link rel="apple-touch-icon" sizes="512x512" href="./assets/app-icon.png">
-<link rel="icon" type="image/png" href="./assets/app-icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./assets/app-icon-180.png?v=37">
+<link rel="apple-touch-icon" sizes="512x512" href="./assets/app-icon.png?v=37">
+<link rel="icon" type="image/png" href="./assets/fitlog-logo.png?v=37">
 <style>
 /* ── tokens · light (기본) ─────────────────────────────── */
 :root{
@@ -1254,7 +1254,7 @@ html[data-theme="light"] .fab{background:#12181b;color:#f2fff8}
 </defs></svg>
 <div class="app" id="app">
   <header class="topbar" id="topbar">
-    <img class="logo" src="./assets/app-icon.png" alt="" aria-hidden="true">
+    <img class="logo" src="./assets/fitlog-logo.png?v=37" alt="" aria-hidden="true">
     <div class="brand">
       <h1>핏로그</h1>
       <p id="hdrSub">운동 기록</p>
@@ -3187,7 +3187,7 @@ function normalHeaderHTML(){
     ? '<div class="hdr-badge live"><span class="pulse"></span><span id="hdrTimer">' + fmtClock(sessionElapsed(S.active)) + '</span></div>'
     : '<div class="hdr-badge">이번 주 ' + weeklyFreq() + '회</div>';
   var sub = live ? (routineName(S.active.routine) + ' 진행 중') : fmtDateLong(todayISO());
-  return '<img class="logo" src="./assets/app-icon.png" alt="" aria-hidden="true">' +
+  return '<img class="logo" src="./assets/fitlog-logo.png?v=37" alt="" aria-hidden="true">' +
     '<div class="brand"><h1>핏로그</h1><p>' + esc(sub) + '</p></div>' +
     badge +
     '<button class="ico-btn" data-act="settings" aria-label="설정">' +
