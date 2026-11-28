@@ -4391,7 +4391,7 @@ function quickWeightHTML(date){
       foot = '<span>직전 ' + fmtDate(prev.date) + ' ' + fmtW(prev.kg) + 'kg</span>';
     }
   } else {
-    foot = '<span>첫 체중 기록이에요</span>';
+    foot = wt != null ? '<span>이전 기록이 없어요</span>' : '<span>첫 체중 기록이에요</span>';
   }
   var h = '<div class="wt-quick rise" data-wq-date="' + date + '">' +
     '<div class="wq-top"><b>' + (isToday ? '오늘 체중' : fmtDate(date) + ' 체중') + '</b>' +
