@@ -4844,8 +4844,8 @@ var F3P = (function(){
   var G = FIG3.G, P = {};
   P.bench = {
     hip:[196,104], spine:187, tl:50, sw:13.5, shOff:5, hipOff:5,
-    armB:{a:[-96,-88], side:1},
-    armA:{a:[-86,-80], side:-1, off:[4,-14]},
+    armB:{a:[-80,-88], side:1},
+    armA:{a:[-72,-80], side:-1, off:[4,-13]},
     legB:{a:[62,90,20], side:1, len:34, sl:31},
     legA:{a:[62,90,20], side:-1, off:[0,-6], len:34, sl:31},
     mu:'chest', shadow:[168,168,90,5],
@@ -4982,18 +4982,19 @@ var F3P = (function(){
     gf:function(J){ var y=J.chest.y-6; return G.bar(84,y,222,y)+G.plate(90,y,0,40,9)+G.plate(216,y,0,40,9); }
   };
   P['leg-press'] = {
-    hip:[178,120], spine:-152, tl:48, shOff:6, hipOff:6,
-    armB:{a:[10,26], side:1, len:22, fl:18}, armA:{a:[6,22], side:-1, off:[0,-4], len:22, fl:18},
-    legB:{a:[-24,-8,-40], side:1, len:38, sl:36}, legA:{a:[-30,-12,-44], side:-1, off:[0,-5], len:38, sl:36},
+    hip:[176,116], spine:-148, tl:48, shOff:6, hipOff:6,
+    armB:{a:[16,30], side:1, len:22, fl:18}, armA:{a:[12,26], side:-1, off:[0,-4], len:22, fl:18},
+    legB:{a:[-8,-16,-30], side:1, len:38, sl:34}, legA:{a:[-4,-12,-30], side:-1, off:[0,-5], len:38, sl:34},
     mu:'legs', shadow:[176,168,76,5],
-    gb:G.seat(152,126,190,126)+G.bench(136,88,158,114,14)+G.post(96,124,166,6),
+    gb:G.seat(150,122,188,122)+G.bench(138,84,164,110,14)+G.post(96,120,166,6)+G.post(246,60,166,5),
     gf:function(J){
       var t=J.toB, a=J.anB, d=Math.atan2(t.y-a.y,t.x-a.x)*180/Math.PI;
-      var px2=t.x+6, py2=t.y+6;
-      return '<g transform="translate('+Math.round(px2)+' '+Math.round(py2)+') rotate('+Math.round(d+90)+')">'+
-        '<rect x="-26" y="-45" width="9" height="52" rx="4" fill="'+'url(#f3Eq2)'+'"/>'+
-        '<rect x="-26" y="-4" width="9" height="52" rx="4" fill="'+'url(#f3Eq2)'+'"/>'+
-        '</g>'+G.bar(t.x-2,t.y-10,t.x+2,t.y+10,5);
+      var cx2=t.x+7, cy2=t.y+2;
+      return '<g transform="translate('+Math.round(cx2)+' '+Math.round(cy2)+') rotate('+Math.round(d)+')">'+
+        '<rect x="-4" y="-34" width="10" height="68" rx="5" fill="url(#f3Eq2)"/>'+
+        '<rect x="8" y="-24" width="7" height="20" rx="3.5" fill="url(#f3Eq2)"/>'+
+        '<rect x="8" y="4" width="7" height="20" rx="3.5" fill="url(#f3Eq2)"/>'+
+        '</g>';
     }
   };
   P.rdl = {
