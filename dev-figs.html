@@ -35,7 +35,7 @@
 </style></head>
 <body>
 <div id="wrap"><div id="status">loading…</div><div id="grid"></div></div>
-<iframe id="fr" src="index.html"></iframe>
+<iframe id="fr"></iframe>
 <script>
 (function(){
   var q = new URLSearchParams(location.search);
@@ -44,6 +44,7 @@
   var grid = document.getElementById('grid');
   grid.style.gridTemplateColumns = 'repeat('+cols+',1fr)';
   var fr = document.getElementById('fr');
+  fr.src = 'index.html?v=' + Date.now();
   fr.addEventListener('load', function(){
     setTimeout(function(){
       var data;
