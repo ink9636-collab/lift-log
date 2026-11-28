@@ -1578,7 +1578,8 @@ html[data-theme="light"] .logo{ filter:none; }
 .tab.on::before{
   content:""; position:absolute; inset:0; border-radius:999px; background:var(--chip-on);
 }
-.tab svg, .tab span{ position:relative; z-index:1; }
+.tab svg, .tab span, .tab .nd, .tab::before{ position:relative; z-index:1; pointer-events:none !important; }
+.tabbar{ z-index:95 !important; }
 .tab svg{ width:20px; height:20px; flex:none; transform:none; }
 .tab span{ font-size:12.5px; font-weight:750; letter-spacing:0; line-height:1.2; white-space:nowrap; }
 .tab.on{ color:var(--accent); transform:none; }
@@ -6986,7 +6987,22 @@ function onAction(el){
   }
 }
 
+var _lastTouchActAt = 0, _tx = 0, _ty = 0;
+document.addEventListener('touchstart', function(ev){
+  if (ev.touches && ev.touches[0]) { _tx = ev.touches[0].clientX; _ty = ev.touches[0].clientY; }
+}, { passive: true });
+document.addEventListener('touchend', function(ev){
+  var t = ev.changedTouches && ev.changedTouches[0];
+  if (!t) return;
+  if (Math.abs(t.clientX - _tx) > 12 || Math.abs(t.clientY - _ty) > 12) return;
+  var el = ev.target && ev.target.closest ? ev.target.closest('[data-act]') : null;
+  if (!el || !el.classList || !el.classList.contains('tab')) return;
+  _lastTouchActAt = Date.now();
+  ev.preventDefault();
+  onAction(el);
+}, { passive: false });
 document.addEventListener('click', function(ev){
+  if (Date.now() - _lastTouchActAt < 400) return;
   var el = ev.target && ev.target.closest ? ev.target.closest('[data-act]') : null;
   if (!el) return;
   ev.preventDefault();
