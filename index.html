@@ -1693,8 +1693,8 @@ button, [data-act]{ cursor:pointer; }
 .wq-top > span.off{ color:var(--warm); }
 .wq-row{ display:flex; align-items:center; gap:6px; margin-top:9px; }
 .wq-step{ flex:none; width:44px; height:44px; border-radius:13px; background:var(--surface);
-  color:var(--txt-2); font-size:19px; font-weight:850; display:grid; place-items:center;
-  font-variant-numeric:tabular-nums; }
+  color:var(--txt-2); font-size:12.5px; font-weight:900; display:grid; place-items:center;
+  font-variant-numeric:tabular-nums; letter-spacing:-.3px; }
 .wq-step:active{ transform:scale(.96); }
 .wq-field{ flex:1; min-width:0; display:flex; align-items:center; gap:3px; height:44px;
   padding:0 11px; border-radius:13px; background:var(--surface); }
@@ -4388,7 +4388,7 @@ function quickWeightHTML(date){
           : ' · <b class="' + (d < 0 ? 'good' : 'bad') + '">' + (d < 0 ? '−' : '+') + fmtW(Math.abs(d)) + 'kg</b>') +
         '</span>';
     } else {
-      foot = '<span>직전 ' + fmtDate(prev.date) + ' ' + fmtW(prev.kg) + 'kg · <b>기록 전</b></span>';
+      foot = '<span>직전 ' + fmtDate(prev.date) + ' ' + fmtW(prev.kg) + 'kg</span>';
     }
   } else {
     foot = '<span>첫 체중 기록이에요</span>';
@@ -4398,11 +4398,11 @@ function quickWeightHTML(date){
       '<span' + (wt == null ? ' class="off"' : '') + '>' +
         (wt != null ? '기록됨' : '아직 기록 전') + ' · 목표 ' + fmtW(g.weight) + 'kg</span></div>' +
     '<div class="wq-row">' +
-      '<button class="wq-step" data-act="wt-step" data-v="-0.1" data-d="' + date + '" aria-label="0.1kg 줄이기">−</button>' +
+      '<button class="wq-step" data-act="wt-step" data-v="-0.1" data-d="' + date + '" aria-label="0.1kg 줄이기">−0.1</button>' +
       '<div class="wq-field">' +
         '<input type="text" id="qWeight" inputmode="decimal" autocomplete="off" placeholder="예: ' + fmtW(base) + '" value="' + fmtW(base) + '" aria-label="' + (isToday ? '오늘' : fmtDate(date)) + ' 체중(kg)">' +
         '<span>kg</span></div>' +
-      '<button class="wq-step" data-act="wt-step" data-v="0.1" data-d="' + date + '" aria-label="0.1kg 늘리기">＋</button>' +
+      '<button class="wq-step" data-act="wt-step" data-v="0.1" data-d="' + date + '" aria-label="0.1kg 늘리기">+0.1</button>' +
       '<button class="wq-save" data-act="wt-save" data-d="' + date + '">' + (wt != null ? '수정' : '기록') + '</button>' +
     '</div>' +
     '<div class="wq-foot">' + foot +
@@ -5587,22 +5587,26 @@ function weightChartHTML(){
     var i = Math.round((parseISO(w.date).getTime() - parseISO(from).getTime()) / 86400000);
     return { date: w.date, kg: +w.kg, i: clamp(i, 0, 13) };
   });
-  var vals = pts.map(function(p){ return p.kg; });
-  vals.push(g.weight);
-  var mn = Math.min.apply(null, vals), mx = Math.max.apply(null, vals);
-  var span = Math.max(1.2, mx - mn);
-  var lo = mn - span * 0.28, hi = mx + span * 0.28;
+  /* 세로축은 기록된 체중 기준(변화가 보이게). 목표가 범위 밖이면 바닥에 고정해 보여 준다 */
+  var dmn = Math.min.apply(null, pts.map(function(p){ return p.kg; }));
+  var dmx = Math.max.apply(null, pts.map(function(p){ return p.kg; }));
+  var dspan = Math.max(0.8, dmx - dmn);
+  var lo = dmn - dspan * 0.5, hi = dmx + dspan * 0.5;
   var X = function(i){ return L + (i / 13) * (W - L - R); };
   var Y = function(v){ return T + (1 - (v - lo) / (hi - lo)) * (H - T - B); };
+  var lastKg = pts[pts.length - 1].kg;
+  var out = g.weight < lo ? -1 : (g.weight > hi ? 1 : 0);
+  var gy = out === 0 ? Y(g.weight) : (out < 0 ? H - B : T);
+  var goalLbl = '목표 ' + fmtW(g.weight) + 'kg' +
+    (out < 0 ? ' · ' + fmtW(Math.max(0, lastKg - g.weight)) + 'kg 남음' : '');
   var h = '<svg class="chart" viewBox="0 0 320 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="최근 14일 체중 추이">';
   [0, 0.5, 1].forEach(function(f){
     var yy = T + f * (H - T - B);
     h += '<line class="ch-grid" x1="' + L + '" y1="' + yy.toFixed(1) + '" x2="' + (W - R) + '" y2="' + yy.toFixed(1) + '"/>';
     h += '<text class="ch-axis" x="' + (L - 6) + '" y="' + (yy + 3).toFixed(1) + '" text-anchor="end">' + (hi - f * (hi - lo)).toFixed(1) + '</text>';
   });
-  var gy = Y(g.weight);
   h += '<line class="wt-goal" x1="' + L + '" y1="' + gy.toFixed(1) + '" x2="' + (W - R) + '" y2="' + gy.toFixed(1) + '"/>';
-  h += '<text class="wt-goal-t" x="' + (W - R) + '" y="' + (gy - 5).toFixed(1) + '" text-anchor="end">목표 ' + fmtW(g.weight) + 'kg</text>';
+  h += '<text class="wt-goal-t" x="' + (W - R) + '" y="' + (out > 0 ? gy + 12 : gy - 5).toFixed(1) + '" text-anchor="end">' + goalLbl + '</text>';
   if (pts.length === 1) {
     h += '<line class="wt-solo" x1="' + L + '" y1="' + Y(pts[0].kg).toFixed(1) + '" x2="' + (W - R) + '" y2="' + Y(pts[0].kg).toFixed(1) + '"/>';
   }
