@@ -3809,6 +3809,7 @@ function render(){
   paintTabs();
   tickClock();
   scrollActivePill();
+  } catch(err){ try{ toast("화면 오류: " + (err && err.message ? err.message : err)); }catch(e){} }
 }
 function renderExtras(list){
   var fab = document.getElementById('fab'), mini = document.getElementById('mini');
