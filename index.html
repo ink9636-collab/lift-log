@@ -6161,7 +6161,6 @@ function cloudApply(d, at){
     cloud.note = '클라우드에서 받아왔어요';
     try { localStorage.setItem(LS_KEY, JSON.stringify(S)); } catch(e){}
     render();
-    toast('☁️ 클라우드 기록을 받아왔어요');
   } finally {
     cloud.applying = false;
   }
