@@ -2839,7 +2839,7 @@ function openFutsalSheet(){
   var h = sheetHead('풋살 일정', '날짜와 시간을 골라 등록하면 컨디션·회복 안내에 반영됩니다');
   h += '<div class="sheet-body" style="flex:1;min-height:0">';
   h += '<div class="fut-form">' +
-    '<label>날짜<input type="date" id="futDate" value="' + futDefaultDate() + '"></label>' +
+    '<label>날짜<input type="date" id="futDate" value="' + futDefaultDate() + '" min="' + todayISO() + '"></label>' +
     '<label>시간<input type="time" id="futTime" value="' + defTime + '" step="600"></label>' +
   '</div>';
   h += '<button class="fut-save" data-act="fut-add">이 일정으로 등록</button>';
@@ -2863,7 +2863,8 @@ function submitFutPlan(){
   var dEl = document.getElementById('futDate'), tEl = document.getElementById('futTime');
   var date = dEl ? dEl.value : '';
   var time = tEl ? tEl.value : '';
-  if (!date) { toast('날짜를 먼저 골라 주세요'); return; }
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(date)) || isNaN(parseISO(date).getTime())) { toast('날짜를 다시 골라 주세요'); return; }
+  if (date < todayISO()) { toast('지난 날짜는 등록할 수 없어요'); return; }
   if (!/^\d{2}:\d{2}$/.test(time)) time = '20:00';
   var replaced = addFutPlan(date, time);
   save(); renderKeep(); openFutsalSheet();
