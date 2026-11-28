@@ -1556,13 +1556,14 @@ html[data-theme="light"] .logo{ filter:none; }
 .bal-tip{ border:0; }
 .fb li .k{ background:var(--surface-3); }
 
-/* ── 하단 플로팅 알약 탭바 (iOS 15 프로 홈 인디케이터 위) ─────────── */
+/* ── 하단 고정 솔리드 탭바 (바닥 밀착 · 공백/터치 씹힘 없음) ───────── */
 .tabbar{
-  position:absolute; left:14px; right:14px; bottom:var(--pill-bottom);
-  height:60px; min-height:0; display:grid; grid-template-columns:repeat(4,1fr); gap:2px;
-  padding:6px; border-radius:999px; border:1px solid var(--pill-border);
-  background:var(--pill-bg);
-  box-shadow:var(--pill-shadow);  backdrop-filter:blur(20px) saturate(1.6); -webkit-backdrop-filter:blur(20px) saturate(1.6);
+  position:relative; flex:0 0 auto; left:auto; right:auto; bottom:auto;
+  height:auto; min-height:60px; display:grid; grid-template-columns:repeat(4,1fr); gap:2px;
+  padding:8px 10px max(14px, env(safe-area-inset-bottom));
+  border-radius:0; border:0; border-top:1px solid var(--line);
+  background:var(--bg);
+  box-shadow:none; backdrop-filter:none; -webkit-backdrop-filter:none;
   z-index:60; touch-action:manipulation;
 }
 .tab{
@@ -1591,12 +1592,12 @@ html[data-theme="light"] .logo{ filter:none; }
 @media (prefers-color-scheme: dark){ .fab{ background:var(--accent); color:#fff; } }
 html[data-theme="dark"] .fab{ background:var(--accent); color:#fff; }
 html[data-theme="light"] .fab{ background:var(--txt); color:var(--bg); }
-.mini{ bottom:calc(var(--pill-bottom) + 70px); }
-.toast{ bottom:calc(var(--pill-bottom) + 152px); }
+.mini{ bottom:calc(68px + env(safe-area-inset-bottom)); backdrop-filter:none; -webkit-backdrop-filter:none; background:var(--surface); }
+.toast{ bottom:calc(140px + env(safe-area-inset-bottom)); }
 
 /* ── 휴식 도크: 홈 인디케이터 위로 띄우고 항상 눌리게 ───────────────── */
 .dock{
-  bottom:var(--pill-bottom); z-index:80; border-radius:26px;
+  bottom:calc(12px + env(safe-area-inset-bottom)); z-index:80; border-radius:26px; backdrop-filter:none; -webkit-backdrop-filter:none; background:var(--surface);
   touch-action:manipulation; cursor:pointer;
 }
 .dock .dock-btn, .dock .dock-cta, .dock .dock-timer{ touch-action:manipulation; }
@@ -7078,12 +7079,12 @@ document.addEventListener('visibilitychange', function(){
   S = loadState();
   applyTheme();
   try {
-    if (!localStorage.getItem("liftlog.v401.cleanActive")) {
+    if (!localStorage.getItem("liftlog.v402.cleanActive")) {
       if (S.active && !sessionTotals(S.active).done) {
         S.active = null;
         S.sync = { at: Date.now(), by: cloudClientId() };
       }
-      localStorage.setItem("liftlog.v401.cleanActive", "1");
+      localStorage.setItem("liftlog.v402.cleanActive", "1");
     }
   } catch(e){}
   if (hadLegacySeed) { S.sync = { at: Date.now(), by: cloudClientId() }; saveLocal(); }
