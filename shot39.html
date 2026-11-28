@@ -1,8 +1,17 @@
 <!doctype html>
 <html><head><meta charset="utf-8"><title>fitlog 390x844</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<style>html,body{margin:0;padding:0;background:#c8d2cd}
-iframe{display:block;width:390px;height:844px;border:0;background:#fff}</style></head>
+<style>html,body{margin:0;padding:0;background:#c8d2cd;overflow:hidden}
+#wrap{width:390px;height:844px;overflow:hidden;position:relative}
+iframe{display:block;width:390px;height:844px;border:0;background:#fff;position:absolute;left:0}</style></head>
 <body>
-<iframe id="f" src="./index.html?v=39b"></iframe>
+<div id="wrap"><iframe id="f" src="./index.html?v=39b"></iframe></div>
+<script>
+/* 검증용: ?off=600 이면 앱을 그만큼 위로 올려 아래쪽 섹션을 390폭으로 확인 */
+var q = new URLSearchParams(location.search);
+var off = +(q.get('off') || 0);
+var fr = document.getElementById('f');
+if (off > 0) fr.style.height = '1700px';
+fr.style.top = (-off) + 'px';
+</script>
 </body></html>

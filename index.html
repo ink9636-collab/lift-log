@@ -3050,11 +3050,7 @@ function fatigueMap(){
     if (d < 0 || d > 6) return;
     var decay = fatigueDecay(d);
     if (decay <= 0) return;
-    if (s.kind === 'futsal') {
-      o.legs += 34 * decay;
-      o.core += 10 * decay;
-      return;
-    }
+    if (s.kind === 'futsal') return;   /* 풋살은 아래에서 날짜별로 한 번만 반영 */
     /* 한 세션의 같은 부위 세트를 모아 상한을 두고, 시간이 지난 만큼 회복시킨다 */
     var byPart = {};
     s.entries.forEach(function(e){
@@ -3066,6 +3062,23 @@ function fatigueMap(){
       var f = Math.min(FATIGUE_SESSION_CAP, byPart[pid] * FATIGUE_PER_SET);
       o[pid] += f * decay;
     });
+  });
+  /* 풋살 — 기록이든 지난 일정이든 하루 1회로만 하체·코어 피로에 반영 */
+  var futDays = {};
+  S.sessions.forEach(function(s){
+    if (s.kind !== 'futsal') return;
+    var d = daysAgo(s.date);
+    if (d >= 0 && d <= 6) futDays[d] = 1;
+  });
+  (S.futsal || []).forEach(function(p){
+    if (!p || !p.date || !futDone(p)) return;
+    var d = daysAgo(p.date);
+    if (d >= 0 && d <= 6) futDays[d] = 1;
+  });
+  Object.keys(futDays).forEach(function(k){
+    var dec = fatigueDecay(+k);
+    o.legs += 34 * dec;
+    o.core += 10 * dec;
   });
   PARTS.forEach(function(p){ o[p.id] = Math.round(clamp(o[p.id], 0, 100) * 10) / 10; });
   return o;
@@ -3289,6 +3302,8 @@ function applyTheme(){
 }
 function setTheme(t){
   S.prefs.theme = t;
+  /* v3.9 · 화면 밝기도 동기화 대상 — 저장 리비전을 지금으로 찍어 클라우드가 덮어쓰지 않게 */
+  if (!cloud.applying) S.sync = { at: Date.now(), by: cloudClientId() };
   save(); applyTheme();
   if (sheetOpen) openSettings();
   toast(t === 'auto' ? '아이폰 설정을 따라갑니다' : (t === 'light' ? '라이트 모드로 고정' : '다크 모드로 고정'));
@@ -5605,6 +5620,7 @@ function cloudApply(d, at){
     var merged = cloudMerge(inc, S, true);
     merged.sync = { at: at, by: String(d.by || '') };
     S = merged;
+    applyTheme();   /* v3.9 · 클라우드에서 받아온 prefs.theme 즉시 반영 */
     var clean = cloudClean(S);
     cloud.hash = JSON.stringify(clean) + '|' + at;
     cloud.lastAt = at;
@@ -5636,7 +5652,7 @@ function cloudPull(){
       merged.sync = { at: Math.max(localAt, Date.now()), by: cloudClientId() };
       S = merged;
       cloud.applying = true;
-      try { try { localStorage.setItem(LS_KEY, JSON.stringify(S)); } catch(e){} render(); }
+      try { try { localStorage.setItem(LS_KEY, JSON.stringify(S)); } catch(e){} applyTheme(); render(); }
       finally { cloud.applying = false; }
     }
     return cloudPush(true);
@@ -5699,6 +5715,10 @@ function cloudMerge(base, other, keepOtherActive){
   out.weights = cloudWeights(out.weights, o.weights);
   out.customExercises = cloudUnion(out.customExercises, o.customExercises, function(a, b){ return String(a.id) < String(b.id) ? -1 : 1; });
   out.setup = Object.assign({}, o.setup || {}, out.setup || {});
+  /* v3.9 · prefs(특히 화면 밝기)는 지금 이 기기 설정을 우선 — 클라우드가 덮어쓰지 않게 */
+  out.prefs = Object.assign({}, o.prefs || {}, out.prefs || {}, (S && S.prefs) || {});
+  if (['auto','light','dark'].indexOf(out.prefs.theme) < 0) out.prefs.theme = 'auto';
+  if (!out.prefs.rest) out.prefs.rest = 120;
   out.active = keepOtherActive ? (o.active || out.active) : (out.active || o.active);
   return out;
 }
