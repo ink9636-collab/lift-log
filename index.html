@@ -4991,7 +4991,7 @@ var F3P = (function(){
     gf:function(J){
       var t=J.toB, a=J.anB, d=Math.atan2(t.y-a.y,t.x-a.x)*180/Math.PI;
       var px2=t.x+6, py2=t.y+6;
-      return '<g transform="translate('+N(px2)+' '+N(py2)+') rotate('+N(d+90)+')">'+
+      return '<g transform="translate('+Math.round(px2)+' '+Math.round(py2)+') rotate('+Math.round(d+90)+')">'+
         '<rect x="-26" y="-45" width="9" height="52" rx="4" fill="'+'url(#f3Eq2)'+'"/>'+
         '<rect x="-26" y="-4" width="9" height="52" rx="4" fill="'+'url(#f3Eq2)'+'"/>'+
         '</g>'+G.bar(t.x-2,t.y-10,t.x+2,t.y+10,5);
