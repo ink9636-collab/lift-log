@@ -847,7 +847,7 @@ svg{display:block}
 .xcard:last-child{border-bottom:0}
 .xc-hit{flex:1;display:flex;align-items:center;gap:12px;min-width:0;text-align:left;padding:2px 0}
 .xc-hit:active{opacity:.72}
-.xthumb{flex:none;width:56px;height:56px;border-radius:17px;background:var(--surface-2);border:1px solid var(--line);display:grid;place-items:center}
+.xthumb{flex:none;width:56px;height:56px;border-radius:17px;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center}
 .xmain{flex:1;min-width:0}
 .xmain b{display:block;font-size:13.5px;font-weight:800;letter-spacing:-.35px;color:var(--txt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .xmeta{display:block;margin-top:3px;font-size:10.5px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -862,8 +862,8 @@ svg{display:block}
 /* 근육 지도 썸네일 */
 .mmap{width:36px;height:48px;overflow:visible}
 .mmap .base{fill:var(--fig-eq);stroke:none}
-.mmap .hi{fill:var(--fig-mu)}
-.mmap .hs{stroke:var(--fig-mu);stroke-width:4;stroke-linecap:round;fill:none}
+.mmap .hi{fill:var(--accent-fill);opacity:.9}
+.mmap .hs{stroke:var(--accent-fill);stroke-width:4;stroke-linecap:round;fill:none}
 
 /* 하단 플로팅 · 미니 바 */
 .fab{position:absolute;right:16px;bottom:calc(var(--tab-h) + 86px + env(safe-area-inset-bottom));z-index:60;
@@ -883,7 +883,7 @@ html[data-theme="light"] .fab{background:#12181b;color:#f2fff8}
   backdrop-filter:blur(22px) saturate(1.2);-webkit-backdrop-filter:blur(22px) saturate(1.2);
   box-shadow:0 18px 40px -22px rgba(0,0,0,.45)}
 .mini .hit{flex:1;display:flex;align-items:center;gap:10px;min-width:0;text-align:left}
-.mini .mthumb{flex:none;width:38px;height:38px;border-radius:50%;background:var(--surface-2);display:grid;place-items:center;overflow:hidden}
+.mini .mthumb{flex:none;width:38px;height:38px;border-radius:50%;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;overflow:hidden}
 .mini .mthumb .mmap{width:21px;height:29px}
 .mini .mtxt{flex:1;min-width:0}
 .mini b{display:block;font-size:12.5px;font-weight:850;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
