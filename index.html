@@ -2,242 +2,273 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>핏로그 · 운동 기록</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>핏로그 v4.0 · 운동 기록</title>
 <meta name="description" content="성원 님 개인용 운동 기록 앱 핏로그 — 웨이트·풋살 기록 · 세트 유형 · 휴식 타이머 · 종목 도감 · 주간 분석">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#eef2f0" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#06090a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0d10" media="(prefers-color-scheme: dark)">
 <!-- PWA / 홈 화면 추가용 -->
 <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22%ED%95%8F%EB%A1%9C%EA%B7%B8%22%2C%22short_name%22%3A%22%ED%95%8F%EB%A1%9C%EA%B7%B8%22%2C%22display%22%3A%22standalone%22%2C%22orientation%22%3A%22portrait%22%2C%22start_url%22%3A%22.%2F%22%2C%22background_color%22%3A%22%23080b0c%22%2C%22theme_color%22%3A%22%23080b0c%22%7D">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="핏로그">
-<link rel="apple-touch-icon" sizes="180x180" href="./assets/app-icon-180.png?v=39">
-<link rel="apple-touch-icon" sizes="512x512" href="./assets/app-icon.png?v=39">
-<link rel="icon" type="image/png" href="./assets/fitlog-logo.png?v=39">
+<link rel="apple-touch-icon" sizes="180x180" href="./assets/app-icon-180.png?v=40">
+<link rel="apple-touch-icon" sizes="512x512" href="./assets/app-icon.png?v=40">
+<link rel="icon" type="image/png" href="./assets/fitlog-logo.png?v=40">
 <style>
 /* ── tokens · light (기본) ─────────────────────────────── */
 :root{
   color-scheme:light;
-  --bg:#eef2f0;
-  --bg-solid:#eef2f0;
+  /* v4.0 · 순백 배경 · 플랫 쿨그레이 카드 · 로얄 블루 포인트 */
+  --bg:#ffffff;
+  --bg-solid:#ffffff;
   --surface:#ffffff;
-  --surface-2:#f6f9f7;
-  --surface-3:#ecf1ee;
-  --line:rgba(14,32,26,.09);
-  --line-2:rgba(14,32,26,.16);
-  --txt:#0b1512;
-  --txt-2:#33443e;
-  --muted:#55665f;
-  --dim:#71837a;
-  --accent:#4d8c1c;
-  --accent-ink:#365f12;
-  --accent-fill:#a8e058;
-  --accent-soft:rgba(122,186,52,.14);
-  --accent-line:rgba(122,186,52,.42);
-  --on-accent:#0e1705;
-  --mint:#0f7f6b;
-  --mint-soft:rgba(20,160,140,.12);
-  --warm:#a9700c; --warm-fill:#f2b13c; --warm-soft:rgba(242,177,60,.2);
-  --drop:#5b3fc4; --drop-fill:#8b6cf0; --drop-soft:rgba(139,108,240,.14);
-  --fail:#c33a24; --fail-fill:#f06a52; --fail-soft:rgba(240,106,82,.15);
-  --cta:linear-gradient(135deg,#131f19 0%,#25352d 100%);
-  --cta-fg:#f5fff9;
-  --cta-shadow:0 20px 36px -20px rgba(10,30,22,.55);
-  --glow-1:rgba(140,200,60,.18);
-  --glow-2:rgba(30,170,150,.12);
-  --shadow-lg:0 26px 64px -34px rgba(12,30,24,.5);
-  --shadow-md:0 14px 34px -26px rgba(12,30,24,.5);
-  --shadow-sm:0 1px 2px rgba(12,30,24,.05);
-  --card-grad:linear-gradient(180deg,#ffffff 0%,#fbfdfc 100%);
-  --rest-grad:linear-gradient(135deg,rgba(168,224,88,.26) 0%,rgba(30,170,150,.12) 100%);
-  --dock-bg:rgba(255,255,255,.9);
-  --dock-border:rgba(14,32,26,.1);
+  --surface-2:#f4f5f7;
+  --surface-3:#eceef1;
+  --line:rgba(17,24,39,.06);
+  --line-2:rgba(17,24,39,.11);
+  --txt:#111827;
+  --txt-2:#374151;
+  --muted:#6b7280;
+  --dim:#9ca3af;
+  --accent:#2563eb;
+  --accent-ink:#1d4ed8;
+  --accent-fill:#2563eb;
+  --accent-soft:rgba(37,99,235,.08);
+  --accent-line:rgba(37,99,235,.26);
+  --on-accent:#ffffff;
+  --mint:#10b981;
+  --mint-soft:rgba(16,185,129,.10);
+  --warm:#d97706; --warm-fill:#f59e0b; --warm-soft:rgba(245,158,11,.14);
+  --drop:#7c3aed; --drop-fill:#8b5cf6; --drop-soft:rgba(139,92,246,.12);
+  --fail:#dc2626; --fail-fill:#ef4444; --fail-soft:rgba(239,68,68,.10);
+  --cta:linear-gradient(135deg,#1f2937 0%,#111827 100%);
+  --cta-fg:#ffffff;
+  --cta-shadow:0 10px 22px -14px rgba(17,24,39,.45);
+  --glow-1:transparent;
+  --glow-2:transparent;
+  --shadow-lg:0 20px 44px -28px rgba(17,24,39,.26);
+  --shadow-md:0 14px 30px -24px rgba(17,24,39,.22);
+  --shadow-sm:0 1px 2px rgba(17,24,39,.03);
+  --card-grad:#f4f5f7;
+  --rest-grad:linear-gradient(135deg,rgba(37,99,235,.10) 0%,rgba(16,185,129,.07) 100%);
+  --dock-bg:rgba(255,255,255,.94);
+  --dock-border:rgba(17,24,39,.06);
   --tabbar-solid:#ffffff;
-  --scrim:rgba(10,22,18,.42);
-  --fig-body:#1c2a25;
-  --fig-eq:#b6c4be;
-  --fig-eq2:#cbd6d1;
-  --fig-eq-fill:#dde5e1;
-  --fig-eq-fill2:#e7edea;
-  --fig-gnd:#dfe6e2;
-  --fig-mu:rgba(122,186,52,.42);
-  --fig-lb:#8a9a94;
-  --f3b1:#c2d2cc; --f3b2:#94aaa3; --f3b3:#7a918a;
-  --f3f1:#7f958e; --f3f2:#657c76;
-  --f3e1:#d4dedb; --f3e2:#9daba8;
-  --f3mu1:#a8e058; --f3mu2:#7ec13a;
-  --f3glow:rgba(150,214,80,.5); --f3mu-soft:rgba(150,214,80,.2);
-  --f3cab:rgba(120,136,130,.6); --f3hole:#eef2f0; --f3line:rgba(34,58,50,.30); --f3hair:rgba(52,78,70,.35);
+  --pill-bg:rgba(255,255,255,.95);
+  --pill-border:rgba(17,24,39,.05);
+  --pill-shadow:0 8px 28px rgba(17,24,39,.10);
+  --pill-bottom:max(20px, env(safe-area-inset-bottom));
+  --chip-on:#f1f3f5;
+  --cal-w:#111827; --cal-w-fg:#ffffff;
+  --cal-f:#10b981; --cal-f-fg:#ffffff;
+  --fig-body:#1f2937;
+  --fig-eq:#c3c9d2;
+  --fig-eq2:#d5dae1;
+  --fig-eq-fill:#e3e7ec;
+  --fig-eq-fill2:#eceff3;
+  --fig-gnd:#e3e7ec;
+  --fig-mu:rgba(37,99,235,.38);
+  --fig-lb:#8b93a1;
+  --f3b1:#c3cad4; --f3b2:#9aa3b0; --f3b3:#7c8896;
+  --f3f1:#8892a0; --f3f2:#6b7684;
+  --f3e1:#d7dce3; --f3e2:#a7b0bc;
+  --f3mu1:#2563eb; --f3mu2:#1d4ed8;
+  --f3glow:rgba(37,99,235,.28); --f3mu-soft:rgba(37,99,235,.14);
+  --f3cab:rgba(130,140,155,.55); --f3hole:#ffffff; --f3line:rgba(17,24,39,.28); --f3hair:rgba(17,24,39,.22);
   --r-lg:24px; --r-md:18px; --r-sm:12px;
-  --tab-h:66px;
-  --sans:"Helvetica Neue",Helvetica,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  --tab-h:60px;
 }
 /* ── tokens · dark (시스템 다크) ───────────────────────── */
 @media (prefers-color-scheme: dark){
   :root{
     color-scheme:dark;
-    --bg:#06090a;
-    --bg-solid:#06090a;
-    --surface:#0e1416;
-    --surface-2:#131a1d;
-    --surface-3:#0a0f11;
-    --line:rgba(255,255,255,.075);
-    --line-2:rgba(255,255,255,.15);
-    --txt:#eef5f1;
-    --txt-2:#c2d0cb;
-    --muted:#9fada6;
-    --dim:#7e8c8a;
-    --accent:#c9f66d;
-    --accent-ink:#0e1705;
-    --accent-fill:#c9f66d;
-    --accent-soft:rgba(201,246,109,.13);
-    --accent-line:rgba(201,246,109,.42);
-    --on-accent:#0b1204;
-    --mint:#5fe0c0;
-    --mint-soft:rgba(95,224,192,.13);
-    --warm:#ffc861; --warm-fill:#ffc861; --warm-soft:rgba(255,200,97,.16);
-    --drop:#b79cff; --drop-fill:#b79cff; --drop-soft:rgba(160,130,255,.16);
-    --fail:#ff7a68; --fail-fill:#ff7a68; --fail-soft:rgba(255,122,104,.16);
-    --cta:linear-gradient(135deg,#d7ff80 0%,#9cea5e 100%);
-    --cta-fg:#0a1204;
-    --cta-shadow:0 20px 40px -22px rgba(200,245,107,.55);
-    --glow-1:rgba(200,245,107,.10);
-    --glow-2:rgba(95,224,192,.07);
-    --shadow-lg:0 30px 70px -34px #000;
-    --shadow-md:0 16px 40px -26px #000;
-    --shadow-sm:0 0 0 1px rgba(255,255,255,.02), 0 2px 6px rgba(0,0,0,.4);
-    --card-grad:linear-gradient(180deg,#10171a 0%,#0d1315 100%);
-    --rest-grad:linear-gradient(135deg,rgba(201,246,109,.18) 0%,rgba(95,224,192,.09) 100%);
-    --dock-bg:rgba(12,18,20,.92);
-    --dock-border:rgba(255,255,255,.09);
-    --tabbar-solid:#141815;
-    --scrim:rgba(2,5,6,.62);
-    --fig-body:#dfeae6;
-    --fig-eq:#46565e;
-    --fig-eq2:#61757e;
-    --fig-eq-fill:#26343a;
-    --fig-eq-fill2:#33454c;
+    --bg:#0b0d10;
+    --bg-solid:#0b0d10;
+    --surface:#16191f;
+    --surface-2:#1b1f26;
+    --surface-3:#232833;
+    --line:rgba(255,255,255,.07);
+    --line-2:rgba(255,255,255,.14);
+    --txt:#f3f4f6;
+    --txt-2:#d1d5db;
+    --muted:#9ca3af;
+    --dim:#6b7280;
+    --accent:#3b82f6;
+    --accent-ink:#bfdbfe;
+    --accent-fill:#3b82f6;
+    --accent-soft:rgba(59,130,246,.14);
+    --accent-line:rgba(59,130,246,.32);
+    --on-accent:#ffffff;
+    --mint:#34d399;
+    --mint-soft:rgba(52,211,153,.13);
+    --warm:#fbbf24; --warm-fill:#fbbf24; --warm-soft:rgba(251,191,36,.14);
+    --drop:#a78bfa; --drop-fill:#a78bfa; --drop-soft:rgba(167,139,250,.15);
+    --fail:#f87171; --fail-fill:#f87171; --fail-soft:rgba(248,113,113,.14);
+    --cta:linear-gradient(135deg,#3b82f6 0%,#2563eb 100%);
+    --cta-fg:#ffffff;
+    --cta-shadow:0 10px 24px -16px rgba(37,99,235,.5);
+    --glow-1:transparent;
+    --glow-2:transparent;
+    --shadow-lg:0 24px 50px -30px #000;
+    --shadow-md:0 16px 36px -26px #000;
+    --shadow-sm:0 1px 2px rgba(0,0,0,.3);
+    --card-grad:#16191f;
+    --rest-grad:linear-gradient(135deg,rgba(59,130,246,.18) 0%,rgba(52,211,153,.10) 100%);
+    --dock-bg:rgba(18,21,26,.94);
+    --dock-border:rgba(255,255,255,.08);
+    --tabbar-solid:#16191f;
+    --pill-bg:rgba(22,25,31,.96);
+    --pill-border:rgba(255,255,255,.07);
+    --pill-shadow:0 10px 30px rgba(0,0,0,.5);
+    --pill-bottom:max(20px, env(safe-area-inset-bottom));
+    --chip-on:#242936;
+    --cal-w:#4b5563; --cal-w-fg:#ffffff;
+    --cal-f:#10b981; --cal-f-fg:#ffffff;
+    --fig-body:#e5e7eb;
+    --fig-eq:#4b5563;
+    --fig-eq2:#6b7280;
+    --fig-eq-fill:#2b313b;
+    --fig-eq-fill2:#38404c;
     --fig-gnd:rgba(255,255,255,.09);
-    --fig-mu:rgba(200,245,107,.4);
-    --fig-lb:#7d8d90;
-  --f3b1:#809d95; --f3b2:#54726c; --f3b3:#3b554e;
-  --f3f1:#425850; --f3f2:#30433d;
-  --f3e1:#52666c; --f3e2:#38484e;
-  --f3mu1:#c9f66d; --f3mu2:#9ade4a;
-  --f3glow:rgba(201,246,109,.4); --f3mu-soft:rgba(201,246,109,.18);
-  --f3cab:rgba(150,170,165,.50); --f3hole:#070c0d; --f3line:rgba(0,0,0,.55); --f3hair:rgba(0,0,0,.3);
+    --fig-mu:rgba(59,130,246,.4);
+    --fig-lb:#7d8794;
+    --f3b1:#8a94a3; --f3b2:#5d6775; --f3b3:#414b58;
+    --f3f1:#4a5361; --f3f2:#343c48;
+    --f3e1:#525c6b; --f3e2:#3a424e;
+    --f3mu1:#3b82f6; --f3mu2:#2563eb;
+    --f3glow:rgba(59,130,246,.4); --f3mu-soft:rgba(59,130,246,.18);
+    --f3cab:rgba(150,160,175,.5); --f3hole:#0b0d10; --f3line:rgba(0,0,0,.55); --f3hair:rgba(0,0,0,.3);
+
   }
 }
 /* ── tokens · 수동 다크 ────────────────────────────────── */
 html[data-theme="dark"]{
   color-scheme:dark;
-  --bg:#06090a;
-  --bg-solid:#06090a;
-  --surface:#0e1416;
-  --surface-2:#131a1d;
-  --surface-3:#0a0f11;
-  --line:rgba(255,255,255,.075);
-  --line-2:rgba(255,255,255,.15);
-  --txt:#eef5f1;
-  --txt-2:#c2d0cb;
-  --muted:#9fada6;
-  --dim:#7e8c8a;
-  --accent:#c9f66d;
-  --accent-ink:#0e1705;
-  --accent-fill:#c9f66d;
-  --accent-soft:rgba(201,246,109,.13);
-  --accent-line:rgba(201,246,109,.42);
-  --on-accent:#0b1204;
-  --mint:#5fe0c0;
-  --mint-soft:rgba(95,224,192,.13);
-  --warm:#ffc861; --warm-fill:#ffc861; --warm-soft:rgba(255,200,97,.16);
-  --drop:#b79cff; --drop-fill:#b79cff; --drop-soft:rgba(160,130,255,.16);
-  --fail:#ff7a68; --fail-fill:#ff7a68; --fail-soft:rgba(255,122,104,.16);
-  --cta:linear-gradient(135deg,#d7ff80 0%,#9cea5e 100%);
-  --cta-fg:#0a1204;
-  --cta-shadow:0 20px 40px -22px rgba(200,245,107,.55);
-  --glow-1:rgba(200,245,107,.10);
-  --glow-2:rgba(95,224,192,.07);
-  --shadow-lg:0 30px 70px -34px #000;
-  --shadow-md:0 16px 40px -26px #000;
-  --shadow-sm:0 0 0 1px rgba(255,255,255,.02), 0 2px 6px rgba(0,0,0,.4);
-  --card-grad:linear-gradient(180deg,#10171a 0%,#0d1315 100%);
-  --rest-grad:linear-gradient(135deg,rgba(201,246,109,.18) 0%,rgba(95,224,192,.09) 100%);
-  --dock-bg:rgba(12,18,20,.92);
-  --dock-border:rgba(255,255,255,.09);
-  --tabbar-solid:#141815;
-  --scrim:rgba(2,5,6,.62);
-  --fig-body:#dfeae6;
-  --fig-eq:#46565e;
-  --fig-eq2:#61757e;
-  --fig-eq-fill:#26343a;
-  --fig-eq-fill2:#33454c;
+  --bg:#0b0d10;
+  --bg-solid:#0b0d10;
+  --surface:#16191f;
+  --surface-2:#1b1f26;
+  --surface-3:#232833;
+  --line:rgba(255,255,255,.07);
+  --line-2:rgba(255,255,255,.14);
+  --txt:#f3f4f6;
+  --txt-2:#d1d5db;
+  --muted:#9ca3af;
+  --dim:#6b7280;
+  --accent:#3b82f6;
+  --accent-ink:#bfdbfe;
+  --accent-fill:#3b82f6;
+  --accent-soft:rgba(59,130,246,.14);
+  --accent-line:rgba(59,130,246,.32);
+  --on-accent:#ffffff;
+  --mint:#34d399;
+  --mint-soft:rgba(52,211,153,.13);
+  --warm:#fbbf24; --warm-fill:#fbbf24; --warm-soft:rgba(251,191,36,.14);
+  --drop:#a78bfa; --drop-fill:#a78bfa; --drop-soft:rgba(167,139,250,.15);
+  --fail:#f87171; --fail-fill:#f87171; --fail-soft:rgba(248,113,113,.14);
+  --cta:linear-gradient(135deg,#3b82f6 0%,#2563eb 100%);
+  --cta-fg:#ffffff;
+  --cta-shadow:0 10px 24px -16px rgba(37,99,235,.5);
+  --glow-1:transparent;
+  --glow-2:transparent;
+  --shadow-lg:0 24px 50px -30px #000;
+  --shadow-md:0 16px 36px -26px #000;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.3);
+  --card-grad:#16191f;
+  --rest-grad:linear-gradient(135deg,rgba(59,130,246,.18) 0%,rgba(52,211,153,.10) 100%);
+  --dock-bg:rgba(18,21,26,.94);
+  --dock-border:rgba(255,255,255,.08);
+  --tabbar-solid:#16191f;
+  --pill-bg:rgba(22,25,31,.96);
+  --pill-border:rgba(255,255,255,.07);
+  --pill-shadow:0 10px 30px rgba(0,0,0,.5);
+  --pill-bottom:max(20px, env(safe-area-inset-bottom));
+  --chip-on:#242936;
+  --cal-w:#4b5563; --cal-w-fg:#ffffff;
+  --cal-f:#10b981; --cal-f-fg:#ffffff;
+  --fig-body:#e5e7eb;
+  --fig-eq:#4b5563;
+  --fig-eq2:#6b7280;
+  --fig-eq-fill:#2b313b;
+  --fig-eq-fill2:#38404c;
   --fig-gnd:rgba(255,255,255,.09);
-  --fig-mu:rgba(200,245,107,.4);
-  --fig-lb:#7d8d90;
-  --f3b1:#809d95; --f3b2:#54726c; --f3b3:#3b554e;
-  --f3f1:#425850; --f3f2:#30433d;
-  --f3e1:#52666c; --f3e2:#38484e;
-  --f3mu1:#c9f66d; --f3mu2:#9ade4a;
-  --f3glow:rgba(201,246,109,.4); --f3mu-soft:rgba(201,246,109,.18);
-  --f3cab:rgba(150,170,165,.50); --f3hole:#070c0d; --f3line:rgba(0,0,0,.55); --f3hair:rgba(0,0,0,.3);
+  --fig-mu:rgba(59,130,246,.4);
+  --fig-lb:#7d8794;
+  --f3b1:#8a94a3; --f3b2:#5d6775; --f3b3:#414b58;
+  --f3f1:#4a5361; --f3f2:#343c48;
+  --f3e1:#525c6b; --f3e2:#3a424e;
+  --f3mu1:#3b82f6; --f3mu2:#2563eb;
+  --f3glow:rgba(59,130,246,.4); --f3mu-soft:rgba(59,130,246,.18);
+  --f3cab:rgba(150,160,175,.5); --f3hole:#0b0d10; --f3line:rgba(0,0,0,.55); --f3hair:rgba(0,0,0,.3);
+
 }
 /* ── tokens · 수동 라이트 ──────────────────────────────── */
 html[data-theme="light"]{
+
   color-scheme:light;
-  --bg:#eef2f0;
-  --bg-solid:#eef2f0;
+  /* v4.0 · 순백 배경 · 플랫 쿨그레이 카드 · 로얄 블루 포인트 */
+  --bg:#ffffff;
+  --bg-solid:#ffffff;
   --surface:#ffffff;
-  --surface-2:#f6f9f7;
-  --surface-3:#ecf1ee;
-  --line:rgba(14,32,26,.09);
-  --line-2:rgba(14,32,26,.16);
-  --txt:#0b1512;
-  --txt-2:#33443e;
-  --muted:#55665f;
-  --dim:#71837a;
-  --accent:#4d8c1c;
-  --accent-ink:#365f12;
-  --accent-fill:#a8e058;
-  --accent-soft:rgba(122,186,52,.14);
-  --accent-line:rgba(122,186,52,.42);
-  --on-accent:#0e1705;
-  --mint:#0f7f6b;
-  --mint-soft:rgba(20,160,140,.12);
-  --warm:#a9700c; --warm-fill:#f2b13c; --warm-soft:rgba(242,177,60,.2);
-  --drop:#5b3fc4; --drop-fill:#8b6cf0; --drop-soft:rgba(139,108,240,.14);
-  --fail:#c33a24; --fail-fill:#f06a52; --fail-soft:rgba(240,106,82,.15);
-  --cta:linear-gradient(135deg,#131f19 0%,#25352d 100%);
-  --cta-fg:#f5fff9;
-  --cta-shadow:0 20px 36px -20px rgba(10,30,22,.55);
-  --glow-1:rgba(140,200,60,.18);
-  --glow-2:rgba(30,170,150,.12);
-  --shadow-lg:0 26px 64px -34px rgba(12,30,24,.5);
-  --shadow-md:0 14px 34px -26px rgba(12,30,24,.5);
-  --shadow-sm:0 1px 2px rgba(12,30,24,.05);
-  --card-grad:linear-gradient(180deg,#ffffff 0%,#fbfdfc 100%);
-  --rest-grad:linear-gradient(135deg,rgba(168,224,88,.26) 0%,rgba(30,170,150,.12) 100%);
-  --dock-bg:rgba(255,255,255,.9);
-  --dock-border:rgba(14,32,26,.1);
+  --surface-2:#f4f5f7;
+  --surface-3:#eceef1;
+  --line:rgba(17,24,39,.06);
+  --line-2:rgba(17,24,39,.11);
+  --txt:#111827;
+  --txt-2:#374151;
+  --muted:#6b7280;
+  --dim:#9ca3af;
+  --accent:#2563eb;
+  --accent-ink:#1d4ed8;
+  --accent-fill:#2563eb;
+  --accent-soft:rgba(37,99,235,.08);
+  --accent-line:rgba(37,99,235,.26);
+  --on-accent:#ffffff;
+  --mint:#10b981;
+  --mint-soft:rgba(16,185,129,.10);
+  --warm:#d97706; --warm-fill:#f59e0b; --warm-soft:rgba(245,158,11,.14);
+  --drop:#7c3aed; --drop-fill:#8b5cf6; --drop-soft:rgba(139,92,246,.12);
+  --fail:#dc2626; --fail-fill:#ef4444; --fail-soft:rgba(239,68,68,.10);
+  --cta:linear-gradient(135deg,#1f2937 0%,#111827 100%);
+  --cta-fg:#ffffff;
+  --cta-shadow:0 10px 22px -14px rgba(17,24,39,.45);
+  --glow-1:transparent;
+  --glow-2:transparent;
+  --shadow-lg:0 20px 44px -28px rgba(17,24,39,.26);
+  --shadow-md:0 14px 30px -24px rgba(17,24,39,.22);
+  --shadow-sm:0 1px 2px rgba(17,24,39,.03);
+  --card-grad:#f4f5f7;
+  --rest-grad:linear-gradient(135deg,rgba(37,99,235,.10) 0%,rgba(16,185,129,.07) 100%);
+  --dock-bg:rgba(255,255,255,.94);
+  --dock-border:rgba(17,24,39,.06);
   --tabbar-solid:#ffffff;
-  --scrim:rgba(10,22,18,.42);
-  --fig-body:#1c2a25;
-  --fig-eq:#b6c4be;
-  --fig-eq2:#cbd6d1;
-  --fig-eq-fill:#dde5e1;
-  --fig-eq-fill2:#e7edea;
-  --fig-gnd:#dfe6e2;
-  --fig-mu:rgba(122,186,52,.42);
-  --fig-lb:#8a9a94;
-  --f3b1:#c2d2cc; --f3b2:#94aaa3; --f3b3:#7a918a;
-  --f3f1:#7f958e; --f3f2:#657c76;
-  --f3e1:#d4dedb; --f3e2:#9daba8;
-  --f3mu1:#a8e058; --f3mu2:#7ec13a;
-  --f3glow:rgba(150,214,80,.5); --f3mu-soft:rgba(150,214,80,.2);
-  --f3cab:rgba(120,136,130,.6); --f3hole:#eef2f0; --f3line:rgba(34,58,50,.30); --f3hair:rgba(52,78,70,.35);
+  --pill-bg:rgba(255,255,255,.95);
+  --pill-border:rgba(17,24,39,.05);
+  --pill-shadow:0 8px 28px rgba(17,24,39,.10);
+  --pill-bottom:max(20px, env(safe-area-inset-bottom));
+  --chip-on:#f1f3f5;
+  --cal-w:#111827; --cal-w-fg:#ffffff;
+  --cal-f:#10b981; --cal-f-fg:#ffffff;
+  --fig-body:#1f2937;
+  --fig-eq:#c3c9d2;
+  --fig-eq2:#d5dae1;
+  --fig-eq-fill:#e3e7ec;
+  --fig-eq-fill2:#eceff3;
+  --fig-gnd:#e3e7ec;
+  --fig-mu:rgba(37,99,235,.38);
+  --fig-lb:#8b93a1;
+  --f3b1:#c3cad4; --f3b2:#9aa3b0; --f3b3:#7c8896;
+  --f3f1:#8892a0; --f3f2:#6b7684;
+  --f3e1:#d7dce3; --f3e2:#a7b0bc;
+  --f3mu1:#2563eb; --f3mu2:#1d4ed8;
+  --f3glow:rgba(37,99,235,.28); --f3mu-soft:rgba(37,99,235,.14);
+  --f3cab:rgba(130,140,155,.55); --f3hole:#ffffff; --f3line:rgba(17,24,39,.28); --f3hair:rgba(17,24,39,.22);
+  --r-lg:24px; --r-md:18px; --r-sm:12px;
+  --tab-h:60px;
+
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;height:100%;overflow:hidden;overscroll-behavior:none}
@@ -1293,6 +1324,344 @@ html[data-theme="light"] .fab{background:#12181b;color:#f2fff8}
   background:var(--surface);color:var(--txt);font-size:16px;font-weight:750}
 .cus-form input:focus{outline:none;border-color:var(--accent-line);box-shadow:0 0 0 3px var(--accent-soft)}
 .cus-opt{display:flex;gap:6px;flex-wrap:wrap}
+
+/* ══════════════════════════════════════════════════════════════════════
+   v4.0 · 상용 앱 리뉴얼
+   순백 배경 · 플랫 쿨그레이 카드 · 로얄 블루 포인트 · 플로팅 알약 탭바
+   · iOS 상태바(black-translucent) 안전영역 정렬 · 44px 터치 타깃
+   · 글자 크기는 v3.9.1 그대로 (읽기 좋은 크기 유지)
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* ── 배경: 연두빛 회색·글로우 제거 → 순백 ─────────────────────────── */
+body{ background-image:none; background-color:var(--bg); }
+.app{ background:var(--bg); }
+::selection{ background:var(--accent-soft); }
+
+/* ── 상단 헤더 ───────────────────────────────────────────────────── */
+/* black-translucent: 상태바 뒤로는 .app/베이스 배경(솔리드)이 깔리고,
+   콘텐츠는 max(14px, safe-area-inset-top) 만큼 내려 다이내믹 아일랜드 아래에서 시작 */
+.topbar{
+  background:var(--bg); border-bottom:0; box-shadow:none;
+  padding:max(14px, env(safe-area-inset-top)) 18px 8px;
+  position:relative; z-index:70;
+}
+.logo{
+  width:auto; height:22px; border-radius:0; border:0; box-shadow:none;
+  background:transparent; padding:0; object-fit:contain; flex:none;
+}
+@media (prefers-color-scheme: dark){ .logo{ filter:invert(1); } }
+html[data-theme="dark"] .logo{ filter:invert(1); }
+html[data-theme="light"] .logo{ filter:none; }
+.brand{ min-width:0; flex:1; }
+.brand h1{ font-size:17px; font-weight:850; letter-spacing:-.4px; }
+.brand p{ font-size:14px; color:var(--muted); margin-top:2px; font-weight:650; }
+.brand .hd-date{ font-size:15px; font-weight:800; color:var(--txt); letter-spacing:-.2px; margin:0;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.hdr-badge{ background:var(--surface-2); border:0; color:var(--muted); font-weight:800; padding:6px 10px; }
+.hdr-badge.live{ background:var(--accent-soft); color:var(--accent); }
+.ico-btn{
+  width:44px; height:44px; border-radius:12px; border:0; background:transparent;
+  color:var(--txt-2); display:grid; place-items:center;
+  min-width:44px; min-height:44px; touch-action:manipulation; cursor:pointer;
+}
+.ico-btn:active{ background:var(--surface-2); }
+.ico-btn svg{ width:19px; height:19px; }
+
+/* ── 운동 중 상단 (알약 · ✕ · 완료) ───────────────────────────────── */
+.wo-top{
+  background:var(--bg); border-bottom:0; box-shadow:none;
+  padding:max(14px, env(safe-area-inset-top)) 14px 8px;
+  position:relative; z-index:70;
+}
+.wo-min{
+  width:44px; height:44px; border-radius:14px; background:var(--surface-2); border:0;
+  min-width:44px; min-height:44px; touch-action:manipulation; cursor:pointer;
+}
+.pill{
+  min-height:44px; display:inline-flex; align-items:center;
+  background:var(--surface-2); border:0; color:var(--muted);
+  touch-action:manipulation; cursor:pointer;
+}
+.pill.on{ background:var(--txt); color:var(--bg); }
+
+/* ── 운동 중 요약 헤더(목록 모드): 솔리드 차콜 · 44px 버튼 ───────────── */
+.sum-top{
+  background:#111827; color:#f9fafb;
+  padding:max(14px, env(safe-area-inset-top)) 16px 15px;
+  position:relative; z-index:70; border-bottom:0;
+  box-shadow:0 12px 28px -24px rgba(0,0,0,.7);
+}
+.st-row{ grid-template-columns:44px 1fr auto; }
+.st-x{
+  width:44px; height:44px; border-radius:14px; background:rgba(255,255,255,.1); color:#e5e7eb;
+  min-width:44px; min-height:44px; touch-action:manipulation;
+}
+.st-x:active{ background:rgba(255,255,255,.2); }
+.st-timer{ min-height:44px; background:rgba(255,255,255,.09); color:#f9fafb; touch-action:manipulation; }
+.st-timer.paused{ background:rgba(245,158,11,.18); color:#fbbf24; }
+.st-done{
+  min-height:44px; padding:10px 16px; border-radius:12px; background:#2563eb; color:#fff;
+  font-size:15px; display:inline-flex; align-items:center; justify-content:center;
+  touch-action:manipulation;
+}
+.st-done:active{ background:#1d4ed8; }
+.st-num span{ color:#9ca3af; }
+.st-num b{ color:#f9fafb; }
+.st-num b small{ color:#9ca3af; }
+.view.tl{ padding:0 18px calc(176px + env(safe-area-inset-bottom)); }
+.tl-head .xmenu{ width:44px; height:44px; touch-action:manipulation; }
+
+/* 홈 화면 앱(standalone) + black-translucent: 상태바 글자는 흰색이라
+   흰 헤더 위에선 안 보인다 → 상태바 영역만 차분한 다크 띠로 채워 가독성 확보.
+   (Safari 브라우저로 볼 때는 이 띠가 없다) */
+@media (display-mode: standalone){
+  .app::before{
+    content:""; position:absolute; top:0; left:0; right:0;
+    height:env(safe-area-inset-top, 0px); background:#0b0d10; z-index:76; pointer-events:none;
+  }
+}
+
+/* ── 스크롤 영역: 알약 탭바 아래로 콘텐츠가 가려지지 않게 ────────────── */
+.view{ padding:8px 18px calc(var(--pill-bottom) + 88px); }
+.view.wo{ padding:0 18px calc(176px + env(safe-area-inset-bottom)); }
+
+/* ── 공통 카드: 플랫 쿨그레이 · 테두리/그림자 없음 ─────────────────── */
+.card{ background:var(--card-grad); border:0; box-shadow:none; border-radius:24px; padding:18px; }
+.card .sum, .card .stat{ background:var(--surface); }
+.sec{ margin:26px 2px 10px; }
+.sec h2{ font-size:14.5px; font-weight:850; color:var(--txt-2); letter-spacing:-.2px; }
+.sec .hint{ font-size:13px; color:var(--dim); font-weight:700; }
+.sec .link{ color:var(--accent); }
+
+/* ── v4.0 홈: 7일 스트립 · 2열 대시보드 ──────────────────────────── */
+.v4-week{ display:grid; grid-template-columns:repeat(7,1fr); gap:2px; margin:12px 0 2px; }
+.v4-day{
+  display:flex; flex-direction:column; align-items:center; gap:7px;
+  padding:4px 0 6px; border-radius:18px; background:transparent;
+  touch-action:manipulation; cursor:pointer;
+}
+.v4-day.today{
+  background:var(--surface);
+  box-shadow:0 0 0 1px var(--line-2), 0 8px 18px -12px rgba(17,24,39,.28);
+}
+.v4-day .wd{ font-size:12.5px; font-weight:750; color:var(--dim); line-height:1; }
+.v4-day .dd{
+  width:36px; height:36px; border-radius:50%; display:grid; place-items:center;
+  font-size:15px; font-weight:800; color:var(--txt-2);
+  font-variant-numeric:tabular-nums; background:var(--surface-2); line-height:1;
+}
+.v4-day.has-w .dd{ background:var(--cal-w); color:var(--cal-w-fg); }
+.v4-day.has-f .dd{ background:var(--cal-f); color:#fff; }
+.v4-day.has-b .dd{ background:linear-gradient(135deg,var(--cal-w) 50%,var(--cal-f) 50%); color:#fff; }
+.v4-day.today .dd{ box-shadow:0 0 0 2px var(--accent); }
+.v4-day.today .wd{ color:var(--accent); font-weight:900; }
+.v4-day.future .dd{ background:transparent; color:var(--dim); box-shadow:inset 0 0 0 1px var(--line-2); }
+.v4-day.future.has-w .dd{ background:var(--cal-w); color:var(--cal-w-fg); box-shadow:0 0 0 2px var(--accent); }
+
+.v4-lead{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin:20px 2px 12px; }
+.v4-lead h2{ font-size:20px; font-weight:850; letter-spacing:-.7px; color:var(--txt); line-height:1.3; }
+.v4-lead h2 em{ font-style:normal; color:var(--accent); }
+.v4-lead-r{ display:flex; align-items:center; gap:6px; flex:none; }
+.v4-cond{
+  padding:9px 12px; border-radius:11px; background:var(--surface-2); color:var(--txt-2);
+  font-size:13px; font-weight:800; min-height:38px; touch-action:manipulation; cursor:pointer;
+}
+
+.v4-dash{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.v4-dcard{
+  background:var(--surface-2); border-radius:24px; padding:16px 12px 14px;
+  min-width:0; cursor:pointer; touch-action:manipulation;
+}
+.v4-dcard > h3{ font-size:13px; font-weight:800; color:var(--muted); text-align:center; letter-spacing:-.1px; }
+.v4-vol{ display:flex; align-items:flex-end; justify-content:space-between; gap:4px; height:74px; margin:14px 2px 0; }
+.v4-vol .bar{ flex:1; display:flex; align-items:flex-end; justify-content:center; height:100%; }
+.v4-vol .bar i{ width:7px; border-radius:4px; background:var(--accent); min-height:4px; display:block; }
+.v4-vol .bar.off i{ background:var(--surface-3); }
+.v4-vol .bar.today i{ background:var(--txt); }
+.v4-vaxis{ display:flex; justify-content:space-between; gap:4px; margin:9px 2px 0; }
+.v4-vaxis span{ flex:1; text-align:center; font-size:11.5px; font-weight:800; color:var(--dim); }
+.v4-vaxis span.today{ color:var(--accent); }
+.v4-vsum{ text-align:center; margin-top:9px; font-size:12.5px; color:var(--dim); font-weight:700; }
+.v4-vsum b{ font-size:15px; font-weight:900; color:var(--txt); letter-spacing:-.4px; margin-right:1px;
+  font-variant-numeric:tabular-nums; }
+.v4-rec{ display:grid; grid-template-columns:repeat(3,1fr); gap:2px; margin-top:18px; }
+.v4-rec .rc{ text-align:center; min-width:0; }
+.v4-rec .rc b{ display:block; font-size:14px; font-weight:800; color:var(--txt);
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.v4-rec .rc span{ display:block; font-size:15px; font-weight:900; margin-top:9px; letter-spacing:-.3px;
+  font-variant-numeric:tabular-nums; }
+.v4-rec .rc.low span{ color:var(--fail); }
+.v4-rec .rc.mid span{ color:var(--warm); }
+.v4-rec .rc.ok span{ color:var(--accent); }
+
+/* 오늘 완료 · 식단 · 루틴 · 풋살 카드 — 같은 플랫 톤 */
+.done-card{ background:var(--surface-2); border:0; border-radius:20px; padding:13px 15px; box-shadow:none; }
+.done-card .dc-ic{ background:var(--mint); color:#fff; }
+.done-card .go{ color:var(--muted); }
+.diet-card{ background:var(--surface-2); border:0; box-shadow:none; border-radius:22px; padding:15px 16px 13px; }
+.dt-track{ background:#e4e7ec; border:0; }
+.dt-add{ background:var(--surface); border:0; box-shadow:var(--shadow-sm); }
+.dt-crea{ border:0; background:var(--surface); color:var(--txt-2); }
+.dt-crea.on{ background:var(--accent-soft); color:var(--accent); }
+.rbtn{
+  background:var(--surface-2); border:0; box-shadow:none; border-radius:20px;
+  min-height:104px; padding:15px 16px;
+}
+.rbtn .ic .pic{ width:40px; height:40px; border-radius:12px; border:0; box-shadow:none; }
+.rbtn.hero{
+  background:var(--surface); border:1.5px solid var(--accent-line);
+  box-shadow:0 8px 22px -18px rgba(37,99,235,.6);
+}
+.rbtn.hero .ic .pic{ box-shadow:none; }
+.rec-tag{ background:var(--accent-soft); color:var(--accent); }
+.free-btn{ background:var(--surface-2); border:0; border-radius:18px; }
+.free-btn:active{ background:var(--surface-3); }
+.aux-chip{ background:var(--surface-2); border:0; border-radius:14px; }
+.aux-chip:active{ background:var(--surface-3); }
+.fut-card{ background:var(--surface-2); border:0; border-radius:18px; }
+.ball{ background:var(--surface); }
+.fut-card.empty{ background:var(--surface-2); border:0; }
+.home-link{ color:var(--muted); }
+.home-link .go{ color:var(--accent); }
+
+/* ── 기록 · 세션 · 종목 카드 ────────────────────────────────────── */
+.sess{ background:var(--surface-2); border:0; box-shadow:none; border-radius:20px; }
+.lib-card{ background:var(--surface-2); border:0; box-shadow:none; border-radius:20px; }
+.lib-card .pic{ background:#fff; border-bottom:0; }
+.lib-card .badge2{ background:var(--surface); }
+.day-diet{ background:var(--surface-2); border:0; box-shadow:none; }
+.dd-tag{ background:var(--surface); border:0; }
+.dd-tag.on{ background:var(--accent-soft); color:var(--accent); }
+
+/* ── 달력: 웨이트 = 차콜 / 풋살 = 에메랄드 / 반반 유지 ─────────────── */
+.cal-d > span{ box-shadow:none; }
+.cal-d.today > span{ box-shadow:inset 0 0 0 2px var(--accent); font-weight:900; }
+.cal-d.sel > span{ background:var(--accent); color:#fff; box-shadow:none; }
+.cal-d.has-w > span{ background:var(--cal-w); color:var(--cal-w-fg); box-shadow:none; }
+.cal-d.has-f > span{ background:var(--cal-f); color:#fff; box-shadow:none; }
+.cal-d.has-b > span{ background:linear-gradient(135deg,var(--cal-w) 50%,var(--cal-f) 50%); color:#fff; box-shadow:none; }
+.cal-d.has-w.today > span, .cal-d.has-w.sel > span,
+.cal-d.has-f.today > span, .cal-d.has-f.sel > span,
+.cal-d.has-b.today > span, .cal-d.has-b.sel > span{ box-shadow:0 0 0 2.5px var(--accent); }
+.cal-legend i.fill{ background:var(--cal-w); }
+.cal-legend i.gfill{ background:var(--cal-f); }
+.cal-legend i.half{ background:linear-gradient(135deg,var(--cal-w) 50%,var(--cal-f) 50%); }
+.cal-nav button{ background:var(--surface-2); border:0; }
+.cal-dot{ background:var(--accent); }
+
+/* ── 분석 탭 ───────────────────────────────────────────────────── */
+.kpi{ background:var(--surface-2); border:0; box-shadow:none; }
+.meter, .bar-track, .pbal-track, .wt-track{ background:#e4e7ec; border:0; }
+.bal-tip{ border:0; }
+.fb li .k{ background:var(--surface-3); }
+
+/* ── 하단 플로팅 알약 탭바 (iOS 15 프로 홈 인디케이터 위) ─────────── */
+.tabbar{
+  position:absolute; left:14px; right:14px; bottom:var(--pill-bottom);
+  height:60px; min-height:0; display:grid; grid-template-columns:repeat(4,1fr); gap:2px;
+  padding:6px; border-radius:999px; border:1px solid var(--pill-border);
+  background:var(--pill-bg);
+  box-shadow:var(--pill-shadow);  backdrop-filter:blur(20px) saturate(1.6); -webkit-backdrop-filter:blur(20px) saturate(1.6);
+  z-index:60; touch-action:manipulation;
+}
+.tab{
+  width:100%; height:100%; min-height:0; border-radius:0; position:relative; isolation:isolate;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px;
+  padding:0; color:var(--muted); background:transparent; overflow:visible;
+  touch-action:manipulation; cursor:pointer; -webkit-user-select:none; user-select:none;
+  transform:none; transition:background .16s ease,color .16s ease;
+}
+/* 선택 하이라이트는 ::before 로 — 버튼 사각형(터치 영역)은 그대로 둔다
+   (알약 radius 때문에 모서리 터치가 죽는 문제 방지) */
+.tab.on::before{
+  content:""; position:absolute; inset:0; border-radius:999px; background:var(--chip-on);
+}
+.tab svg, .tab span{ position:relative; z-index:1; }
+.tab svg{ width:20px; height:20px; flex:none; transform:none; }
+.tab span{ font-size:12.5px; font-weight:750; letter-spacing:0; line-height:1.2; white-space:nowrap; }
+.tab.on{ color:var(--accent); transform:none; }
+.tab:active{ color:var(--txt); }
+.tab.on svg{ transform:none; }
+.tab.on svg, .tab.on svg path, .tab.on svg circle, .tab.on svg rect, .tab.on svg line{ stroke-width:2.1; }
+.tab.on span{ font-weight:900; }
+.tab .nd{ top:8px; right:calc(50% - 15px); background:var(--accent); }
+.fab{ bottom:calc(var(--pill-bottom) + 74px); background:var(--txt); color:var(--bg);
+  box-shadow:0 14px 30px -18px rgba(17,24,39,.55); touch-action:manipulation; }
+@media (prefers-color-scheme: dark){ .fab{ background:var(--accent); color:#fff; } }
+html[data-theme="dark"] .fab{ background:var(--accent); color:#fff; }
+html[data-theme="light"] .fab{ background:var(--txt); color:var(--bg); }
+.mini{ bottom:calc(var(--pill-bottom) + 70px); }
+.toast{ bottom:calc(var(--pill-bottom) + 152px); }
+
+/* ── 휴식 도크: 홈 인디케이터 위로 띄우고 항상 눌리게 ───────────────── */
+.dock{
+  bottom:var(--pill-bottom); z-index:80; border-radius:26px;
+  touch-action:manipulation; cursor:pointer;
+}
+.dock .dock-btn, .dock .dock-cta, .dock .dock-timer{ touch-action:manipulation; }
+.dock-top{ grid-template-columns:1fr 46px 46px 44px; }
+.dock-btn{ min-height:46px; touch-action:manipulation; }
+.dock-btn.x{ min-width:44px; font-size:18px; }
+.dock-cta{ touch-action:manipulation; }
+
+/* ── 시트 · 모달 ───────────────────────────────────────────────── */
+.sheet{ background:var(--surface); border-top:0; border-radius:28px 28px 0 0;
+  box-shadow:0 -22px 60px -30px rgba(17,24,39,.4); }
+.sheet-head{ border-bottom:0; padding-bottom:6px; }
+.sheet-close{ width:44px; height:44px; border-radius:12px; background:var(--surface-2); touch-action:manipulation; }
+.pick-row{ border-bottom:0; padding:12px 0; }
+.presort, .preset{ border:0; background:var(--surface-2); }
+.setup-input, .pick-search, .memo-row input{ border:1px solid var(--line-2); }
+.crea-toggle{ background:var(--surface-2); border:0; }
+
+/* ── iOS 자동 확대 차단: 입력 필드는 항상 16px 이상 ───────────────── */
+input, select, textarea{ font-size:16px !important; }
+input[type="date"]{ -webkit-appearance:none; appearance:none; min-height:44px; }
+button, [data-act]{ cursor:pointer; }
+
+/* ── v4.0 인바디 카드 ──────────────────────────────────────────── */
+.ib-card{ }
+.ib-head{ display:flex; align-items:flex-start; gap:10px; }
+.ib-tt{ flex:1; min-width:0; }
+.ib-tt b{ display:block; font-size:15.5px; font-weight:850; letter-spacing:-.3px; }
+.ib-tt span{ display:block; font-size:13px; color:var(--dim); font-weight:700; margin-top:3px; }
+.ib-add{ flex:none; padding:9px 12px; border-radius:11px; background:var(--accent-soft);
+  color:var(--accent); font-size:13px; font-weight:850; min-height:38px; touch-action:manipulation; }
+.ib-add:active{ transform:scale(.97); }
+.ib-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-top:14px; }
+.ib-cell{ background:var(--surface); border-radius:14px; padding:10px 8px; text-align:center; min-width:0; }
+.ib-cell > span{ display:block; font-size:11.5px; font-weight:800; color:var(--dim); }
+.ib-cell > b{ display:block; font-size:16.5px; font-weight:850; letter-spacing:-.5px; margin-top:5px;
+  font-variant-numeric:tabular-nums; white-space:nowrap; }
+.ib-cell > b small{ font-size:11.5px; font-weight:800; color:var(--dim); margin-left:1px; letter-spacing:0; }
+.ib-d{ display:block; margin-top:5px; font-size:11.5px; font-weight:850; color:var(--dim);
+  font-variant-numeric:tabular-nums; }
+.ib-d.good{ color:var(--mint); }
+.ib-d.bad{ color:var(--fail); }
+.ib-empty{ margin-top:12px; padding:14px; border-radius:14px; background:var(--surface);
+  font-size:13px; color:var(--muted); font-weight:650; line-height:1.6; text-align:center; }
+.ib-foot{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:12px;
+  font-size:12.5px; color:var(--dim); font-weight:700; }
+.ib-form{ display:grid; grid-template-columns:1fr 1fr; gap:9px; }
+.ib-f{ display:block; min-width:0; }
+.ib-f span{ display:block; font-size:12.5px; font-weight:850; color:var(--muted); margin-bottom:6px; }
+.ib-f input{ width:100%; padding:12px 12px; border-radius:12px; border:1px solid var(--line-2);
+  background:var(--surface-2); color:var(--txt); font-weight:800; font-variant-numeric:tabular-nums; min-height:44px; }
+.ib-f input:focus{ outline:none; border-color:var(--accent-line); box-shadow:0 0 0 3px var(--accent-soft); }
+.ib-f:first-child{ grid-column:1/-1; }
+.ib-save{ width:100%; margin-top:12px; padding:15px; border-radius:14px; background:var(--cta);
+  color:var(--cta-fg); font-size:15.5px; font-weight:900; letter-spacing:-.2px; box-shadow:var(--cta-shadow); }
+.ib-save:active{ transform:scale(.99); }
+.ib-hist{ display:grid; gap:2px; }
+.ib-hrow{ display:flex; align-items:center; gap:8px; padding:9px 0; border-bottom:1px solid var(--line); }
+.ib-hrow:last-child{ border-bottom:0; }
+.ib-hd{ flex:none; width:52px; font-size:13px; font-weight:800; color:var(--dim); font-variant-numeric:tabular-nums; }
+.ib-hv{ flex:1; min-width:0; font-size:13.5px; font-weight:750; color:var(--txt-2); font-variant-numeric:tabular-nums; }
+.ib-del{ flex:none; width:30px; height:30px; border-radius:9px; background:var(--fail-soft); color:var(--fail);
+  font-size:13px; font-weight:900; display:grid; place-items:center; }
+.ib-link{ width:100%; margin-top:10px; padding:12px; border-radius:12px; background:var(--surface-2);
+  color:var(--txt-2); font-size:13.5px; font-weight:850; }
+
 @media (prefers-reduced-motion:reduce){
   *{animation-duration:.001ms!important;transition-duration:.001ms!important}
 }
@@ -1327,10 +1696,9 @@ html[data-theme="light"] .fab{background:#12181b;color:#f2fff8}
 </defs></svg>
 <div class="app" id="app">
   <header class="topbar" id="topbar">
-    <img class="logo" src="./assets/fitlog-logo.png?v=39" alt="" aria-hidden="true">
+    <img class="logo" src="./assets/fitlog-word.png?v=40" alt="fitlog">
     <div class="brand">
-      <h1>핏로그</h1>
-      <p id="hdrSub">운동 기록</p>
+      <p class="hd-date" id="hdrSub">운동 기록</p>
     </div>
     <div class="hdr-badge" id="hdrBadge">—</div>
     <button class="ico-btn" data-act="settings" aria-label="설정">
@@ -2274,7 +2642,9 @@ function blankState(){
     dietGoal: { kcal: 2000, protein: 135, weight: 66.5 },
     dietSeed: null,
     /* v3.9 내가 추가한 종목 */
-    customExercises: []
+    customExercises: [],
+    /* v4.0 · 인바디 (월 1회 체성분 기록) */
+    inbodyLogs: []
   };
 }
 
@@ -2727,6 +3097,21 @@ function normalize(st){
       cues: Array.isArray(e.cues) && e.cues.length ? e.cues.slice(0, 2).map(function(c){ return String(c).slice(0, 120); }) : ['내가 추가한 종목이에요. 자세 포인트는 종목 메모에 적어 두세요.', '']
     };
   }) : [];
+  /* v4.0 · 인바디 기록 — 날짜당 1건, 체지방량은 체중×체지방률로 다시 계산 */
+  st.inbodyLogs = Array.isArray(st.inbodyLogs) ? st.inbodyLogs.filter(function(r){
+    return r && typeof r === 'object' && /^\d{4}-\d{2}-\d{2}$/.test(String(r.date || '')) && (+r.weight > 0);
+  }) : [];
+  var ibSeen = {};
+  st.inbodyLogs.forEach(function(r){
+    if (!r.id || ibSeen[r.id]) r.id = uid('ib');
+    ibSeen[r.id] = 1;
+    r.weight = Math.round((+r.weight) * 10) / 10;
+    r.smm = Math.round((+r.smm || 0) * 10) / 10;
+    r.pbf = Math.round((+r.pbf || 0) * 10) / 10;
+    r.fatMass = Math.round(r.weight * r.pbf / 10) / 10;
+    r.score = +r.score > 0 ? Math.round(+r.score) : null;
+  });
+  st.inbodyLogs.sort(function(a, b){ return a.date < b.date ? -1 : (a.date > b.date ? 1 : 0); });
   st.v = 3;
   return st;
 }
@@ -3360,8 +3745,8 @@ function normalHeaderHTML(){
     ? '<div class="hdr-badge live"><span class="pulse"></span><span id="hdrTimer">' + fmtClock(sessionElapsed(S.active)) + '</span></div>'
     : '<div class="hdr-badge">이번 주 ' + weeklyFreq() + '회</div>';
   var sub = live ? (routineName(S.active.routine) + ' 진행 중') : fmtDateLong(todayISO());
-  return '<img class="logo" src="./assets/fitlog-logo.png?v=39" alt="" aria-hidden="true">' +
-    '<div class="brand"><h1>핏로그</h1><p>' + esc(sub) + '</p></div>' +
+  return '<img class="logo" src="./assets/fitlog-word.png?v=40" alt="fitlog">' +
+    '<div class="brand"><p class="hd-date">' + esc(sub) + '</p></div>' +
     badge +
     '<button class="ico-btn" data-act="settings" aria-label="설정">' +
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 8.9 19.3a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.7 15a1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.7 8.9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.7a1.7 1.7 0 0 0 1.03-1.56V3a2 2 0 1 1 4 0v.09A1.7 1.7 0 0 0 15.1 4.7a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.3 9v.09A1.7 1.7 0 0 0 20.86 10H21a2 2 0 1 1 0 4h-.09A1.7 1.7 0 0 0 19.4 15z"/></svg>' +
@@ -3389,7 +3774,7 @@ function renderHeader(){
   syncThemeColor(list);
 }
 function syncThemeColor(darkHead){
-  var color = darkHead ? '#0b0e10' : (isDarkNow() ? '#06090a' : '#eef2f0');
+  var color = darkHead ? '#111827' : (isDarkNow() ? '#0b0d10' : '#ffffff');
   var metas = document.querySelectorAll('meta[name="theme-color"]');
   for (var i = 0; i < metas.length; i++) {
     metas[i].setAttribute('content', color);
@@ -3819,6 +4204,7 @@ function dietSheetHTML(date){
     '<button data-act="diet-weight">저장</button></div>' +
     '<div class="note" style="margin-top:7px">목표 <b>' + g.weight + 'kg</b> · 최근 ' + fmtW(latestWeight()) + 'kg' +
       (latestWeight() > g.weight ? ' · <b>' + fmtW(latestWeight() - g.weight) + 'kg</b> 남았어요' : ' · 목표 도달!') + '</div></div>';
+  h += '<button class="ib-link" data-act="inbody">＋ 인바디(체성분) 기록</button>';
   h += '<button class="crea-toggle' + (crea ? ' on' : '') + '" data-act="creatine" data-d="' + date + '"><span class="box">' + ICON.check + '</span>' +
     '<b>크레아틴 5g 섭취</b><small>' + (crea ? '완료' : '눌러서 체크') + '</small></button>';
   h += '<div class="note" style="text-align:center;margin-top:16px">목표 하루 <b>' + fmtNum(g.kcal) + 'kcal · 단백질 ' + g.protein + 'g</b> · 목표 체중 <b>' + g.weight + 'kg</b><br>' +
@@ -3852,6 +4238,120 @@ function saveTodayWeight(){
   save(); buzz(20); openDietSheet(dt); renderKeep();
   var goal = dietGoal().weight;
   toast(fmtDate(dt) + ' 체중 ' + fmtW(kg) + 'kg 저장' + (kg > goal ? ' · 목표까지 ' + fmtW(kg - goal) + 'kg' : ' · 목표 도달!'));
+}
+
+/* ── v4.0 · 인바디 기록 (한 달에 한 번 체중 · 골격근량 · 체지방률) ─────────
+   S.inbodyLogs = [{ id, date, weight, smm, pbf, fatMass, score }]
+   체지방량 = 체중 × 체지방률 / 100 (소수 1자리) · 체중은 그날 weightLogs에도 같이 저장 */
+function inbodyList(){
+  return (S.inbodyLogs || []).slice().sort(function(a, b){
+    return a.date < b.date ? -1 : (a.date > b.date ? 1 : 0);
+  });
+}
+function inbodyLatest(){ var l = inbodyList(); return l.length ? l[l.length - 1] : null; }
+function inbodyPrevOf(rec){
+  var l = inbodyList(), prev = null;
+  for (var i = 0; i < l.length; i++) if (l[i].date < rec.date) prev = l[i];
+  return prev;
+}
+function inbodyFat(r){
+  if (!r || !(+r.weight > 0) || !(+r.pbf > 0)) return null;
+  return Math.round((+r.weight) * (+r.pbf) / 10) / 10;
+}
+/* 증감 표시 — goodDown=true면 줄어드는 게 좋은 지표(체중·체지방) */
+function ibDelta(cur, prev, unit, goodDown){
+  if (cur == null || prev == null) return '<span class="ib-d">이전 기록 없음</span>';
+  var d = Math.round((cur - prev) * 10) / 10;
+  if (Math.abs(d) < 0.05) return '<span class="ib-d">±0' + unit + '</span>';
+  var up = d > 0;
+  var good = goodDown ? !up : up;
+  return '<span class="ib-d ' + (good ? 'good' : 'bad') + '">' + (up ? '+' : '−') +
+    Math.abs(d).toFixed(1) + unit + '</span>';
+}
+function inbodyCardHTML(){
+  var cur = inbodyLatest(), prev = cur ? inbodyPrevOf(cur) : null;
+  var h = '<div class="card ib-card" data-act="inbody">';
+  h += '<div class="ib-head"><div class="ib-tt"><b>인바디 기록</b><span>' +
+    (cur ? fmtDateLong(cur.date) + (prev ? ' · ' + fmtDate(prev.date) + ' 대비' : ' · 첫 기록')
+         : '한 달에 한 번 체성분을 남겨 보세요') + '</span></div>' +
+    '<button class="ib-add" data-act="inbody">＋ 인바디 입력</button></div>';
+  if (!cur) {
+    h += '<div class="ib-empty">체중 · 골격근량 · 체지방률을 넣으면 체지방량과 지난달 대비 변화가 여기에 쌓입니다.</div>';
+  } else {
+    h += '<div class="ib-grid">' +
+      '<div class="ib-cell"><span>체중</span><b>' + fmtW(cur.weight) + '<small>kg</small></b>' +
+        ibDelta(+cur.weight, prev ? +prev.weight : null, 'kg', true) + '</div>' +
+      '<div class="ib-cell"><span>골격근량</span><b>' + fmtW(cur.smm) + '<small>kg</small></b>' +
+        ibDelta(+cur.smm, prev ? +prev.smm : null, 'kg', false) + '</div>' +
+      '<div class="ib-cell"><span>체지방률</span><b>' + fmtW(cur.pbf) + '<small>%</small></b>' +
+        ibDelta(+cur.pbf, prev ? +prev.pbf : null, '%', true) + '</div>' +
+      '<div class="ib-cell"><span>체지방량</span><b>' + fmtW(inbodyFat(cur)) + '<small>kg</small></b>' +
+        ibDelta(inbodyFat(cur), inbodyFat(prev), 'kg', true) + '</div>' +
+    '</div>';
+    h += '<div class="ib-foot"><span>체지방량 = 체중 × 체지방률</span><span>' +
+      (cur.score ? '인바디 점수 <b>' + cur.score + '</b>' : '점수는 선택 입력') + '</span></div>';
+  }
+  return h + '</div>';
+}
+function openInbodySheet(){
+  var cur = inbodyLatest();
+  var h = sheetHead('인바디 기록', cur ? '최근 ' + fmtDateLong(cur.date) + ' · 한 달에 한 번' : '체중 · 골격근량 · 체지방률');
+  h += '<div class="sheet-body" style="flex:1;min-height:0">';
+  h += '<div class="ib-form">' +
+    '<label class="ib-f"><span>날짜</span><input type="date" id="ibDate" value="' + todayISO() + '"></label>' +
+    '<label class="ib-f"><span>체중 (kg)</span><input type="text" id="ibW" inputmode="decimal" autocomplete="off" placeholder="예: 72.4" value="' + (cur ? fmtW(cur.weight) : '') + '"></label>' +
+    '<label class="ib-f"><span>골격근량 (kg)</span><input type="text" id="ibM" inputmode="decimal" autocomplete="off" placeholder="예: 33.5" value="' + (cur ? fmtW(cur.smm) : '') + '"></label>' +
+    '<label class="ib-f"><span>체지방률 (%)</span><input type="text" id="ibP" inputmode="decimal" autocomplete="off" placeholder="예: 19.8" value="' + (cur ? fmtW(cur.pbf) : '') + '"></label>' +
+    '<label class="ib-f"><span>인바디 점수 (선택)</span><input type="text" id="ibS" inputmode="numeric" autocomplete="off" placeholder="예: 74" value="' + (cur && cur.score ? cur.score : '') + '"></label>' +
+  '</div>';
+  h += '<div class="note" style="margin-top:9px">체지방량은 <b>체중 × 체지방률 / 100</b>으로 자동 계산되고, 체중은 그날 체중 기록에도 같이 저장됩니다.</div>';
+  h += '<button class="ib-save" data-act="inbody-save">저장</button>';
+  var list = inbodyList().slice(-6).reverse();
+  if (list.length) {
+    h += '<div class="det-sec"><h4>최근 기록 · ' + inbodyList().length + '건</h4><div class="ib-hist">';
+    list.forEach(function(r){
+      h += '<div class="ib-hrow"><span class="ib-hd">' + fmtDate(r.date) + '</span>' +
+        '<span class="ib-hv">' + fmtW(r.weight) + 'kg · ' + fmtW(r.smm) + 'kg · ' + fmtW(r.pbf) + '% · ' + fmtW(inbodyFat(r)) + 'kg</span>' +
+        '<button class="ib-del" data-act="inbody-del" data-id="' + esc(r.id) + '" aria-label="삭제">✕</button></div>';
+    });
+    h += '</div></div>';
+  }
+  h += '</div>';
+  openSheet(h);
+}
+function saveInbodyFromForm(){
+  function num(id){
+    var el = document.getElementById(id);
+    if (!el) return NaN;
+    return parseFloat(String(el.value).replace(',', '.').replace(/[^0-9.]/g, ''));
+  }
+  var dEl = document.getElementById('ibDate');
+  var date = (dEl && /^\d{4}-\d{2}-\d{2}$/.test(String(dEl.value))) ? String(dEl.value) : todayISO();
+  var w = num('ibW'), m = num('ibM'), p = num('ibP'), sc = num('ibS');
+  if (!(w > 20 && w < 300)) { toast('체중을 20~300kg 사이로 적어 주세요'); var e1 = document.getElementById('ibW'); if (e1) e1.focus(); return; }
+  if (!(m > 0 && m < 100)) { toast('골격근량을 적어 주세요'); var e2 = document.getElementById('ibM'); if (e2) e2.focus(); return; }
+  if (!(p > 0 && p < 70)) { toast('체지방률을 1~70% 사이로 적어 주세요'); var e3 = document.getElementById('ibP'); if (e3) e3.focus(); return; }
+  var wt = Math.round(w * 10) / 10, sm = Math.round(m * 10) / 10, pf = Math.round(p * 10) / 10;
+  var rec = { id: uid('ib'), date: date, weight: wt, smm: sm, pbf: pf,
+    fatMass: Math.round(wt * pf / 10) / 10, score: (sc > 0 ? Math.round(sc) : null) };
+  if (!Array.isArray(S.inbodyLogs)) S.inbodyLogs = [];
+  var hit = null;
+  S.inbodyLogs.forEach(function(r){ if (r && r.date === date) hit = r; });
+  if (hit) { hit.weight = rec.weight; hit.smm = rec.smm; hit.pbf = rec.pbf; hit.fatMass = rec.fatMass; hit.score = rec.score; }
+  else S.inbodyLogs.push(rec);
+  S.inbodyLogs.sort(function(a, b){ return a.date < b.date ? -1 : (a.date > b.date ? 1 : 0); });
+  setWeight(date, rec.weight);
+  save(); buzz(20); closeSheet(); render();
+  toast('인바디 저장 · ' + fmtDate(date) + ' ' + fmtW(rec.weight) + 'kg · 체지방량 ' + fmtW(rec.fatMass) + 'kg');
+}
+function delInbody(id){
+  var hit = null;
+  (S.inbodyLogs || []).forEach(function(r){ if (r && r.id === id) hit = r; });
+  if (!hit) { toast('기록을 찾지 못했어요'); return; }
+  if (!confirm(fmtDate(hit.date) + ' 인바디 기록을 지울까요?')) return;
+  S.inbodyLogs = (S.inbodyLogs || []).filter(function(r){ return !(r && r.id === id); });
+  save(); openInbodySheet(); render();
+  toast('인바디 기록을 지웠어요');
 }
 
 /* ── v3.6 · 삭제 확인 모달 ──────────────────────────────── */
@@ -4076,24 +4576,88 @@ function todayHTML(){
   return todayHomeHTML();
 }
 
-/* ── 다이어트 홈: 오늘 할 루틴 고르기 ──────────────────── */
+/* ── 다이어트 홈: 오늘 할 루틴 고르기 (v4.0 · 7일 스트립 + 2열 대시보드) ── */
+function weekStartISO(){
+  var d = new Date(); d.setHours(0,0,0,0);
+  d.setDate(d.getDate() - ((d.getDay() + 6) % 7));
+  return isoOf(d);
+}
+function dayVolume(iso){
+  var v = 0;
+  S.sessions.forEach(function(s){ if (s.date === iso && s.kind !== 'futsal') v += sessionVolume(s); });
+  return v;
+}
+/* 월~일 7일 미니 스트립 — 운동한 날 원형 하이라이트(웨이트/풋살), 오늘은 파란 링 */
+function weekStripHTML(){
+  var start = weekStartISO(), tISO = todayISO();
+  var h = '<div class="v4-week">';
+  for (var i = 0; i < 7; i++) {
+    var iso = shiftISO(start, i), dt = parseISO(iso);
+    var hasW = S.sessions.some(function(s){ return s.date === iso && s.kind !== 'futsal'; });
+    var plan = futPlanOn(iso);
+    var hasF = S.sessions.some(function(s){ return s.date === iso && s.kind === 'futsal'; }) || !!(plan && futDone(plan));
+    var cls = 'v4-day';
+    if (hasW && hasF) cls += ' has-b';
+    else if (hasW) cls += ' has-w';
+    else if (hasF) cls += ' has-f';
+    if (iso === tISO) cls += ' today';
+    if (iso > tISO) cls += ' future';
+    h += '<button class="' + cls + '" data-act="open-day" data-d="' + iso + '" aria-label="' +
+      (dt.getMonth() + 1) + '월 ' + dt.getDate() + '일"><span class="wd">' + WD[dt.getDay()] +
+      '</span><span class="dd">' + dt.getDate() + '</span></button>';
+  }
+  return h + '</div>';
+}
+/* 왼쪽 카드 — 이번 주 7일 볼륨 막대 */
+function weekVolHTML(){
+  var start = weekStartISO(), tISO = todayISO(), arr = [], mx = 0, tot = 0;
+  for (var i = 0; i < 7; i++) {
+    var iso = shiftISO(start, i), v = dayVolume(iso);
+    arr.push({ iso: iso, v: v });
+    tot += v; if (v > mx) mx = v;
+  }
+  var h = '<div class="v4-dcard" data-act="tab" data-tab="stats"><h3>이번 주 볼륨</h3><div class="v4-vol">';
+  arr.forEach(function(d){
+    var pct = (mx > 0 && d.v > 0) ? Math.max(8, d.v / mx * 100) : 4;
+    h += '<div class="bar' + (d.v > 0 ? '' : ' off') + (d.iso === tISO ? ' today' : '') +
+      '"><i style="height:' + pct.toFixed(1) + '%"></i></div>';
+  });
+  h += '</div><div class="v4-vaxis">';
+  arr.forEach(function(d){
+    var dt = parseISO(d.iso);
+    h += '<span class="' + (d.iso === tISO ? 'today' : '') + '">' + WD[dt.getDay()] + '</span>';
+  });
+  h += '</div><div class="v4-vsum"><b>' + fmtNum(tot) + '</b>kg</div></div>';
+  return h;
+}
+/* 오른쪽 카드 — 피로가 많이 남은 부위 3개(회복률) */
+function recoveryDashHTML(){
+  var fm = fatigueMap();
+  var rows = PARTS.map(function(p){ return { name: p.name, rec: Math.round(100 - fm[p.id]) }; })
+    .sort(function(a, b){ return a.rec - b.rec; }).slice(0, 3);
+  var h = '<div class="v4-dcard" data-act="tab" data-tab="stats"><h3>근육 회복</h3><div class="v4-rec">';
+  rows.forEach(function(r){
+    var cls = r.rec < 45 ? 'low' : (r.rec < 75 ? 'mid' : 'ok');
+    h += '<div class="rc ' + cls + '"><b>' + r.name + '</b><span>' + r.rec + '%</span></div>';
+  });
+  h += '</div><div class="v4-vsum">낮을수록 피로 누적</div></div>';
+  return h;
+}
 function todayHomeHTML(){
   var adv = buildAdvice();
-  var w = weeklyFreq(), vol = totalVolumeIn(0, 7);
   var h = '';
   if (S.active) h += liveBannerHTML();
-  h += '<div class="home-hd rise">' +
-    '<div class="hd-top"><div class="d">' + fmtDateLong(todayISO()) + '</div>' + cloudChipHTML() + '</div>' +
-    '<h1>오늘은 <em>' + esc(adv.recName) + '</em> 어때요?</h1>' +
-    '<div class="weekbar">' +
-      '<div class="wk k1"><span>이번 주</span><b>' + w + '<small>회</small></b></div>' +
-      '<div class="wk"><span>총 볼륨</span><b>' + fmtNum(vol) + '<small>kg</small></b></div>' +
-      '<div class="wk"><span>총 세트</span><b>' + weeklySetCount() + '<small>세트</small></b></div>' +
-    '</div>' +
-  '</div>';
+  h += weekStripHTML();
+  h += '<div class="v4-lead"><h2>오늘은 <em>' + esc(adv.recName) + '</em> 어때요?</h2>' +
+    '<div class="v4-lead-r">' + cloudChipHTML() +
+    '<button class="v4-cond" data-act="cond">컨디션</button></div></div>';
+  h += '<div class="v4-dash">' + weekVolHTML() + recoveryDashHTML() + '</div>';
   h += todayDoneCardHTML();
   h += dietCardHTML();
+  h += '<div class="sec"><h2>빠른 시작</h2><span class="hint">가슴 · 등 · 어깨 · 팔</span></div>';
   h += routineGridHTML(adv.routine);
+  h += '<div class="sec"><h2>풋살 일정</h2><span class="hint">' +
+    (futUpcoming().length ? '예정 ' + futUpcoming().length + '건' : '등록하기') + '</span></div>';
   h += futsalCardHTML();
   var last = S.sessions.slice(-1)[0];
   h += '<button class="home-link" data-act="tab" data-tab="record">' + ICON.lift +
@@ -4102,7 +4666,7 @@ function todayHomeHTML(){
         (last.kind === 'futsal' ? (last.minutes || 90) + '분' : fmtNum(sessionVolume(last)) + 'kg') + '</span>'
       : '<span>아직 기록이 없어요 · 첫 운동을 시작해 보세요</span>') +
     '<span class="go">기록</span></button>';
-  h += '<div class="note" style="text-align:center;margin-top:24px;opacity:.75">핏로그 v3.9.1 · 아이폰 홈 화면에 추가해 쓰세요</div>';
+  h += '<div class="note" style="text-align:center;margin-top:24px;opacity:.75">핏로그 v4.0 · 아이폰 홈 화면에 추가해 쓰세요</div>';
   return h;
 }
 
@@ -4812,6 +5376,10 @@ function statsHTML(){
   h += '<div class="sec"><h2>종합 요약</h2><span class="hint">이번 주 · ' + fmtDate(agoISO(6)) + '~오늘</span></div>';
   h += summaryCardHTML();
 
+  /* ①-b v4.0 · 인바디 (월 1회 체성분) */
+  h += '<div class="sec"><h2>인바디</h2><span class="hint">월 1회 체성분</span></div>';
+  h += inbodyCardHTML();
+
   /* ② 주간 운동 총 무게 (무게×횟수) */
   h += '<div class="sec"><h2>주간 운동 총 무게</h2><span class="hint">최근 6주 · 무게×횟수 합계</span></div>';
   var wkCount = 0;
@@ -4857,7 +5425,7 @@ function statsHTML(){
     return '<div class="hist-row"><span class="d">' + fmtDate(s.date) + '</span><span class="n">' + esc(s.kind === 'futsal' ? '풋살' : routineName(s.routine)) + '</span><span class="v">' + (s.kind === 'futsal' ? (s.minutes || 90) + '분' : fmtNum(sessionVolume(s)) + 'kg') + '</span></div>';
   }).join('') : '<div class="note" style="margin:0">기록이 없습니다.</div>') + '</div>';
 
-  h += '<div class="note" style="text-align:center;margin-top:16px;opacity:.8">핏로그 v3.9.1 · 단일 HTML · 기기 저장 + 클라우드 동기화</div>';
+  h += '<div class="note" style="text-align:center;margin-top:16px;opacity:.8">핏로그 v4.0 · 단일 HTML · 기기 저장 + 클라우드 동기화</div>';
   return h;
 }
 
@@ -4911,7 +5479,7 @@ function openSettings(){
     '<button class="tool wide" data-act="reset" style="color:var(--fail)">모든 기록 초기화</button>' +
   '</div>' +
     '<div class="note" style="margin-top:8px">내보낸 파일은 다른 기기에서 그대로 불러올 수 있어요. <b>모든 기록 초기화</b>는 되돌릴 수 없습니다.</div></div>';
-  h += '<div class="det-sec"><h4>정보</h4><div class="note">핏로그 v3.9.1 · 종목 ' + allExList().length + '개(내 종목 ' + customExList().length + ') · 식단 ' + (S.dietLogs || []).length + '건 · 기록은 이 기기에 저장되고 로그인 시 클라우드에 백업</div></div>';
+  h += '<div class="det-sec"><h4>정보</h4><div class="note">핏로그 v4.0 · 종목 ' + allExList().length + '개(내 종목 ' + customExList().length + ') · 식단 ' + (S.dietLogs || []).length + '건 · 기록은 이 기기에 저장되고 로그인 시 클라우드에 백업</div></div>';
   h += '</div>';
   openSheet(h);
 }
@@ -5675,6 +6243,10 @@ function cloudMerge(base, other, keepOtherActive){
   out.creatine = cloudUniq((out.creatine || []).concat(o.creatine || [])).sort();
   out.weights = cloudWeights(out.weights, o.weights);
   out.customExercises = cloudUnion(out.customExercises, o.customExercises, function(a, b){ return String(a.id) < String(b.id) ? -1 : 1; });
+  out.inbodyLogs = cloudUnion(out.inbodyLogs, o.inbodyLogs, function(a, b){
+    var x = String(a.date || ''), y = String(b.date || '');
+    return x < y ? -1 : (x > y ? 1 : 0);
+  });
   out.setup = Object.assign({}, o.setup || {}, out.setup || {});
   /* v3.9.1 · 화면 밝기는 '마지막으로 바꾼 시각(themeAt)'이 가장 최근인 쪽을 채택.
      이 기기가 기본값(themeAt 0)이면 클라우드에서 고른 밝기를 그대로 쓰고,
@@ -6039,6 +6611,18 @@ function onAction(el){
       if (document.getElementById('dName')) openDietSheet(dietDate || todayISO());
       renderKeep();
       toast(v ? '크레아틴 5g 체크 완료' : '크레아틴 체크를 풀었어요');
+      break;
+
+    case 'inbody':
+      openInbodySheet();
+      break;
+
+    case 'inbody-save':
+      saveInbodyFromForm();
+      break;
+
+    case 'inbody-del':
+      delInbody(el.getAttribute('data-id'));
       break;
 
     case 'goal-save':
