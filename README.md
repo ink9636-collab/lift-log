@@ -1,14 +1,28 @@
 # 리프트 로그 — 웨이트 기록 웹앱 (v3)
 
-성원 님 개인용 웨이트 트레이닝 기록 앱입니다. 빌드도 서버도 필요 없이 **`index.html` 파일 하나**로 동작합니다.
-(순수 HTML + CSS + Vanilla JS · `localStorage` 저장 · 인라인 SVG 동작 도식)
+성원 님 개인용 웨이트 트레이닝 기록 앱입니다. 빌드도 서버도 필요 없이 **`index.html` + `assets/*.png`** 만으로 동작합니다.
+(순수 HTML + CSS + Vanilla JS · `localStorage` 저장 · 종목 그림은 3D 일러스트 PNG)
 
-- 파일: `work/weight-log-prototype/index.html` · `work/lift-log-repo/index.html` (동일)
+- 파일: `work/weight-log-prototype/` · `work/lift-log-repo/` (동일 — `index.html` + `assets/` 30장)
 - 배포: https://ink9636-collab.github.io/lift-log/
 
 ---
 
 ## 1. v3에서 달라진 것 (2026-11-28)
+
+### 1-0b. v3.3 — 30종목 3D 해부학 일러스트 · 하단 빈 알약 완전 제거 · 버튼 겹침 수정 (2026-11-28 저녁)
+
+성원 님이 실제 아이폰 PWA 스크린샷(IMG_7699·IMG_7700)과 "사람도 이게 최선인가요.." 피드백으로 요청한 3가지를 반영했습니다.
+
+| 항목 | 이전 | 지금 |
+|---|---|---|
+| 30종목 동작 그림 | FIG3 엔진의 벡터 마네킹 SVG | **3D 해부학 피트니스 일러스트 PNG 30장** (`assets/{ex.id}.png`). 회색 근육 마네킹 + 타깃 근육만 초록 글로우 + 순백 배경, 흰 4:3 캔버스에 인물 크기 통일(최대 900px, 장당 100~400KB, 합계 약 6.6MB). 운동 도감 카드·종목 상세·종목 추가 피커·운동 중 목록 썸네일에 모두 적용 |
+| 그림 로딩 실패 | – | `<img>` 로딩이 실패하면(`onerror`) 컨테이너에 `nofig`가 붙어 예전 FIG3 벡터 그림이 그대로 폴백 |
+| 하단 빈 흰 알약 | `.dock.off`에 `translateY`+`opacity:0`+`visibility:hidden`만 줘서 iOS WebKit이 `backdrop-filter:blur(22px)`·`border` 레이어를 남겨 safe-area에 빈 알약으로 보임 | **`.dock.off{display:none !important}`** — 레이아웃·렌더에서 완전히 제거. 운동 세트 화면에서 `#dock`을 띄울 때는 `.off`가 빠져 정상 표시 |
+| `+ 종목 추가` 버튼 | 하단 미니 바 오른쪽 위에 살짝 겹쳐 보임 | `.fab` 의 `bottom` 을 `calc(var(--tab-h) + 98px + env(safe-area-inset-bottom))` 로 올려 미니 바 위에 24px 이상 띄움 |
+
+- 이미지 컨테이너는 다크 모드에서도 흰 배경 + `object-fit: contain` 이라 일러스트가 깔끔하게 보입니다(`.exfig`).
+- 이미지는 `loading="lazy"` 로 지연 로딩합니다. 새 종목을 추가할 때는 `assets/{id}.png` 파일만 같은 규격(흰 4:3)으로 넣으면 자동 적용됩니다.
 
 ### 1-0a. v3.2 — 하단바 정리 · 부위 아이콘 · 동작 그림 전면 교체 (2026-11-28 오후)
 
