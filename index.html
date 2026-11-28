@@ -64,7 +64,7 @@
   --fig-mu:rgba(122,186,52,.42);
   --fig-lb:#8a9a94;
   --r-lg:24px; --r-md:18px; --r-sm:12px;
-  --tab-h:64px;
+  --tab-h:60px;
   --sans:-apple-system,BlinkMacSystemFont,"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
 }
 /* ── tokens · dark (시스템 다크) ───────────────────────── */
@@ -860,13 +860,13 @@ svg{display:block}
 .xmenu:active{background:var(--surface-2)}
 
 /* 근육 지도 썸네일 */
-.mmap{width:34px;height:46px;overflow:visible}
-.mmap .base{fill:var(--fig-eq-fill2);stroke:var(--line-2);stroke-width:.7}
+.mmap{width:36px;height:48px;overflow:visible}
+.mmap .base{fill:var(--fig-eq);stroke:none}
 .mmap .hi{fill:var(--fig-mu)}
 .mmap .hs{stroke:var(--fig-mu);stroke-width:4;stroke-linecap:round;fill:none}
 
 /* 하단 플로팅 · 미니 바 */
-.fab{position:absolute;right:16px;bottom:calc(var(--tab-h) + 88px);z-index:60;
+.fab{position:absolute;right:16px;bottom:calc(var(--tab-h) + 86px + env(safe-area-inset-bottom));z-index:60;
   display:inline-flex;align-items:center;gap:8px;padding:15px 21px 15px 16px;border-radius:999px;
   background:#12181b;color:#f2fff8;font-size:13.5px;font-weight:850;letter-spacing:-.2px;
   box-shadow:0 20px 38px -18px rgba(0,0,0,.6)}
@@ -877,7 +877,7 @@ svg{display:block}
 }
 html[data-theme="dark"] .fab{background:#c9f66d;color:#0b1204;box-shadow:0 20px 38px -18px rgba(200,245,107,.45)}
 html[data-theme="light"] .fab{background:#12181b;color:#f2fff8}
-.mini{padding:7px 10px 7px 7px;position:absolute;left:12px;right:12px;bottom:calc(var(--tab-h) + 10px);z-index:65;
+.mini{padding:7px 10px 7px 7px;position:absolute;left:12px;right:12px;bottom:calc(var(--tab-h) + 10px + env(safe-area-inset-bottom));z-index:65;
   display:flex;align-items:center;gap:8px;border-radius:999px;
   background:var(--dock-bg);border:1px solid var(--dock-border);
   backdrop-filter:blur(22px) saturate(1.2);-webkit-backdrop-filter:blur(22px) saturate(1.2);
@@ -984,7 +984,7 @@ html[data-theme="light"] .fab{background:#12181b;color:#f2fff8}
 </div>
 <script>
 /* ============================================================
-   리프트 로그 v2 — 짐워크식 운동 중 화면 + 라이트/다크 자동 테마
+   리프트 로그 v3 — 오늘의 운동 리스트 중심 화면 + 라이트/다크 자동 테마
    단일 파일 · localStorage · 인라인 SVG · 외부 의존성 없음
    ============================================================ */
 
@@ -2493,9 +2493,9 @@ function muscleMap(part){
   return '<svg class="mmap" viewBox="0 0 40 58" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
     '<circle class="base" cx="20" cy="7.4" r="4.4"/>' +
     '<path class="base" d="M9.6 16.6c6.6-2.4 14.2-2.4 20.8 0l-1.5 14.6c-5.9 2.6-12 2.6-17.8 0z"/>' +
-    '<path class="hs" style="stroke:var(--fig-eq-fill2);stroke-width:4.4" d="M9.6 18 7.6 29.2M30.4 18l2 11.2"/>' +
+    '<path class="hs" style="stroke:var(--fig-eq);stroke-width:4.4" d="M9.6 18 7.6 29.2M30.4 18l2 11.2"/>' +
     '<path class="base" d="M13.4 32.2h13.2l-.6 3.6H14z"/>' +
-    '<path class="hs" style="stroke:var(--fig-eq-fill2);stroke-width:4.6" d="M16.4 37.2v14.2M23.6 37.2v14.2"/>' +
+    '<path class="hs" style="stroke:var(--fig-eq);stroke-width:4.6" d="M16.4 37.2v14.2M23.6 37.2v14.2"/>' +
     (hi[part] || '') + '</svg>';
 }
 
@@ -3059,7 +3059,7 @@ function statsHTML(){
     return '<div class="hist-row"><span class="d">' + fmtDate(s.date) + '</span><span class="n">' + esc(s.kind === 'futsal' ? '풋살' : routineName(s.routine)) + '</span><span class="v">' + (s.kind === 'futsal' ? (s.minutes || 90) + '분' : fmtNum(sessionVolume(s)) + 'kg') + '</span></div>';
   }).join('') : '<div class="note" style="margin:0">기록이 없습니다.</div>') + '</div>';
 
-  h += '<div class="note" style="text-align:center;margin-top:16px;opacity:.8">리프트 로그 v2 · 단일 HTML · 로컬 저장</div>';
+  h += '<div class="note" style="text-align:center;margin-top:16px;opacity:.8">리프트 로그 v3 · 단일 HTML · 로컬 저장</div>';
   return h;
 }
 
@@ -3104,7 +3104,7 @@ function openSettings(){
     '<button class="tool wide" data-act="seed">최근 2주 예시 데이터로 복원</button>' +
     '<button class="tool wide" data-act="reset" style="color:var(--fail)">모든 기록 초기화</button>' +
   '</div></div>';
-  h += '<div class="det-sec"><h4>정보</h4><div class="note">리프트 로그 v2 · 종목 ' + EX.length + '개 · 기록은 이 기기(localStorage)에만 저장 · 서버 전송 없음</div></div>';
+  h += '<div class="det-sec"><h4>정보</h4><div class="note">리프트 로그 v3 · 종목 ' + EX.length + '개 · 기록은 이 기기(localStorage)에만 저장 · 서버 전송 없음</div></div>';
   h += '</div>';
   openSheet(h);
 }
