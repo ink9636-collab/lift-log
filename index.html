@@ -2431,7 +2431,9 @@ function sessionsOn(date){
   return S.sessions.filter(function(s){ return s.date === date; });
 }
 function hasGwRecord(){
-  return S.sessions.some(function(s){ return s.note === '짐워크 기록 가져오기'; });
+  return S.sessions.some(function(s){
+    return s.note === '짐워크 기록 가져오기' || (s.date === GW_DATE && s.kind !== 'futsal');
+  });
 }
 function calHTML(){
   if (!calYM) { var n = new Date(); calYM = { y:n.getFullYear(), m:n.getMonth() }; }
