@@ -1,14 +1,31 @@
-# 리프트 로그 — 웨이트 기록 웹앱 (v3)
+# 핏로그 (fitlog) — 운동 기록 웹앱 (v3.5)
 
-성원 님 개인용 웨이트 트레이닝 기록 앱입니다. 빌드도 서버도 필요 없이 **`index.html` + `assets/*.png`** 만으로 동작합니다.
-(순수 HTML + CSS + Vanilla JS · `localStorage` 저장 · 종목 그림은 3D 일러스트 PNG)
+성원 님 개인용 운동 기록 앱 **핏로그**입니다. 빌드도 서버도 필요 없이 **`index.html` + `assets/*.png`** 만으로 동작합니다.
+(순수 HTML + CSS + Vanilla JS · `localStorage` 저장 · 종목 그림은 3D 일러스트 PNG · 앱 아이콘은 흰 바탕 `fitlog` 워드마크)
 
-- 파일: `work/weight-log-prototype/` · `work/lift-log-repo/` (동일 — `index.html` + `assets/` 35장 = 종목 30 + 부위 5)
+- 파일: `work/weight-log-prototype/` · `work/lift-log-repo/` (동일 — `index.html` + `assets/` 37장 = 종목 30 + 부위 5 + 앱 아이콘 2)
 - 배포: https://ink9636-collab.github.io/lift-log/
 
 ---
 
 ## 1. v3에서 달라진 것 (2026-11-28)
+
+### 1-0d. v3.5 — 이름·아이콘 **핏로그(fitlog)** · 상단 헤더 선명 · 이번 주 3열 스탯 · 글씨 한 단계 상향 (2026-11-28 밤)
+
+성원 님이 플랩풋볼 앱 아이콘(IMG_7705) 느낌을 기준으로 새 이름 **핏로그(아이콘 `fitlog`)** 를 고르고, 이어서 상단 헤더 흐림 제거·이번 주 상태 부각·글씨 확대를 요청해 반영했습니다.
+
+| 항목 | 이전 | 지금 |
+|---|---|---|
+| 앱 이름 | 리프트 로그 · 웨이트 기록 | **핏로그 · 운동 기록** (`<title>` · `apple-mobile-web-app-title` · PWA manifest `name`/`short_name` · 상단 로고 제목 · 화면 안내 문구 전부) |
+| 홈 화면 아이콘 | 초록 바탕 아령 SVG(데이터 URI) | **`assets/app-icon.png`(512×512) · `app-icon-180.png`** — 순백 캔버스에 차콜 `#1C1E21` 굵은 이탤릭 소문자 워드마크 `fitlog`. `apple-touch-icon`(180/512) · `icon` 모두 교체 |
+| 상단 헤더 로고 | 초록 그라데이션 아령 박스 | **`app-icon.png` 이미지**(40px 라운드 사각 · 은은한 테두리) |
+| 상단 헤더 배경 | `var(--bg)` 반투명 느낌 | **완전 불투명 `var(--tabbar-solid)`** + 하단 1px 구분선 + 은은한 그림자, `backdrop-filter:none`(운동 중 `.wo-top`도 동일) |
+| 이번 주 상태 | `이번 주 5회 · 36,627kg · 평균 RPE 8.8` 회색 한 줄 | **3열 스탯 바** — `이번 주 5회`(초록 강조) / `총 볼륨 36,627kg` / `평균 RPE 8.8`. 숫자 21px 900 굵기, 칸 사이 세로 구분선 |
+| 글씨 크기 | v3.4에서 11.5~13px로 상향한 상태 | 글꼴 크기 **168곳을 한 단계씩(+1~1.5px) 추가 상향** — 11.5→12.5 · 12.5→13.5 · 13→14 · 14→15 · 15→16 · 19→20 · 21→22 · 23→24 |
+| 데이터 | – | `localStorage` 키 `liftlog.sante.v1` **그대로** — 저장된 운동·풋살 기록 유지 |
+
+- 아이콘은 AI 이미지 생성 대신 **Roboto Black Italic(900) 벡터 렌더**로 제작했습니다. 4배 슈퍼샘플(2048px)로 글자마다 그린 뒤 미세 자간을 조정하고 512px로 줄여, 철자가 100% 정확하고 가장자리가 깨지지 않습니다. 워드마크는 캔버스 폭 88%·세로 중앙(잉크 기준), 색 `#1C1E21`, 배경 `#FFFFFF`.
+- 검증 캡처(390×844): `downloads/fitlog-home.png` · `downloads/fitlog-home-dark.png` · `downloads/fitlog-record.png` · `downloads/fitlog-analysis.png`
 
 ### 1-0c. v3.4 — 하단바 비침 제거 · 풋살 완료 자동 전환 · 부위 3D 아이콘 · 헬베티카·가독성 (2026-11-28 밤)
 

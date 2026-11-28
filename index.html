@@ -1068,7 +1068,7 @@ html[data-theme="light"] .fab{background:#12181b;color:#f2fff8}
     <img class="logo" src="./assets/app-icon.png" alt="" aria-hidden="true">
     <div class="brand">
       <h1>핏로그</h1>
-      <p id="hdrSub">오늘의 몸 상태로 루틴을 정합니다</p>
+      <p id="hdrSub">운동 기록</p>
     </div>
     <div class="hdr-badge" id="hdrBadge">—</div>
     <button class="ico-btn" data-act="settings" aria-label="설정">
@@ -2705,7 +2705,7 @@ function normalHeaderHTML(){
   var badge = live
     ? '<div class="hdr-badge live"><span class="pulse"></span><span id="hdrTimer">' + fmtClock(sessionElapsed(S.active)) + '</span></div>'
     : '<div class="hdr-badge">이번 주 ' + weeklyFreq() + '회</div>';
-  var sub = live ? (routineName(S.active.routine) + ' 진행 중') : fmtDateLong(todayISO()) + ' · 오늘의 루틴';
+  var sub = live ? (routineName(S.active.routine) + ' 진행 중') : fmtDateLong(todayISO());
   return '<img class="logo" src="./assets/app-icon.png" alt="" aria-hidden="true">' +
     '<div class="brand"><h1>핏로그</h1><p>' + esc(sub) + '</p></div>' +
     badge +
