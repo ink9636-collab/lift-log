@@ -400,23 +400,62 @@ svg{display:block}
 .chips-scroll{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:1px 16px 2px;margin:0 -16px}
 .chips-scroll::-webkit-scrollbar{display:none}
 
-/* ── quick start ──────────────────────────────────────── */
-.quick{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.qbtn{
-  position:relative;padding:13px 13px 12px;border-radius:19px;
-  background:var(--card-grad);border:1px solid var(--line);
-  overflow:hidden;box-shadow:var(--shadow-sm);
-  transition:transform .1s ease,border-color .15s ease;
-}
-.qbtn:active{transform:scale(.98)}
-.qbtn .ic{line-height:0;display:block;color:var(--muted)}
-.qbtn .ic svg{width:19px;height:19px}
-.qbtn b{display:block;font-size:13.5px;font-weight:850;letter-spacing:-.3px;margin-top:9px;color:var(--txt)}
-.qbtn small{display:block;color:var(--dim);font-size:10.5px;margin-top:3px;line-height:1.4}
-.qbtn .cnt{position:absolute;right:11px;top:12px;font-size:10px;font-weight:800;color:var(--dim);font-variant-numeric:tabular-nums}
-.qbtn.hero{border-color:var(--accent-line);background:linear-gradient(150deg,var(--accent-soft),transparent 62%),var(--card-grad)}
-.qbtn.hero .ic{color:var(--accent)}
-.qbtn.legs{opacity:.92}
+/* ── 자유 운동 · 보조 칩 · 완료 카드 · 풋살 일정 ────────── */
+.free-btn{display:flex;align-items:center;gap:9px;width:100%;margin-top:10px;padding:11px 14px;border-radius:16px;
+  border:1px dashed var(--line-2);background:var(--surface-2);text-align:left;color:var(--txt);transition:background .15s ease}
+.free-btn:active{transform:scale(.99);background:var(--surface-3)}
+.free-btn .ic{line-height:0;color:var(--muted);flex:none}
+.free-btn .ic svg{width:17px;height:17px}
+.free-btn b{font-size:13px;font-weight:850;letter-spacing:-.3px;flex:none}
+.free-btn small{font-size:10.5px;color:var(--dim);font-weight:650;margin-left:1px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.free-btn .go{margin-left:auto;font-size:11px;font-weight:850;color:var(--accent);flex:none}
+.aux-row{display:flex;gap:6px;margin-top:8px}
+.aux-chip{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;padding:9px 6px;border-radius:12px;
+  border:1px solid var(--line);background:transparent;font-size:11px;font-weight:800;color:var(--muted)}
+.aux-chip svg{width:12px;height:12px;opacity:.75;flex:none}
+.aux-chip:active{background:var(--surface-2)}
+.done-card{display:flex;align-items:center;gap:9px;width:100%;margin:0 0 13px;padding:11px 13px;border-radius:15px;
+  background:var(--accent-soft);border:1px solid var(--accent-line);text-align:left}
+.done-card:active{transform:scale(.99)}
+.done-card .dc-ic{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;
+  background:var(--accent-fill);color:var(--on-accent)}
+.done-card .dc-ic svg{width:12px;height:12px}
+.done-card .dc-main{flex:1;min-width:0}
+.done-card .dc-main b{display:block;font-size:12px;font-weight:850;letter-spacing:-.2px;color:var(--txt)}
+.done-card .dc-main span{display:block;font-size:10.5px;color:var(--txt-2);margin-top:1px;font-variant-numeric:tabular-nums}
+.done-card .go{flex:none;font-size:10.5px;font-weight:850;color:var(--accent)}
+.ball{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--surface-3);font-size:14px;line-height:1}
+.fut-card{display:flex;align-items:center;gap:10px;width:100%;margin-top:9px;padding:11px 13px;border-radius:16px;
+  background:var(--surface-2);border:1px solid var(--line);text-align:left}
+.fut-card:active{transform:scale(.99)}
+.fut-card .ft{flex:1;min-width:0}
+.fut-card .ft b{display:block;font-size:12.5px;font-weight:850;letter-spacing:-.2px;color:var(--txt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fut-card .ft small{display:block;font-size:10.5px;color:var(--muted);margin-top:2px}
+.fut-card .go{flex:none;font-size:10.5px;font-weight:850;color:var(--accent)}
+.fut-card.empty{border-style:dashed;background:transparent}
+.fut-card.empty .ft b{color:var(--muted)}
+.fut-form{display:grid;grid-template-columns:1.2fr 1fr;gap:8px}
+.fut-form label{display:block;font-size:10.5px;font-weight:850;color:var(--muted);letter-spacing:.06em}
+.fut-form input{display:block;width:100%;margin-top:6px;padding:12px 11px;border-radius:12px;border:1px solid var(--line-2);
+  background:var(--surface-2);color:var(--txt);font-family:inherit;font-size:14px;font-weight:750;font-variant-numeric:tabular-nums}
+.fut-form input:focus{outline:none;border-color:var(--accent-line);box-shadow:0 0 0 3px var(--accent-soft)}
+.fut-save{width:100%;margin-top:11px;padding:14px;border-radius:14px;background:var(--cta);color:var(--cta-fg);
+  font-size:13.5px;font-weight:900;letter-spacing:-.2px;box-shadow:var(--cta-shadow)}
+.fut-save:active{transform:scale(.99)}
+.fut-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.fut-row:last-child{border-bottom:0;padding-bottom:2px}
+.fut-row .ft{flex:1;min-width:0}
+.fut-row .ft b{display:block;font-size:12.5px;font-weight:850;letter-spacing:-.2px}
+.fut-row .ft span{display:block;font-size:10.5px;color:var(--muted);margin-top:2px}
+.fut-tag{flex:none;font-size:9.5px;font-weight:900;padding:3px 7px;border-radius:7px;background:var(--accent-soft);color:var(--accent)}
+.fut-del{flex:none;width:30px;height:30px;border-radius:9px;background:var(--fail-soft);color:var(--fail);font-size:11px;font-weight:850;display:grid;place-items:center}
+.ed-undone{width:100%;margin-top:10px;padding:11px;border-radius:12px;border:1px dashed var(--accent-line);
+  background:var(--accent-soft);color:var(--accent);font-size:11.5px;font-weight:850}
+.edit-sess{display:inline-flex;align-items:center;gap:5px;margin-top:10px;padding:8px 12px;border-radius:10px;
+  border:1px solid var(--line);background:var(--surface-2);font-size:11px;font-weight:800;color:var(--txt-2)}
+.edit-sess svg{width:12px;height:12px;opacity:.8}
+.edit-sess:active{background:var(--surface-3)}
+.edit-tag{flex:none;font-size:9.5px;font-weight:900;letter-spacing:.04em;padding:4px 7px;border-radius:7px;background:var(--accent-soft);color:var(--accent)}
 
 /* ── stats / log rows ─────────────────────────────────── */
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
@@ -582,6 +621,7 @@ svg{display:block}
 .cal-dot{width:4px;height:4px;border-radius:50%;background:var(--accent-fill)}
 .cal-dot.f{background:var(--mint)}
 .cal-dot.r{background:var(--warm)}
+.cal-dot.p{background:transparent;box-shadow:inset 0 0 0 1px var(--accent);opacity:.95}
 .cal-sum{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;padding-top:11px;border-top:1px solid var(--line);font-size:10.5px;color:var(--muted);font-weight:650}
 .cal-sum b{color:var(--txt);font-weight:850}
 
@@ -910,11 +950,6 @@ html[data-theme="light"] .fab{background:#12181b;color:#f2fff8}
 .rbtn.hero{border-color:var(--accent-line);background:linear-gradient(150deg,var(--accent-soft),transparent 62%),var(--card-grad)}
 .rbtn.hero .ic{color:var(--accent)}
 .rec-tag{position:absolute;right:11px;top:11px;font-size:8.5px;font-weight:900;letter-spacing:.06em;padding:3px 6px;border-radius:6px;background:var(--accent-soft);color:var(--accent)}
-.home-row{display:flex;gap:8px;margin-top:10px}
-.home-btn{flex:1;padding:14px 8px;border-radius:16px;border:1px solid var(--line);background:var(--surface-2);
-  font-size:11.5px;font-weight:800;color:var(--txt-2);display:flex;align-items:center;justify-content:center;gap:6px}
-.home-btn svg{width:13px;height:13px;opacity:.7}
-.home-btn:active{background:var(--surface-3)}
 .home-link{display:flex;align-items:center;gap:9px;width:100%;padding:15px 2px 0;font-size:11.5px;color:var(--muted);font-weight:650;text-align:left}
 .home-link svg{width:14px;height:14px;flex:none;opacity:.75}
 .home-link b{color:var(--txt-2);font-weight:850}
@@ -1459,6 +1494,7 @@ const ICON = {
   chest:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5h16M7 6v12M17 6v12M3 10v4M21 10v4"/></svg>',
   back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M6 7l6 3 6-3M6 17l6-3 6 3"/></svg>',
   arms:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12c0-3 2-5 5-5h4l5 5-5 5H10c-3 0-5-2-5-5z"/><path d="M14 12h5"/></svg>',
+  shoulder:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6.4" r="2.6"/><path d="M3.5 19v-3.2A5.8 5.8 0 0 1 9.3 10h5.4a5.8 5.8 0 0 1 5.8 5.8V19"/><path d="M7 15.5 3.5 12M17 15.5 20.5 12"/></svg>',
   legs:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 3v7l-1.5 5v6M15.5 3v7l1.5 5v6M8.5 10h7"/></svg>',
   pen:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M14.5 6.5l3 3"/></svg>',
   timer:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>',
@@ -1479,11 +1515,13 @@ const ICON = {
 const ROUTINES = {
   chest:{ name:'가슴', tag:'케이블 플라이 · 인클라인 · 프레스', ic:ICON.chest, ids:['cable-fly','smith-incline','chest-press','pec-deck'] },
   back:{  name:'등',   tag:'랫풀다운 · 로우 중심', ic:ICON.back, ids:['lat-pulldown','barbell-row','seated-row'] },
-  arms:{  name:'어깨 · 팔', tag:'프레스 · 레터럴 · 컬', ic:ICON.arms, ids:['ohp','lateral-raise','rear-delt','pushdown','db-curl'] },
+  shoulder:{ name:'어깨', tag:'프레스 · 레터럴 · 리어델트', ic:ICON.shoulder, ids:['ohp','lateral-raise','rear-delt'] },
+  arms:{  name:'팔', tag:'푸시다운 · 컬', ic:ICON.arms, ids:['pushdown','db-curl','hammer-curl'] },
   legs:{  name:'하체 · 코어', tag:'부상 주의 · 가볍게', ic:ICON.legs, ids:['leg-press','plank','cable-crunch'] },
   free:{  name:'자유 운동', tag:'종목을 직접 골라서', ic:ICON.pen, ids:[] }
 };
-const ROUTINE_NAME = {chest:'가슴', back:'등', arms:'어깨 · 팔', legs:'하체 · 코어', free:'자유 운동', push:'상체 Push', pull:'상체 Pull', full:'전신'};
+const ROUTINE_NAME = {chest:'가슴', back:'등', shoulder:'어깨', arms:'팔', 'shoulder-arms':'어깨 · 팔', legs:'하체 · 코어', free:'자유 운동', push:'상체 Push', pull:'상체 Pull', full:'전신'};
+const HOME_ROUTINES = ['chest','back','shoulder','arms'];
 
 const FINE_FATIGUE = [
   {id:'chest',   name:'가슴'},
@@ -1561,18 +1599,65 @@ function roundStep(w, unit){
 function unitName(unit){ return unit === 'lbs' ? 'lbs' : 'kg'; }
 
 function newToday(){
-  return { date: todayISO(), energy:'good', fatigue:[], futsalToday:false, futsalTomorrow:false };
+  return { date: todayISO(), energy:'good', fatigue:[] };
 }
 function blankState(){
   return {
     v: 2,
     sessions: [],
+    futsal: [],
     active: null,
     setup: {},
     prefs: { rest: 120, lift: 'bench', theme: 'auto' },
     today: newToday(),
     seeded: false
   };
+}
+
+/* ── 풋살 일정 (날짜 + 시간으로 직접 등록) ─────────────── */
+function futSort(a, b){ return (a.date + (a.time||'')) < (b.date + (b.time||'')) ? -1 : 1; }
+function futPlans(){ return (S.futsal || []).slice().sort(futSort); }
+function futOn(iso){ return (S.futsal || []).some(function(p){ return p && p.date === iso; }); }
+function futPlanOn(iso){ var l = S.futsal || []; for (var i=0;i<l.length;i++) if (l[i] && l[i].date === iso) return l[i]; return null; }
+function futToday(){ return futOn(todayISO()); }
+function futTomorrow(){ return futOn(agoISO(-1)); }
+function nextFut(){
+  var t = todayISO(), l = futPlans();
+  for (var i=0;i<l.length;i++) if (l[i].date >= t) return l[i];
+  return null;
+}
+function futTime(p){ return (p && p.time) || '20:00'; }
+function fmtDateP(iso){
+  var d = parseISO(iso);
+  return pad2(d.getMonth() + 1) + '/' + pad2(d.getDate()) + '(' + WD[d.getDay()] + ')';
+}
+function futLabel(p){ return fmtDateP(p.date) + ' ' + futTime(p); }
+function futDday(iso){
+  var d = daysAgo(iso);
+  if (d === 0) return '오늘';
+  if (d === -1) return '내일';
+  if (d < -1) return 'D-' + (-d);
+  return (-d) + '일 전';
+}
+function futWhenText(p){
+  var d = daysAgo(p.date);
+  if (d === 0) return '오늘 ' + futTime(p);
+  if (d === -1) return '내일 ' + futTime(p);
+  if (d < -1) return fmtDateP(p.date) + ' ' + futTime(p);
+  return fmtDateP(p.date) + ' ' + futTime(p);
+}
+function addFutPlan(date, time){
+  if (!date) return false;
+  time = time || '20:00';
+  var cur = futPlanOn(date);
+  if (cur) { cur.time = time; return true; }
+  S.futsal.push({ id: uid('f'), date: date, time: time });
+  return false;
+}
+function delFutPlan(id){
+  var l = S.futsal || [];
+  for (var i=0;i<l.length;i++) if (l[i].id === id) { l.splice(i, 1); return true; }
+  return false;
 }
 
 let S = blankState();
@@ -1608,11 +1693,29 @@ function normalize(st){
     s.entries.forEach(function(e){ normalizeEntry(e, false); });
   });
   st.setup = st.setup && typeof st.setup === 'object' ? st.setup : {};
+  st.futsal = Array.isArray(st.futsal) ? st.futsal : [];
+  st.futsal = st.futsal.filter(function(p){
+    if (!p || typeof p !== 'object') return false;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(p.date || ''))) return false;
+    if (!/^\d{2}:\d{2}$/.test(String(p.time || ''))) p.time = '20:00';
+    if (!p.id) p.id = uid('f');
+    return p.date >= agoISO(3);   // 지난 일정은 정리
+  });
+  st.futsal.sort(futSort);
   st.prefs = st.prefs && typeof st.prefs === 'object' ? st.prefs : {};
   if (!st.prefs.rest) st.prefs.rest = 120;
   if (!st.prefs.lift) st.prefs.lift = 'bench';
   if (['auto','light','dark'].indexOf(st.prefs.theme) < 0) st.prefs.theme = 'auto';
   st.today = st.today && typeof st.today === 'object' ? st.today : newToday();
+  // 예전 '오늘/내일 풋살' 토글 → 날짜·시간 일정으로 이전
+  if (st.today.futsalToday) {
+    if (!st.futsal.some(function(p){ return p.date === todayISO(); })) st.futsal.push({ id: uid('f'), date: todayISO(), time: '20:00' });
+  }
+  if (st.today.futsalTomorrow) {
+    if (!st.futsal.some(function(p){ return p.date === agoISO(-1); })) st.futsal.push({ id: uid('f'), date: agoISO(-1), time: '20:00' });
+  }
+  delete st.today.futsalToday;
+  delete st.today.futsalTomorrow;
   if (st.today.date !== todayISO()) {
     var t = newToday();
     t.energy = st.today.energy || 'good';
@@ -1683,7 +1786,7 @@ function seedHistory(){
     ['barbell-row', [[50,10,8],[50,9,9]]],
     ['seated-row', [[45,12,8],[45,12,9]]]
   ]);
-  add(9, 'arms', [
+  add(9, 'shoulder-arms', [
     ['ohp', [[35,8,8],[35,7,9]]],
     ['lateral-raise', [[8,15,8],[8,14,9]]],
     ['pushdown', [[25,12,8],[25,11,9]]],
@@ -1699,7 +1802,7 @@ function seedHistory(){
     ['barbell-row', [[52.5,9,9],[50,10,8]]],
     ['hammer-curl', [[12,12,8],[12,12,9]]]
   ]);
-  add(4, 'arms', [
+  add(4, 'shoulder-arms', [
     ['ohp', [[35,8,8],[35,7,9]]],
     ['lateral-raise', [[8,15,8],[8,15,9]]],
     ['rear-delt', [[5,15,8],[5,15,9]]],
@@ -1914,8 +2017,8 @@ function modFor(ex){
   var t = S.today, f = t.fatigue || [], m = 1;
   if (f.indexOf(ex.part) >= 0) m = Math.min(m, 0.85);
   if (f.indexOf('legs') >= 0 && ex.part === 'legs') m = Math.min(m, 0.8);
-  if (ex.part === 'legs' && t.futsalTomorrow) m = Math.min(m, 0.9);
-  if (ex.part === 'legs' && t.futsalToday) m = Math.min(m, 0.8);
+  if (ex.part === 'legs' && futTomorrow()) m = Math.min(m, 0.9);
+  if (ex.part === 'legs' && futToday()) m = Math.min(m, 0.8);
   if (f.indexOf('triceps') >= 0 && (ex.part === 'chest' || ex.id === 'pushdown' || ex.id === 'ohp')) m = Math.min(m, 0.875);
   if (f.indexOf('biceps') >= 0 && (ex.id === 'db-curl' || ex.id === 'hammer-curl' || ex.id === 'barbell-row')) m = Math.min(m, 0.9);
   if (f.indexOf('shoulder') >= 0 && (ex.id === 'ohp' || ex.id === 'lateral-raise' || ex.id === 'rear-delt' || ex.part === 'chest')) m = Math.min(m, 0.9);
@@ -1967,12 +2070,15 @@ function buildAdvice(){
   var f = t.fatigue || [];
   var has = function(k){ return f.indexOf(k) >= 0; };
   var bullets = [], title = '', routine = 'chest';
+  var fToday = futToday(), fTom = futTomorrow();
+  var todayTime = (futPlanOn(todayISO()) ? futTime(futPlanOn(todayISO())) : '20:00');
+  var tomPlan = futPlanOn(agoISO(-1)), tomTime = tomPlan ? futTime(tomPlan) : '20:00';
   var setTitle = function(s){ if (!title) title = s; };
-  var setRoutine = function(r){ if (!t.futsalToday) routine = r; };
+  var setRoutine = function(r){ if (!fToday) routine = r; };
 
-  if (t.futsalToday) {
+  if (fToday) {
     setTitle('오늘은 <em>풋살</em>, 웨이트는 상체만');
-    bullets.push('풋살 전 하체 고중량·점프 계열은 피하고, <b>상체 40~45분</b>으로 짧게 끝내세요.');
+    bullets.push('오늘 <b>' + todayTime + ' 풋살</b> 전 하체 고중량·점프 계열은 피하고, <b>상체 40~45분</b>으로 짧게 끝내세요.');
     bullets.push('종아리·햄스트링은 풋살 전후 <b>동적 스트레칭 5분</b>이면 충분해요.');
     routine = 'back';
   }
@@ -2010,17 +2116,17 @@ function buildAdvice(){
   if (has('core')) {
     bullets.push('코어가 피로하니 <b>복압을 크게 쓰는 동작은 오늘 제외</b>, 플랭크도 2세트만.');
   }
-  if (t.futsalTomorrow) {
-    bullets.push('내일 풋살이 있으니 <b>하체 고중량은 금지</b>, 상체·코어 위주로 45분 안에 끝내세요.');
+  if (fTom && !fToday) {
+    bullets.push('내일 <b>' + tomTime + ' 풋살</b>이 있으니 <b>하체 고중량은 금지</b>, 상체·코어 위주로 45분 안에 끝내세요.');
   }
   if (t.energy === 'low') {
     bullets.push('에너지가 낮으니 <b>종목당 세트 -1</b>, RPE 8을 넘기지 마세요.');
-  } else if (t.energy === 'great' && f.length === 0 && !t.futsalToday && !t.futsalTomorrow) {
+  } else if (t.energy === 'great' && f.length === 0 && !fToday && !fTom) {
     setTitle('오늘은 <em>점진적 과부하</em> 데이');
     bullets.push('컨디션이 최상이니 메인 종목에서 <b>+2.5kg 도전</b>, 마지막 세트는 RPE 9까지.');
     bullets.push('자세가 흐트러지면 바로 무게를 내리고, <b>반복 수를 먼저 지키세요</b>.');
   }
-  if (f.length === 0 && !t.futsalToday) {
+  if (f.length === 0 && !fToday) {
     var fm = fatigueMap();
     routine = (fm.chest + fm.shoulder) <= (fm.back + fm.arms) ? 'chest' : 'back';
   }
@@ -2040,7 +2146,7 @@ function buildAdvice(){
   } else if (bullets.length < 2) {
     bullets.push('메인 종목 위주로 <b>3~4세트</b>, 마지막 세트는 RPE 8~9에서 마무리하세요.');
   }
-  var mins = t.futsalToday ? '35~40분' : '45~55분';
+  var mins = fToday ? '35~40분' : '45~55분';
   if (t.energy === 'low') mins = '35~45분';
   return { title: title, bullets: bullets.slice(0, 4), routine: routine, recName: ROUTINE_NAME[routine] || '자유 운동', mins: mins };
 }
@@ -2388,13 +2494,14 @@ function restDone(){
 }
 function tickClock(){
   if (!S.active) return;
-  var txt = fmtClock(sessionElapsed(S.active));
+  var editing = !!S.active.editId;
+  var txt = editing ? '수정 중' : fmtClock(sessionElapsed(S.active));
   ['hdrTimer', 'hdrTimer2', 'sumTimer'].forEach(function(id){
     var n = document.getElementById(id);
     if (n) n.textContent = txt;
   });
   var k = document.getElementById('sumKcal');
-  if (k) k.innerHTML = sessionKcal(S.active) + '<small>kcal</small>';
+  if (k) k.innerHTML = editing ? '–' : (sessionKcal(S.active) + '<small>kcal</small>');
   if (rest.running) {
     if (rest.endAt - Date.now() <= 0) restDone();
     else paintRest();
@@ -2406,24 +2513,76 @@ function liveBannerHTML(){
   var a = S.active, tot = sessionTotals(a), en = curEntry();
   return '<div class="live-card rise" data-act="resume">' +
     '<span class="live-ring">' + ICON.lift + '</span>' +
-    '<span class="live-main"><b>' + esc(routineName(a.routine)) + ' 운동 중</b>' +
+    '<span class="live-main"><b>' + esc(routineName(a.routine)) + (a.editId ? ' 수정 중' : ' 운동 중') + '</b>' +
       '<span>' + tot.done + '/' + tot.total + '세트 · ' + (en ? esc(exOf(en.exId).name) : '종목을 골라 주세요') + '</span></span>' +
-    '<span class="live-time" id="hdrTimer2">' + fmtClock(Date.now() - new Date(a.startedAt).getTime()) + '</span>' +
+    '<span class="live-time" id="hdrTimer2">' + (a.editId ? '수정 중' : fmtClock(Date.now() - new Date(a.startedAt).getTime())) + '</span>' +
     '<span class="live-go">이어서</span>' +
   '</div>';
 }
 function quickGridHTML(rec){
-  var order = ['chest','back','arms','free'];
-  return '<div class="quick">' + order.map(function(r){
-    var t = ROUTINES[r];
-    var cls = 'qbtn' + (r === rec ? ' hero' : '');
-    return '<button class="' + cls + '" data-act="start" data-r="' + r + '">' +
-      '<span class="cnt">' + (t.ids.length ? t.ids.length + '종목' : '빈 세션') + '</span>' +
+  return routineGridHTML(rec);
+}
+/* 빠른 시작 — 상체 4분할(가슴·등·어깨·팔) + 자유 운동(가로로 길게, 낮게) */
+function routineGridHTML(rec){
+  var h = '<div class="rgrid">' + HOME_ROUTINES.map(function(r){
+    var t = ROUTINES[r], hero = (r === rec);
+    return '<button class="rbtn' + (hero ? ' hero' : '') + '" data-act="start" data-r="' + r + '">' +
+      (hero ? '<span class="rec-tag">추천</span>' : '') +
       '<span class="ic">' + t.ic + '</span>' +
       '<b>' + t.name + '</b>' +
-      '<small>' + t.tag + '</small>' +
+      '<small>' + (t.ids.length ? t.ids.length + '종목 · 약 ' + (t.ids.length * 8 + 10) + '분' : '종목을 직접 골라서') + '</small>' +
     '</button>';
   }).join('') + '</div>';
+  h += '<button class="free-btn" data-act="start" data-r="free">' +
+    '<span class="ic">' + ICON.pen + '</span><b>자유 운동</b><small>종목을 직접 골라서</small>' +
+    '<span class="go">시작 ›</span></button>';
+  h += '<div class="aux-row">' +
+    '<button class="aux-chip" data-act="start" data-r="legs">' + ICON.legs + '하체 · 코어</button>' +
+    '<button class="aux-chip" data-act="cond">' + ICON.pen + '컨디션 · ' + (ENERGY_LABEL[S.today.energy || 'good'] || '좋음') + '</button>' +
+  '</div>';
+  return h;
+}
+/* 풋살 일정 카드 (홈·기록 공용) */
+function futsalCardHTML(){
+  var nx = nextFut();
+  if (!nx) {
+    return '<button class="fut-card empty" data-act="futsal">' +
+      '<span class="ball">⚽</span>' +
+      '<span class="ft"><b>풋살 일정 등록</b><small>날짜·시간을 정해두면 컨디션에 반영돼요</small></span>' +
+      '<span class="go">추가</span></button>';
+  }
+  var cnt = (S.futsal || []).length;
+  return '<button class="fut-card" data-act="futsal">' +
+    '<span class="ball">⚽</span>' +
+    '<span class="ft"><b>' + futLabel(nx) + ' 풋살 예정</b><small>' + futDday(nx.date) +
+      (cnt > 1 ? ' · 등록 ' + cnt + '건' : '') + ' · 눌러서 변경</small></span>' +
+    '<span class="go">변경</span></button>';
+}
+/* 오늘 이미 끝낸 운동 요약 (진행 중 세션이 없을 때만) */
+function todayDoneCardHTML(){
+  if (S.active) return '';
+  var tod = todayISO();
+  var list = S.sessions.filter(function(s){ return s.date === tod; });
+  if (!list.length) return '';
+  var ws = list.filter(function(s){ return s.kind !== 'futsal'; });
+  var exN = 0, setN = 0, vol = 0, names = [];
+  ws.forEach(function(s){
+    exN += s.entries.length;
+    setN += sessionSetCount(s);
+    vol += sessionVolume(s);
+    s.entries.forEach(function(e){ var n = exOf(e.exId).name; if (names.indexOf(n) < 0) names.push(n); });
+  });
+  var txt;
+  if (ws.length) {
+    txt = '총 ' + exN + '종목 · 볼륨 ' + fmtNum(vol) + 'kg';
+    if (list.length > ws.length) txt += ' · 풋살';
+  } else {
+    txt = '풋살 ' + (list[0].minutes || 90) + '분 기록';
+  }
+  return '<button class="done-card rise" data-act="today-detail">' +
+    '<span class="dc-ic">' + ICON.check + '</span>' +
+    '<span class="dc-main"><b>오늘 완료한 운동</b><span>' + txt + '</span></span>' +
+    '<span class="go">자세히 보기 ›</span></button>';
 }
 function logRowHTML(s, act){
   var attr = act ? ' data-act="open-day" data-d="' + s.date + '"' : '';
@@ -2535,12 +2694,12 @@ function sumHeaderHTML(){
   return '<div class="st-row">' +
       '<button class="st-x" data-act="wo-leave" aria-label="오늘의 운동 닫기">' + ICON.x + '</button>' +
       '<button class="st-timer' + (paused ? ' paused' : '') + '" data-act="timer-toggle">' +
-        '<b id="sumTimer">' + fmtClock(sessionElapsed(a)) + '</b>' + (paused ? ICON.play : ICON.pause) + '</button>' +
+        '<b id="sumTimer">' + (a.editId ? '수정 중' : fmtClock(sessionElapsed(a))) + '</b>' + (paused ? ICON.play : ICON.pause) + '</button>' +
       '<button class="st-done" data-act="wo-finish">완료</button>' +
     '</div>' +
     '<div class="st-nums">' +
       '<div class="st-num"><span>총 볼륨</span><b id="sumVol">' + fmtNum(tot.vol) + '<small>kg</small></b></div>' +
-      '<div class="st-num"><span>칼로리</span><b id="sumKcal">' + sessionKcal(a) + '<small>kcal</small></b></div>' +
+      '<div class="st-num"><span>칼로리</span><b id="sumKcal">' + (a.editId ? '–' : sessionKcal(a) + '<small>kcal</small>') + '</b></div>' +
       '<div class="st-num"><span>완료 세트</span><b id="sumSets">' + tot.done + '<small>세트</small></b></div>' +
     '</div>';
 }
@@ -2550,6 +2709,7 @@ function sessionListHTML(){
   var a = S.active;
   if (!a) return '';
   var h = '<div class="tl-head"><h1>' + esc(routineName(a.routine)) + '</h1>' +
+    (a.editId ? '<span class="edit-tag">수정 중</span>' : '') +
     '<button class="xmenu" data-act="sess-menu" aria-label="운동 메뉴">⋮</button></div>';
   h += '<div class="tl-memo">' + ICON.pen + '<input type="text" data-snote="1" placeholder="오늘의 메모를 입력해보세요." value="' + esc(a.note || '') + '"></div>';
   if (!a.entries.length) {
@@ -2558,7 +2718,7 @@ function sessionListHTML(){
       '<button class="add-set" style="margin-top:14px;width:100%" data-act="picker">＋ 종목 추가하기</button></div>';
   } else {
     h += '<div class="tl-list">' + a.entries.map(exCardHTML).join('') + '</div>';
-    h += '<div class="note" style="text-align:center;margin-top:20px">종목을 누르면 세트를 기록할 수 있어요</div>';
+    h += '<div class="note" style="text-align:center;margin-top:20px">종목을 누르면 세트를 고치거나 더할 수 있어요 · 완료한 종목도 다시 들어갈 수 있어요</div>';
   }
   return h;
 }
@@ -2579,19 +2739,9 @@ function todayHomeHTML(){
     '<div class="home-stat">이번 주 ' + w + '회 · ' + fmtNum(vol) + 'kg' +
       (rpe ? ' · 평균 RPE ' + (Math.round(rpe * 10) / 10) : '') + '</div>' +
   '</div>';
-  h += '<div class="rgrid">' + ['chest','back','arms','free'].map(function(r){
-    var t = ROUTINES[r], hero = (r === adv.routine);
-    return '<button class="rbtn' + (hero ? ' hero' : '') + '" data-act="start" data-r="' + r + '">' +
-      (hero ? '<span class="rec-tag">추천</span>' : '') +
-      '<span class="ic">' + t.ic + '</span>' +
-      '<b>' + t.name + '</b>' +
-      '<small>' + (t.ids.length ? t.ids.length + '종목 · 약 ' + (t.ids.length * 8 + 10) + '분' : '종목을 직접 골라서') + '</small>' +
-    '</button>';
-  }).join('') + '</div>';
-  h += '<div class="home-row">' +
-    '<button class="home-btn" data-act="start" data-r="legs">하체 · 코어 (부상 주의)</button>' +
-    '<button class="home-btn" data-act="cond">' + ICON.pen + '컨디션 · ' + (ENERGY_LABEL[S.today.energy || 'good'] || '좋음') + '</button>' +
-  '</div>';
+  h += todayDoneCardHTML();
+  h += routineGridHTML(adv.routine);
+  h += futsalCardHTML();
   var last = S.sessions.slice(-1)[0];
   h += '<button class="home-link" data-act="tab" data-tab="record">' + ICON.lift +
     (last
@@ -2643,11 +2793,11 @@ function openSessionMenu(){
   var a = S.active;
   if (!a) return;
   var tot = sessionTotals(a);
-  var h = sheetHead(routineName(a.routine), tot.done + '/' + tot.total + '세트 · ' + fmtNum(tot.vol) + 'kg');
+  var h = sheetHead(routineName(a.routine) + (a.editId ? ' · 수정 중' : ''), tot.done + '/' + tot.total + '세트 · ' + fmtNum(tot.vol) + 'kg');
   h += '<div class="sheet-body" style="flex:1;min-height:0">';
-  h += '<button class="pick-row" data-act="wo-finish"><span class="pick-plus" style="background:var(--accent-soft);color:var(--accent)">✓</span><span class="pick-t"><b>운동 완료하고 저장</b><span>완료 체크한 세트만 기록됩니다</span></span></button>';
+  h += '<button class="pick-row" data-act="wo-finish"><span class="pick-plus" style="background:var(--accent-soft);color:var(--accent)">✓</span><span class="pick-t"><b>' + (a.editId ? '수정 저장' : '운동 완료하고 저장') + '</b><span>완료 체크한 세트만 기록됩니다</span></span></button>';
   h += '<button class="pick-row" data-act="picker"><span class="pick-plus" style="background:var(--surface-3);color:var(--txt-2)">＋</span><span class="pick-t"><b>종목 추가</b><span>오늘 운동 목록에 종목을 더합니다</span></span></button>';
-  h += '<button class="pick-row" data-act="discard"><span class="pick-plus" style="background:var(--fail-soft);color:var(--fail)">✕</span><span class="pick-t"><b>세션 비우기</b><span>기록하지 않고 오늘 운동을 비웁니다</span></span></button>';
+  h += '<button class="pick-row" data-act="discard"><span class="pick-plus" style="background:var(--fail-soft);color:var(--fail)">✕</span><span class="pick-t"><b>' + (a.editId ? '수정 그만두기' : '세션 비우기') + '</b><span>' + (a.editId ? '원래 기록은 그대로 남습니다' : '기록하지 않고 오늘 운동을 비웁니다') + '</span></span></button>';
   h += '</div>';
   openSheet(h);
 }
@@ -2663,10 +2813,78 @@ function openConditionSheet(){
     FINE_FATIGUE.map(function(p){
       return '<button class="chip ' + (f.indexOf(p.id) >= 0 ? 'on warn' : '') + '" data-act="fatigue" data-v="' + p.id + '">' + p.name + '</button>';
     }).join('') + '</div></div>';
-  h += '<div class="det-sec"><h4>스케줄</h4><div class="chip-row">' +
-    '<button class="chip ' + (t.futsalToday ? 'on' : '') + '" data-act="futsal" data-v="today">오늘 풋살 ⚽</button>' +
-    '<button class="chip ' + (t.futsalTomorrow ? 'on' : '') + '" data-act="futsal" data-v="tomorrow">내일 풋살 ⚽</button>' +
-  '</div></div>';
+  h += '<div class="det-sec"><h4>스케줄</h4>' + futsalMiniHTML() +
+    '<button class="chip" style="margin-top:8px" data-act="futsal">⚽ 풋살 일정 등록 · 변경</button></div>';
+  h += '</div>';
+  openSheet(h);
+}
+function futsalMiniHTML(){
+  var nx = nextFut(), l = futPlans();
+  if (!nx) return '<div class="note" style="margin:0">등록된 풋살 일정이 없어요. 날짜와 시간을 골라 두면 하체 운동을 자동으로 줄여 드려요.</div>';
+  var h = '<div class="fut-row" style="padding-top:0">' +
+    '<span class="ball">⚽</span>' +
+    '<span class="ft"><b>' + futLabel(nx) + ' 풋살</b><span>' + futDday(nx.date) +
+      (l.length > 1 ? ' · 등록 ' + l.length + '건' : '') + '</span></span>' +
+  '</div>';
+  return h;
+}
+/* ── 풋살 일정 등록 시트 ───────────────────────────────── */
+function futDefaultDate(){
+  var t = todayISO();
+  return futOn(t) ? agoISO(-1) : t;
+}
+function openFutsalSheet(){
+  var l = futPlans();
+  var defTime = l.length ? futTime(l[l.length - 1]) : '20:00';
+  var h = sheetHead('풋살 일정', '날짜와 시간을 골라 등록하면 컨디션·회복 안내에 반영됩니다');
+  h += '<div class="sheet-body" style="flex:1;min-height:0">';
+  h += '<div class="fut-form">' +
+    '<label>날짜<input type="date" id="futDate" value="' + futDefaultDate() + '"></label>' +
+    '<label>시간<input type="time" id="futTime" value="' + defTime + '" step="600"></label>' +
+  '</div>';
+  h += '<button class="fut-save" data-act="fut-add">이 일정으로 등록</button>';
+  h += '<div class="note" style="margin-top:9px">등록만 해두면 그날·전날 안내와 하체 목표 무게가 자동으로 조정돼요. 시간은 기본 20:00입니다.</div>';
+  h += '<div class="det-sec"><h4>등록된 일정' + (l.length ? ' · ' + l.length + '건' : '') + '</h4>';
+  if (!l.length) {
+    h += '<div class="note" style="margin:0">아직 등록된 풋살 일정이 없어요.</div>';
+  } else {
+    h += l.map(function(p){
+      var d = daysAgo(p.date);
+      return '<div class="fut-row"><span class="ball">⚽</span>' +
+        '<span class="ft"><b>' + futLabel(p) + '</b><span>' + futDday(p.date) +
+          (d > 0 ? ' · 지난 일정' : (d === 0 ? ' · 오늘 경기' : ' · 하체는 가볍게')) + '</span></span>' +
+        '<button class="fut-del" data-act="fut-del" data-id="' + p.id + '" aria-label="일정 삭제">✕</button></div>';
+    }).join('');
+  }
+  h += '</div></div>';
+  openSheet(h);
+}
+function submitFutPlan(){
+  var dEl = document.getElementById('futDate'), tEl = document.getElementById('futTime');
+  var date = dEl ? dEl.value : '';
+  var time = tEl ? tEl.value : '';
+  if (!date) { toast('날짜를 먼저 골라 주세요'); return; }
+  if (!/^\d{2}:\d{2}$/.test(time)) time = '20:00';
+  var replaced = addFutPlan(date, time);
+  save(); renderKeep(); openFutsalSheet();
+  buzz(30);
+  toast((replaced ? '시간을 ' : '풋살 일정 등록 · ') + fmtDateP(date) + ' ' + time);
+}
+/* ── 오늘 완료한 운동 상세 시트 ─────────────────────────── */
+function openDayDetail(date){
+  var list = S.sessions.filter(function(s){ return s.date === date; });
+  var tot = 0, sets = 0;
+  list.forEach(function(s){ if (s.kind !== 'futsal') { tot += sessionVolume(s); sets += sessionSetCount(s); } });
+  var sub = fmtDateLong(date) + ' · ' + list.length + '건' + (tot ? ' · ' + fmtNum(tot) + 'kg' : '');
+  var h = sheetHead(date === todayISO() ? '오늘 완료한 운동' : '완료한 운동', sub);
+  h += '<div class="sheet-body" style="flex:1;min-height:0">';
+  if (!list.length) {
+    h += '<div class="note" style="margin:0">이 날은 기록이 없어요.</div>';
+  } else {
+    h += list.map(function(s){ return sessCardHTML(s, true); }).join('');
+  }
+  h += '<div class="note" style="margin-top:12px">기록은 그대로 두고 고치고 싶을 때는 각 운동의 <b>이 운동 수정하기</b>를 누르세요.</div>';
+  h += '<button class="ghost" style="margin-top:10px" data-act="open-day" data-d="' + date + '">기록 달력에서 보기</button>';
   h += '</div>';
   openSheet(h);
 }
@@ -2734,6 +2952,7 @@ function workoutHTML(){
   h += '<div class="sl-head"><span>세트</span><span>무게 (' + unitName(en.unit) + ')</span><span>' + (en.opts.perSide ? '횟수(한쪽)' : '횟수') + '</span><span>완료</span></div>';
   en.sets.forEach(function(s, i){ h += setRowHTML(en, i, si); if (i === si) h += quickStepHTML(en, steps); });
   h += '</div>';
+  h += '<div class="note" style="text-align:center;margin-top:11px">완료한 세트도 <b>무게·횟수를 눌러</b> 고칠 수 있고, <b>✓를 다시 누르면</b> 완료가 풀려요</div>';
 
   h += '<div class="sl-tools"><button class="add-set" data-act="add-set">＋ 세트 추가</button>' +
        '<button class="all-done" data-act="complete-all" aria-label="모든 세트 완료">' + ICON.checks + '</button></div>';
@@ -2778,6 +2997,8 @@ function calHTML(){
   var todayS = todayISO();
   var map = {};
   S.sessions.forEach(function(s){ (map[s.date] = map[s.date] || []).push(s); });
+  var pmap = {};
+  (S.futsal || []).forEach(function(p){ pmap[p.date] = p; });
   var cells = '';
   var prevDim = new Date(y, m, 0).getDate();
   for (var i = startWd - 1; i >= 0; i--) cells += '<div class="cal-d out">' + (prevDim - i) + '</div>';
@@ -2786,10 +3007,12 @@ function calHTML(){
     var list = map[iso] || [];
     var cls = 'cal-d' + (iso === todayS ? ' today' : '') + (iso === calSel ? ' sel' : '');
     var dots = '';
-    if (list.length) {
+    var plan = pmap[iso];
+    if (list.length || plan) {
       var hasW = list.some(function(s){ return s.kind !== 'futsal'; });
       var hasF = list.some(function(s){ return s.kind === 'futsal'; });
-      dots = '<div class="cal-dots">' + (hasW ? '<i class="cal-dot"></i>' : '') + (hasF ? '<i class="cal-dot f"></i>' : '') + '</div>';
+      dots = '<div class="cal-dots">' + (hasW ? '<i class="cal-dot"></i>' : '') + (hasF ? '<i class="cal-dot f"></i>' : '') +
+        (plan ? '<i class="cal-dot p"></i>' : '') + '</div>';
     }
     cells += '<button class="' + cls + '" data-act="cal-day" data-d="' + iso + '"><span>' + d + '</span>' + dots + '</button>';
   }
@@ -2811,7 +3034,7 @@ function calHTML(){
     '<div class="cal-sum"><span>이번 달 <b>' + mCnt + '회</b> · <b>' + fmtNum(mVol) + 'kg</b></span><span>풋살 <b>' + mFut + '회</b></span></div>' +
   '</div>';
 }
-function sessCardHTML(s){
+function sessCardHTML(s, editable){
   if (s.kind === 'futsal') {
     return '<div class="sess"><div class="sess-top"><div><h3>풋살 ⚽</h3><p>' + fmtDate(s.date) + ' · ' + (s.minutes || 90) + '분</p></div>' +
       '<div class="sess-vol">' + (s.minutes || 90) + '<small>분</small></div></div></div>';
@@ -2831,6 +3054,7 @@ function sessCardHTML(s){
     '<div class="sess-top"><div><h3>' + esc(routineName(s.routine)) + '</h3><p>' + fmtDate(s.date) + (hh ? ' ' + hh : '') + ' · ' + s.entries.length + '종목 · ' + sessionSetCount(s) + '세트</p></div>' +
       '<div class="sess-vol">' + fmtNum(sessionVolume(s)) + '<small>kg 볼륨</small></div></div>' +
     (ent ? '<div class="sess-ent">' + ent + '</div>' : '') +
+    (editable ? '<button class="edit-sess" data-act="edit-saved" data-id="' + s.id + '">' + ICON.pen + '이 운동 수정하기</button>' : '') +
   '</div>';
 }
 function importBannerHTML(){
@@ -2845,9 +3069,19 @@ function recordHTML(){
   if (S.active) h += liveBannerHTML();
   h += '<div class="sec"><h2>기록 캘린더</h2><span class="hint">' + S.sessions.length + '건</span></div>';
   h += calHTML();
+  h += futsalCardHTML();
   var sel = sessionsOn(calSel);
+  var selPlan = futPlanOn(calSel);
   h += '<div class="sec"><h2>' + fmtDateLong(calSel) + '</h2><span class="hint">' + (sel.length ? sel.length + '세션' : '기록 없음') + '</span></div>';
-  if (sel.length) sel.forEach(function(s){ h += sessCardHTML(s); });
+  if (selPlan) {
+    h += '<div class="card" style="display:flex;align-items:center;gap:10px">' +
+      '<span class="ball">⚽</span>' +
+      '<div style="flex:1;min-width:0"><b style="font-size:12.5px">' + futTime(selPlan) + ' 풋살 예정</b>' +
+        '<div class="note" style="margin-top:3px">' + futDday(selPlan.date) + ' · 하체는 비워 두세요</div></div>' +
+      '<button class="fut-del" data-act="fut-del" data-id="' + selPlan.id + '" aria-label="풋살 일정 삭제">✕</button>' +
+    '</div>';
+  }
+  if (sel.length) sel.forEach(function(s){ h += sessCardHTML(s, true); });
   else h += '<div class="card"><div class="note" style="margin:0;text-align:center;padding:8px 0">이 날은 기록이 없어요. 달력에서 다른 날을 눌러 보세요.</div></div>';
   h += importBannerHTML();
   if (!S.sessions.length) {
@@ -3146,6 +3380,7 @@ function openSetEditor(i, field){
   if (!en || !en.sets[i]) return;
   edit.ei = S.active.idx; edit.si = i; edit.field = (field === 'reps' ? 'reps' : 'kg');
   edit.buf = edit.field === 'reps' ? String(+en.sets[i].reps || 0) : fmtW(en.sets[i].kg);
+  edit.fresh = true;   // 첫 숫자를 누르면 기존 값을 지우고 새로 입력
   openSheet(editorHTML());
 }
 function edDisplay(en, s){
@@ -3156,6 +3391,7 @@ function edDisplay(en, s){
 }
 function edNote(en, s){
   var p = [];
+  if (s.done) p.push('이미 완료한 세트 · 고친 값은 바로 저장돼요');
   if (en.unit === 'lbs') p.push('≈ ' + (Math.round(kgOf(s.kg, 'lbs') * 10) / 10) + 'kg');
   if (en.opts.perSide) p.push('한 쪽 횟수 기준');
   if (en.opts.platesOnly) p.push('원판 무게만');
@@ -3187,6 +3423,7 @@ function editorHTML(){
       var fn = (k === '.' || k === '⌫') ? ' fn' : '';
       return '<button class="ed-key' + fn + '" data-act="ed-key" data-k="' + k + '">' + k + '</button>';
     }).join('') + '</div>';
+  h += s.done ? '<button class="ed-undone" data-act="ed-done">✓ 완료를 풀고 현재 세트로 되돌리기</button>' : '';
   h += '<div class="ed-actions"><button class="ed-save" data-act="ed-save">완료</button><button class="ed-del" data-act="ed-del">삭제</button></div>';
   h += '</div>';
   return h;
@@ -3223,10 +3460,11 @@ function commitBuf(s){
 function edKey(k){
   var en = entryAt(edit.ei), s = en && en.sets[edit.si];
   if (!s) return;
-  if (k === '⌫') edit.buf = edit.buf.slice(0, -1);
-  else if (k === '.') { if (edit.field === 'kg' && edit.buf.indexOf('.') < 0) edit.buf = (edit.buf || '0') + '.'; }
+  if (k === '⌫') { edit.buf = edit.buf.slice(0, -1); edit.fresh = false; }
+  else if (k === '.') { if (edit.field === 'kg' && edit.buf.indexOf('.') < 0) { edit.buf = edit.fresh ? '0.' : (edit.buf || '0') + '.'; } edit.fresh = false; }
   else {
-    if (edit.buf === '0') edit.buf = k;
+    if (edit.fresh) { edit.buf = k; edit.fresh = false; }
+    else if (edit.buf === '0') edit.buf = k;
     else if (edit.buf.replace(/[^0-9]/g, '').length < 5) edit.buf = (edit.buf || '') + k;
   }
   commitBuf(s); save(); paintEditor();
@@ -3241,6 +3479,7 @@ function edStep(d){
     s.reps = Math.max(0, (+s.reps || 0) + d);
     edit.buf = String(s.reps);
   }
+  edit.fresh = false;
   save(); paintEditor();
 }
 
@@ -3472,22 +3711,68 @@ function finishSession(){
   entries.forEach(function(e){ vol += entryVolume(e); });
   var sets = 0, reps = 0;
   entries.forEach(function(e){ sets += e.sets.length; reps += entryReps(e); });
-  var date = todayISO();
-  var rec = { id:uid('s'), kind:'weights', date:date, routine:a.routine, startedAt:a.startedAt, note:a.note || '', entries:entries };
-  S.sessions.push(rec);
+  var editing = !!a.editId;
+  var date = editing ? (a.editDate || todayISO()) : todayISO();
+  var rec = {
+    id: editing ? a.editId : uid('s'),
+    kind:'weights', date:date, routine:a.routine,
+    startedAt: editing ? (a.editStartedAt || a.startedAt) : a.startedAt,
+    note:a.note || '', entries:entries
+  };
+  if (editing) {
+    var at = -1;
+    for (var i=0;i<S.sessions.length;i++) if (S.sessions[i].id === a.editId) at = i;
+    if (at >= 0) S.sessions[at] = rec; else S.sessions.push(rec);
+  } else {
+    S.sessions.push(rec);
+  }
   S.sessions.sort(bySort);
   S.active = null; workoutMode = false; todayShowHome = false; miniHidden = false;
   stopRest(); save(); closeSheet();
   calSel = date; calYM = null; curTab = 'record';
   buzz(60); render();
-  toast('저장 완료 · ' + sets + '세트 · ' + fmtNum(vol) + 'kg');
+  toast((editing ? '기록을 수정했어요 · ' : '저장 완료 · ') + sets + '세트 · ' + fmtNum(vol) + 'kg');
+}
+/* 이미 저장한 기록을 다시 불러와 수정 */
+function editSavedSession(id){
+  var s = null;
+  for (var i=0;i<S.sessions.length;i++) if (S.sessions[i].id === id) s = S.sessions[i];
+  if (!s || s.kind === 'futsal') { toast('수정할 운동 기록을 찾지 못했어요'); return; }
+  if (S.active) {
+    if (S.active.editId === id) { /* 같은 기록을 이미 수정 중 */ }
+    else if (!confirm('진행 중인 운동이 있어요. 먼저 완료하고 저장한 뒤 이 기록을 수정할까요?')) return;
+    else {
+      finishSession();
+      if (S.active) { toast('진행 중인 운동을 먼저 마무리해 주세요'); return; }
+    }
+  }
+  var entries = s.entries.map(function(e){
+    var c = JSON.parse(JSON.stringify(e));
+    c.sets = (c.sets || []).map(function(x){
+      return { kg:+x.kg || 0, reps:+x.reps || 0, rpe:x.rpe ? x.rpe : null, type:x.type || 'normal', done:true };
+    });
+    normalizeEntry(c, true);
+    c.sets.forEach(function(x){ x.done = true; });
+    return c;
+  });
+  if (!entries.length) { toast('종목이 없는 기록이에요'); return; }
+  S.active = {
+    id: uid('a'), editId: s.id, editDate: s.date, editStartedAt: s.startedAt,
+    routine: s.routine || 'free', startedAt: new Date().toISOString(),
+    pauseMs: 0, pausedAt: null, idx: 0, note: s.note || '', entries: entries
+  };
+  workoutMode = false; todayShowHome = false; curTab = 'today'; miniHidden = false;
+  save(); closeSheet(); render(); scrollTop0();
+  buzz(30);
+  toast('수정 모드 · 세트를 고치고 오른쪽 위 완료를 누르면 저장돼요');
 }
 function discardSession(){
   if (!S.active) return;
-  if (!confirm('진행 중인 세션을 비울까요? 기록되지 않습니다.')) return;
+  var editing = !!S.active.editId;
+  if (!confirm(editing ? '수정을 그만둘까요? 원래 기록은 그대로 남습니다.' : '진행 중인 세션을 비울까요? 기록되지 않습니다.')) return;
   S.active = null; workoutMode = false; todayShowHome = false; miniHidden = false;
   stopRest(); save(); closeSheet(); render();
-  toast('세션을 비웠어요');
+  toast(editing ? '수정을 그만뒀어요 · 원래 기록 유지' : '세션을 비웠어요');
 }
 function importGymwork(){
   if (S.active && S.active.id === 'agw') {
@@ -3576,11 +3861,37 @@ function onAction(el){
       break;
 
     case 'futsal':
-      v = el.getAttribute('data-v');
-      if (v === 'today') S.today.futsalToday = !S.today.futsalToday;
-      else S.today.futsalTomorrow = !S.today.futsalTomorrow;
-      save(); renderKeep();
-      if (sheetOpen) openConditionSheet();
+    case 'futal':
+      openFutsalSheet();
+      break;
+
+    case 'fut-add':
+      submitFutPlan();
+      break;
+
+    case 'fut-del':
+      if (delFutPlan(el.getAttribute('data-id'))) {
+        save(); renderKeep();
+        if (sheetOpen && document.getElementById('futDate')) openFutsalSheet();
+        else if (sheetOpen) openConditionSheet();
+        toast('풋살 일정을 지웠어요');
+      }
+      break;
+
+    case 'today-detail':
+      openDayDetail(todayISO());
+      break;
+
+    case 'edit-saved':
+      editSavedSession(el.getAttribute('data-id'));
+      break;
+
+    case 'ed-done':
+      en = entryAt(edit.ei);
+      if (!en || !en.sets[edit.si]) break;
+      en.sets[edit.si].done = false;
+      save(); openSheet(editorHTML()); renderKeep();
+      toast('완료를 풀었어요 · 현재 세트로 돌아왔습니다');
       break;
 
     case 'start':
@@ -3713,6 +4024,7 @@ function onAction(el){
 
     case 'ed-field':
       edit.field = el.getAttribute('data-f') === 'reps' ? 'reps' : 'kg';
+      edit.fresh = true;
       en = entryAt(edit.ei);
       if (en && en.sets[edit.si]) {
         edit.buf = edit.field === 'reps' ? String(+en.sets[edit.si].reps || 0) : fmtW(en.sets[edit.si].kg);
@@ -3854,6 +4166,7 @@ function onAction(el){
       var dt = parseISO(calSel);
       calYM = { y:dt.getFullYear(), m:dt.getMonth() };
       if (act === 'open-day') { curTab = 'record'; workoutMode = false; }
+      closeSheet();
       render();
       break;
 
