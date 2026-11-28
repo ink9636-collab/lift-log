@@ -4654,7 +4654,9 @@ var FIG3 = (function(){
   var BODY='url(#f3Body)', FAR='url(#f3Far)', EQ='url(#f3Eq)', EQ2='url(#f3Eq2)';
 
   /* 둥근 사다리꼴(테이퍼 캡슐) — 팔다리 볼륨 */
-  function cap(p0,r0,p1,r1,fill,ex){
+  var BB=null;
+  function track(p,r){ if(!BB) return; if(p.x-r<BB[0])BB[0]=p.x-r; if(p.y-r<BB[1])BB[1]=p.y-r; if(p.x+r>BB[2])BB[2]=p.x+r; if(p.y+r>BB[3])BB[3]=p.y+r; }
+  function cap(p0,r0,p1,r1,fill,ex){ track(p0,r0); track(p1,r1);
     var d=un(sub(p1,p0)), m=pv(d);
     var a0=add(p0,mul(m,r0)), a1=add(p1,mul(m,r1)), b1=add(p1,mul(m,-r1)), b0=add(p0,mul(m,-r0));
     return '<path d="M'+xy(a0)+'L'+xy(a1)+'A'+N(r1)+' '+N(r1)+' 0 0 0 '+xy(b1)+
@@ -4665,11 +4667,13 @@ var FIG3 = (function(){
     for(var i=0;i<chain.length-1;i++) s+=cap(chain[i],radii[i],chain[i+1],radii[i+1],fill,ex);
     return s;
   }
-  function circle(p,r,fill,ex){ return '<circle cx="'+N(p.x)+'" cy="'+N(p.y)+'" r="'+N(r)+'" fill="'+fill+'"'+(ex||'')+'/>'; }
+  function circle(p,r,fill,ex){ track(p,r); return '<circle cx="'+N(p.x)+'" cy="'+N(p.y)+'" r="'+N(r)+'" fill="'+fill+'"'+(ex||'')+'/>'; }
 
   /* 몸통 — 승모근 → 견갑 → 허리 → 골반 */
   function torso(chest,hip,sw,ww,hw,fill,ex){
     var u=un(sub(hip,chest)), m=pv(u), L=len(sub(hip,chest));
+    track(add(add(chest,mul(m,sw)),mul(u,-L*0.2)),sw*0.1); track(add(add(chest,mul(m,-sw)),mul(u,-L*0.2)),sw*0.1);
+    track(add(hip,mul(m,hw)),hw*0.3); track(add(hip,mul(m,-hw)),hw*0.3);
     function q(t,w){ return add(add(chest,mul(u,L*t)),mul(m,w)); }
     var sL=q(0,sw), sR=q(0,-sw),
         aL=q(0.22,sw*0.97), aR=q(0.22,-sw*0.97),
@@ -4691,6 +4695,7 @@ var FIG3 = (function(){
   }
 
   function head(neck,p,rx,ry,rot,fill,ex){
+    track(p,Math.max(rx,ry)); track(neck,7);
     var s=cap(neck,6.6,p,7.4,fill,ex);
     s+='<g transform="translate('+xy(p)+') rotate('+N(rot||0)+')">'+
        '<ellipse rx="'+N(rx)+'" ry="'+N(ry)+'" fill="'+fill+'"'+(ex||'')+'/>'+
@@ -4778,10 +4783,23 @@ var FIG3 = (function(){
       b+=head(nk,J.head,(pz.hr&&pz.hr[0])||9.2,(pz.hr&&pz.hr[1])||10.4,J.headRot,f,ex);
       return b;
     }
-    s+='<g fill="none" stroke="var(--f3line)" stroke-width="2.4" stroke-linejoin="round">'+far('none')+near('none')+'</g>';
-    s+=far(FAR)+near(BODY);
-    s+=muscle(J,pz);
-    s+=(typeof pz.gf==='function'?pz.gf(J,G):(pz.gf||''));
+    BB=[1e9,1e9,-1e9,-1e9];
+    var outlineG='<g fill="none" stroke="var(--f3line)" stroke-width="2.4" stroke-linejoin="round">'+far('none')+near('none')+'</g>';
+    var fillG=far(FAR)+near(BODY);
+    var bb=BB; BB=null;
+    var bodyG=outlineG+fillG+muscle(J,pz);
+    var gearG=(typeof pz.gf==='function'?pz.gf(J,G):(pz.gf||''));
+    /* 인체 크기에 맞춰 프레임에 자동 피팅 */
+    var bw=bb[2]-bb[0], bh=bb[3]-bb[1];
+    var sc=1;
+    if(bw>0&&bh>0){
+      var tw=(pz.fitW||282), th=(pz.fitH||150);
+      sc=Math.min(tw/bw, th/bh);
+      sc=Math.max(pz.minScale||0.86, Math.min(sc, pz.maxScale||1.42));
+    }
+    var cx=(bb[0]+bb[2])/2, cy=(bb[1]+bb[3])/2;
+    var tx=160-cx*sc, ty=(pz.fitY||92)-cy*sc;
+    s+='<g transform="translate('+N(tx)+' '+N(ty)+') scale('+N(sc*1000)/1000+')">'+bodyG+gearG+'</g>';
     s+='</svg>';
     return s;
   }
