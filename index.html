@@ -63,6 +63,12 @@
   --fig-gnd:#dfe6e2;
   --fig-mu:rgba(122,186,52,.42);
   --fig-lb:#8a9a94;
+  --f3b1:#d8e2de; --f3b2:#a8bab3; --f3b3:#8ba098;
+  --f3f1:#9aada6; --f3f2:#7d918a;
+  --f3e1:#d4dedb; --f3e2:#9daba8;
+  --f3mu1:#a8e058; --f3mu2:#7ec13a;
+  --f3glow:rgba(150,214,80,.5); --f3mu-soft:rgba(150,214,80,.2);
+  --f3cab:rgba(120,136,130,.6); --f3hole:#eef2f0;
   --r-lg:24px; --r-md:18px; --r-sm:12px;
   --tab-h:60px;
   --sans:-apple-system,BlinkMacSystemFont,"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
@@ -114,6 +120,12 @@
     --fig-gnd:rgba(255,255,255,.09);
     --fig-mu:rgba(200,245,107,.4);
     --fig-lb:#7d8d90;
+  --f3b1:#809d95; --f3b2:#54726c; --f3b3:#3b554e;
+  --f3f1:#425850; --f3f2:#30433d;
+  --f3e1:#52666c; --f3e2:#38484e;
+  --f3mu1:#c9f66d; --f3mu2:#9ade4a;
+  --f3glow:rgba(201,246,109,.4); --f3mu-soft:rgba(201,246,109,.18);
+  --f3cab:rgba(150,170,165,.50); --f3hole:#070c0d;
   }
 }
 /* ── tokens · 수동 다크 ────────────────────────────────── */
@@ -162,6 +174,12 @@ html[data-theme="dark"]{
   --fig-gnd:rgba(255,255,255,.09);
   --fig-mu:rgba(200,245,107,.4);
   --fig-lb:#7d8d90;
+  --f3b1:#809d95; --f3b2:#54726c; --f3b3:#3b554e;
+  --f3f1:#425850; --f3f2:#30433d;
+  --f3e1:#52666c; --f3e2:#38484e;
+  --f3mu1:#c9f66d; --f3mu2:#9ade4a;
+  --f3glow:rgba(201,246,109,.4); --f3mu-soft:rgba(201,246,109,.18);
+  --f3cab:rgba(150,170,165,.50); --f3hole:#070c0d;
 }
 /* ── tokens · 수동 라이트 ──────────────────────────────── */
 html[data-theme="light"]{
@@ -209,6 +227,12 @@ html[data-theme="light"]{
   --fig-gnd:#dfe6e2;
   --fig-mu:rgba(122,186,52,.42);
   --fig-lb:#8a9a94;
+  --f3b1:#d8e2de; --f3b2:#a8bab3; --f3b3:#8ba098;
+  --f3f1:#9aada6; --f3f2:#7d918a;
+  --f3e1:#d4dedb; --f3e2:#9daba8;
+  --f3mu1:#a8e058; --f3mu2:#7ec13a;
+  --f3glow:rgba(150,214,80,.5); --f3mu-soft:rgba(150,214,80,.2);
+  --f3cab:rgba(120,136,130,.6); --f3hole:#eef2f0;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
@@ -575,7 +599,8 @@ svg{display:block}
   backdrop-filter:blur(22px) saturate(1.25);-webkit-backdrop-filter:blur(22px) saturate(1.25);
   transform:translateY(0);transition:transform .28s cubic-bezier(.2,.9,.2,1);
 }
-.dock.off{transform:translateY(140%)}
+.dock.off{transform:translateY(calc(100% + 44px));opacity:0;visibility:hidden;pointer-events:none}
+.dock:empty{display:none}
 .dock-top{display:grid;grid-template-columns:1fr 46px 46px 38px;gap:5px;align-items:stretch}
 .dock-timer{position:relative;border-radius:18px;padding:7px 12px 9px;background:var(--surface-3);overflow:hidden;border:1px solid var(--line)}
 .dock-timer.live{background:var(--rest-grad);border-color:transparent}
@@ -967,6 +992,32 @@ html[data-theme="light"] .fab{background:#12181b;color:#f2fff8}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true"><defs>
+  <linearGradient id="f3Body" gradientUnits="userSpaceOnUse" x1="70" y1="6" x2="250" y2="180">
+    <stop offset="0" style="stop-color:var(--f3b1)"/><stop offset=".52" style="stop-color:var(--f3b2)"/><stop offset="1" style="stop-color:var(--f3b3)"/>
+  </linearGradient>
+  <linearGradient id="f3Far" gradientUnits="userSpaceOnUse" x1="70" y1="6" x2="250" y2="180">
+    <stop offset="0" style="stop-color:var(--f3f1)"/><stop offset="1" style="stop-color:var(--f3f2)"/>
+  </linearGradient>
+  <linearGradient id="f3Eq" gradientUnits="userSpaceOnUse" x1="40" y1="10" x2="260" y2="170">
+    <stop offset="0" style="stop-color:var(--f3e1)"/><stop offset="1" style="stop-color:var(--f3e2)"/>
+  </linearGradient>
+  <linearGradient id="f3Eq2" gradientUnits="userSpaceOnUse" x1="40" y1="10" x2="260" y2="170">
+    <stop offset="0" style="stop-color:var(--f3e2)"/><stop offset="1" style="stop-color:var(--f3e1)"/>
+  </linearGradient>
+  <linearGradient id="f3Hi" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" style="stop-color:#ffffff;stop-opacity:.95"/><stop offset="1" style="stop-color:#ffffff;stop-opacity:0"/>
+  </linearGradient>
+  <linearGradient id="f3Mu" gradientUnits="userSpaceOnUse" x1="60" y1="20" x2="260" y2="160">
+    <stop offset="0" style="stop-color:var(--f3mu1)"/><stop offset="1" style="stop-color:var(--f3mu2)"/>
+  </linearGradient>
+  <radialGradient id="f3Glow">
+    <stop offset=".35" style="stop-color:var(--f3glow)"/><stop offset="1" style="stop-color:var(--f3glow);stop-opacity:0"/>
+  </radialGradient>
+  <radialGradient id="f3Shad">
+    <stop offset=".2" stop-color="#16302a" stop-opacity=".34"/><stop offset="1" stop-color="#16302a" stop-opacity="0"/>
+  </radialGradient>
+</defs></svg>
 <div class="app" id="app">
   <header class="topbar" id="topbar">
     <div class="logo" aria-hidden="true">
@@ -1689,6 +1740,28 @@ const ICON = {
   pause:'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="7" y="5" width="3.6" height="14" rx="1.4"/><rect x="13.4" y="5" width="3.6" height="14" rx="1.4"/></svg>',
   lift:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6M7 7v10M17 7v10M20 9v6M7 12h10"/></svg>'
 };
+
+/* ── 부위 아이콘 (몸 실루엣 + 해당 근육만 채움) ─────────── */
+(function(){
+  var base =
+    '<circle cx="12" cy="4.7" r="2.4"/>' +
+    '<rect x="10.6" y="6.3" width="2.8" height="1.8" rx=".9"/>' +
+    '<path d="M6.6 9.9c1.5-1.5 3.3-2.3 5.4-2.3s3.9.8 5.4 2.3c.8.8 1.2 1.8 1.2 2.9v2.1c0 1-.9 1.9-1.9 1.9H7.3c-1 0-1.9-.9-1.9-1.9v-2.1c0-1.1.4-2.1 1.2-2.9z"/>' +
+    '<rect x="2.9" y="9.7" width="2.6" height="6.3" rx="1.3"/>' +
+    '<rect x="18.5" y="9.7" width="2.6" height="6.3" rx="1.3"/>' +
+    '<rect x="8.4" y="16.3" width="3.2" height="5.3" rx="1.6"/>' +
+    '<rect x="12.4" y="16.3" width="3.2" height="5.3" rx="1.6"/>';
+  var hi = {
+    chest:'<ellipse cx="9.7" cy="10.9" rx="2.15" ry="1.8"/><ellipse cx="14.3" cy="10.9" rx="2.15" ry="1.8"/>',
+    back:'<ellipse cx="7.1" cy="12.3" rx="1.5" ry="3.15" transform="rotate(-9 7.1 12.3)"/><ellipse cx="16.9" cy="12.3" rx="1.5" ry="3.15" transform="rotate(9 16.9 12.3)"/>',
+    shoulder:'<circle cx="5.6" cy="9.9" r="2"/><circle cx="18.4" cy="9.9" r="2"/>',
+    arms:'<rect x="3.1" y="10.2" width="2.2" height="5.2" rx="1.1"/><rect x="18.7" y="10.2" width="2.2" height="5.2" rx="1.1"/>',
+    legs:'<rect x="8.7" y="16.6" width="2.6" height="4.7" rx="1.3"/><rect x="12.7" y="16.6" width="2.6" height="4.7" rx="1.3"/>'
+  };
+  Object.keys(hi).forEach(function(k){
+    ICON[k] = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g opacity=".24">'+base+'</g><g>'+hi[k]+'</g></svg>';
+  });
+})();
 
 /* ── 루틴 (상체 4분할 중심 · 하체는 선택) ──────────────── */
 const ROUTINES = {
@@ -3316,9 +3389,6 @@ function importBannerHTML(){
 function recordHTML(){
   var h = '';
   if (S.active) h += liveBannerHTML();
-  if (needsRealSeed()) {
-    h += '<button class="clean-bar" data-act="apply-real"><span class="t"><b>테스트 기록 비우고</b><br>내 실제 기록(11/23~28)만 넣기</span><span class="go">넣기</span></button>';
-  }
   h += '<div class="sec"><h2>기록 캘린더</h2><span class="hint">' + S.sessions.length + '건</span></div>';
   h += calHTML();
   h += futsalCardHTML();
@@ -3583,13 +3653,11 @@ function openSettings(){
       return '<button class="chip ' + (S.prefs.rest === s ? 'on' : '') + '" data-act="prefs-rest" data-s="' + s + '">' + fmtRest(s) + '</button>';
     }).join('') + '</div><div class="note" style="margin-top:8px">새로 시작하는 종목의 휴식 시간이에요. 운동 중에는 <b>휴식 칩</b>으로 종목마다 바꿀 수 있어요.</div></div>';
   h += '<div class="det-sec"><h4>데이터</h4><div class="tools">' +
-    '<button class="tool wide" data-act="apply-real"' + (needsRealSeed() ? '' : ' style="opacity:.55"') + '>🧹 테스트 기록 비우고 내 실제 기록(11/23~28)만 넣기</button>' +
     '<button class="tool" data-act="export">⬆︎ JSON 내보내기</button>' +
     '<button class="tool" data-act="import">⬇︎ JSON 가져오기</button>' +
     '<button class="tool wide" data-act="reset" style="color:var(--fail)">모든 기록 초기화</button>' +
   '</div>' +
-    '<div class="note" style="margin-top:8px">위 버튼은 이 기기의 기록을 모두 지우고 실제 기록(11/23~11/28 5일치)으로 바꿉니다.' +
-    (needsRealSeed() ? ' 아직 이 기기에는 실제 기록 세팅 전이에요.' : ' 지금은 실제 기록으로 세팅되어 있어요.') + '</div></div>';
+    '<div class="note" style="margin-top:8px">내보낸 파일은 다른 기기에서 그대로 불러올 수 있어요. <b>모든 기록 초기화</b>는 되돌릴 수 없습니다.</div></div>';
   h += '<div class="det-sec"><h4>정보</h4><div class="note">리프트 로그 v3 · 종목 ' + EX.length + '개 · 기록은 이 기기(localStorage)에만 저장 · 서버 전송 없음</div></div>';
   h += '</div>';
   openSheet(h);
@@ -4563,6 +4631,437 @@ document.addEventListener('visibilitychange', function(){
     else if (mq.addListener) mq.addListener(onMQ);
   } catch(e){}
 })();
+</script>
+
+<script>
+/* ============================================================
+   v3.2 · 3D 피트니스 피규어 엔진
+   자연스러운 인체 비례 실루엣 + 그라데이션 음영 + 타깃 근육 하이라이트
+   ============================================================ */
+var FIG3 = (function(){
+  var FLOOR = 166;
+  function N(v){ return Math.round(v*10)/10; }
+  function P(x,y){ return {x:x,y:y}; }
+  function add(a,b){ return P(a.x+b.x,a.y+b.y); }
+  function sub(a,b){ return P(a.x-b.x,a.y-b.y); }
+  function mul(a,k){ return P(a.x*k,a.y*k); }
+  function len(a){ return Math.sqrt(a.x*a.x+a.y*a.y)||1; }
+  function un(a){ var l=len(a); return P(a.x/l,a.y/l); }
+  function pv(a){ return P(-a.y,a.x); }
+  function xy(p){ return N(p.x)+' '+N(p.y); }
+  function pol(p,d,l){ var r=d*Math.PI/180; return P(p.x+Math.cos(r)*l,p.y+Math.sin(r)*l); }
+  function deg(a){ return Math.atan2(a.y,a.x)*180/Math.PI; }
+
+  var BODY='url(#f3Body)', FAR='url(#f3Far)', EQ='url(#f3Eq)', EQ2='url(#f3Eq2)';
+
+  /* 둥근 사다리꼴(테이퍼 캡슐) — 팔다리 볼륨 */
+  function cap(p0,r0,p1,r1,fill){
+    var d=un(sub(p1,p0)), m=pv(d);
+    var a0=add(p0,mul(m,r0)), a1=add(p1,mul(m,r1)), b1=add(p1,mul(m,-r1)), b0=add(p0,mul(m,-r0));
+    return '<path d="M'+xy(a0)+'L'+xy(a1)+'A'+N(r1)+' '+N(r1)+' 0 0 0 '+xy(b1)+
+      'L'+xy(b0)+'A'+N(r0)+' '+N(r0)+' 0 0 0 '+xy(a0)+'Z" fill="'+fill+'"/>';
+  }
+  function limbs(chain,radii,fill){
+    var s='';
+    for(var i=0;i<chain.length-1;i++) s+=cap(chain[i],radii[i],chain[i+1],radii[i+1],fill);
+    return s;
+  }
+  function circle(p,r,fill){ return '<circle cx="'+N(p.x)+'" cy="'+N(p.y)+'" r="'+N(r)+'" fill="'+fill+'"/>'; }
+
+  /* 몸통 — 승모근 → 견갑 → 허리 → 골반 실루엣 */
+  function torso(chest,pelvis,sw,ww,hw,fill){
+    var u=un(sub(pelvis,chest)), m=pv(u), L=len(sub(pelvis,chest));
+    function q(t,w){ return add(add(chest,mul(u,L*t)),mul(m,w)); }
+    var sL=q(0,sw), sR=q(0,-sw), aL=q(0.24,sw*0.9), aR=q(0.24,-sw*0.9),
+        wL=q(0.58,ww), wR=q(0.58,-ww), hL=q(1,hw), hR=q(1,-hw),
+        nk=add(chest,mul(u,-L*0.2)), nL=add(nk,mul(m,sw*0.34)), nR=add(nk,mul(m,-sw*0.34));
+    var d='M'+xy(sL)+
+      'C'+xy(add(sL,mul(u,L*0.16)))+' '+xy(add(aL,mul(m,-1.5)))+' '+xy(aL)+
+      'C'+xy(add(aL,mul(u,L*0.16)))+' '+xy(add(wL,mul(u,-L*0.06)))+' '+xy(wL)+
+      'C'+xy(add(wL,mul(u,L*0.12)))+' '+xy(add(hL,mul(m,-1)))+' '+xy(hL)+
+      'L'+xy(hR)+
+      'C'+xy(add(hR,mul(m,1)))+' '+xy(add(wR,mul(u,-L*0.12)))+' '+xy(wR)+
+      'C'+xy(add(wR,mul(u,L*0.06)))+' '+xy(add(aR,mul(u,-L*0.16)))+' '+xy(aR)+
+      'C'+xy(add(aR,mul(m,1.5)))+' '+xy(add(sR,mul(u,-L*0.16)))+' '+xy(sR)+
+      'C'+xy(add(sR,mul(u,-L*0.1)))+' '+xy(add(nR,mul(u,2)))+' '+xy(nk)+
+      'C'+xy(add(nL,mul(u,2)))+' '+xy(add(sL,mul(u,-L*0.1)))+' '+xy(sL)+'Z';
+    return '<path d="'+d+'" fill="'+fill+'"/>';
+  }
+
+  function head(neck,p,rx,ry,rot,fill){
+    var s=cap(neck,6.1,p,7.0,fill);
+    s+='<g transform="translate('+xy(p)+') rotate('+N(rot||0)+')">'+
+       '<ellipse rx="'+N(rx)+'" ry="'+N(ry)+'" fill="'+fill+'"/>'+
+       '<ellipse cx="'+N(-rx*0.22)+'" cy="'+N(-ry*0.26)+'" rx="'+N(rx*0.55)+'" ry="'+N(ry*0.5)+'" fill="url(#f3Hi)" opacity=".5"/></g>';
+    return s;
+  }
+
+  /* 근육 하이라이트 */
+  function muscle(pz){
+    var c=pz.chest, pv0=pz.pelvis, u=un(sub(pv0,c)), m=pv(u), L=len(sub(pv0,c));
+    function q(t,w){ return add(add(c,mul(u,L*t)),mul(m,w)); }
+    var md=deg(m), s='', t=pz.mu;
+    function blob(pt,rx,ry,rot){
+      return '<g transform="translate('+xy(pt)+') rotate('+N(rot)+')">'+
+        '<ellipse rx="'+N(rx*1.55)+'" ry="'+N(ry*1.6)+'" fill="url(#f3Glow)"/>'+
+        '<ellipse rx="'+N(rx)+'" ry="'+N(ry)+'" fill="url(#f3Mu)"/></g>';
+    }
+    function seg(a,b,r){
+      return cap(a,r*2.2,b,r*2.2,'var(--f3mu-soft)')+cap(a,r,b,r,'url(#f3Mu)');
+    }
+    if(t==='chest'){ s+=blob(q(0.26,7.6),9.4,6.6,md)+blob(q(0.26,-7.6),9.4,6.6,md); }
+    else if(t==='back'){ s+=blob(q(0.36,9.6),7.2,11.5,md)+blob(q(0.36,-9.6),7.2,11.5,md); }
+    else if(t==='shoulder'){
+      s+=blob(pz.armN[0],7.4,7.4,0);
+      if(pz.armF) s+=blob(pz.armF[0],6.6,6.6,0);
+    }
+    else if(t==='arms'){ s+=seg(pz.armN[0],pz.armN[1],5.4); if(pz.armF) s+=seg(pz.armF[0],pz.armF[1],4.6); }
+    else if(t==='legs'){
+      s+=seg(pz.legN[0],pz.legN[1],7.4);
+      if(pz.legF) s+=seg(pz.legF[0],pz.legF[1],6.6);
+    }
+    else if(t==='core'){ s+=blob(q(0.62,0),9.6,11.5,md); }
+    return s;
+  }
+
+  function build(pz){
+    var s='<svg class="f3" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">';
+    var sh=pz.sh||[160,169,74,5];
+    s+='<ellipse cx="'+sh[0]+'" cy="'+sh[1]+'" rx="'+sh[2]+'" ry="'+sh[3]+'" fill="url(#f3Shad)"/>';
+    s+=pz.gb||'';
+    if(pz.armF) s+=limbs(pz.armF,[7.0,5.4,3.6],FAR);
+    if(pz.legF) s+=limbs(pz.legF,[9.6,7.0,4.4,3.4],FAR);
+    var sw=pz.sw||16.5, ww=pz.ww||10, hw=pz.hw||12.4;
+    s+=torso(P(pz.chest[0],pz.chest[1]),P(pz.pelvis[0],pz.pelvis[1]),sw,ww,hw,BODY);
+    s+=cap(P(pz.pelvis[0],pz.pelvis[1]),hw*0.98,add(P(pz.pelvis[0],pz.pelvis[1]),mul(un(sub(P(pz.pelvis[0],pz.pelvis[1]),P(pz.chest[0],pz.chest[1]))),2)),hw*0.9,BODY);
+    if(pz.armN) s+=limbs(pz.armN,[7.8,6.0,4.0],BODY)+circle(P(pz.armN[2][0],pz.armN[2][1]),4.6,BODY);
+    if(pz.legN) s+=limbs(pz.legN,[11,7.4,4.8,3.8],BODY);
+    var nk=pz.neck?P(pz.neck[0],pz.neck[1]):add(P(pz.chest[0],pz.chest[1]),mul(un(sub(P(pz.chest[0],pz.chest[1]),P(pz.pelvis[0],pz.pelvis[1]))),7));
+    s+=head(nk,P(pz.head[0],pz.head[1]),(pz.hr&&pz.hr[0])||9.6,(pz.hr&&pz.hr[1])||10.8,pz.hrot||0,BODY);
+    s+=muscle(pz);
+    s+=pz.gf||'';
+    s+='</svg>';
+    return s;
+  }
+
+  /* ── 기구 ─────────────────────────────────────────── */
+  var G = {
+    bar: function(x1,y1,x2,y2,w){
+      return '<path d="M'+x1+' '+y1+'L'+x2+' '+y2+'" stroke="'+EQ+'" stroke-width="'+N(w||3.2)+'" stroke-linecap="round" fill="none"/>'+
+        '<path d="M'+x1+' '+y1+'L'+x2+' '+y2+'" stroke="url(#f3Hi)" stroke-width="0.9" stroke-linecap="round" fill="none" opacity=".65"/>';
+    },
+    plate: function(cx,cy,rot,h,w2){
+      w2=w2||8.5;
+      return '<g transform="translate('+cx+' '+cy+') rotate('+N(rot||0)+')">'+
+        '<rect x="'+N(-w2/2)+'" y="'+N(-h/2)+'" width="'+N(w2)+'" height="'+N(h)+'" rx="'+N(w2*0.42)+'" fill="'+EQ2+'"/>'+
+        '<rect x="'+N(-w2/2+1.6)+'" y="'+N(-h/2+3)+'" width="'+N(w2*0.34)+'" height="'+N(h-6)+'" rx="'+N(w2*0.2)+'" fill="url(#f3Hi)" opacity=".55"/></g>';
+    },
+    db: function(cx,cy,rot){
+      return '<g transform="translate('+cx+' '+cy+') rotate('+N(rot||0)+')">'+
+        '<rect x="-8.5" y="-2.1" width="17" height="4.2" rx="2.1" fill="'+EQ+'"/>'+
+        '<rect x="-12" y="-5.4" width="4.6" height="10.8" rx="2.2" fill="'+EQ2+'"/>'+
+        '<rect x="7.4" y="-5.4" width="4.6" height="10.8" rx="2.2" fill="'+EQ2+'"/>'+
+        '<rect x="-11" y="-4" width="1.8" height="8" rx="0.9" fill="url(#f3Hi)" opacity=".7"/>'+
+        '<rect x="8.4" y="-4" width="1.8" height="8" rx="0.9" fill="url(#f3Hi)" opacity=".7"/></g>';
+    },
+    bench: function(x1,y1,x2,y2,w){
+      return '<path d="M'+x1+' '+y1+'L'+x2+' '+y2+'" stroke="'+EQ+'" stroke-width="'+N(w||13)+'" stroke-linecap="round" fill="none"/>'+
+        '<path d="M'+x1+' '+y1+'L'+x2+' '+y2+'" stroke="url(#f3Hi)" stroke-width="'+N((w||13)*0.3)+'" stroke-linecap="round" fill="none" opacity=".45" transform="translate(0 -2.4)"/>';
+    },
+    post: function(x,y1,y2,w){ return '<path d="M'+x+' '+y1+'V'+y2+'" stroke="'+EQ2+'" stroke-width="'+N(w||5)+'" stroke-linecap="round" fill="none"/>'; },
+    cable: function(x1,y1,x2,y2){ return '<path d="M'+x1+' '+y1+'L'+x2+' '+y2+'" stroke="var(--f3cab)" stroke-width="1.7" stroke-linecap="round" fill="none"/>'; },
+    pulley: function(cx,cy,r){ r=r||5; return circle(P(cx,cy),r,EQ2)+circle(P(cx,cy),r*0.4,'var(--f3hole)'); },
+    seat: function(x1,y1,x2,y2){ return G.bench(x1,y1,x2,y2,11); },
+    band: function(x1,y1,x2,y2){ return '<path d="M'+x1+' '+y1+'L'+x2+' '+y2+'" stroke="'+EQ2+'" stroke-width="2.2" stroke-linecap="round" fill="none" opacity=".8"/>'; }
+  };
+
+  return { build:build, G:G, P:P, add:add, sub:sub, mul:mul, pol:pol, un:un, pv:pv, len:len };
+})();
+
+/* ── 종목별 포즈 (관절 좌표) ───────────────────────────── */
+var F3P = (function(){
+  var G = FIG3.G;
+  var P = {};
+  var STAND_LEG_N = [[152,94],[151,128],[151,160],[161,163]];
+  var STAND_LEG_F = [[148,98],[147,132],[147,164],[157,166]];
+
+  /* 가슴 — 바벨 벤치프레스 */
+  P.bench = {
+    chest:[150,96], pelvis:[188,100], neck:[136,94], head:[124,92], hr:[9.4,9.9],
+    armN:[[150,92],[140,72],[139,48]], armF:[[155,98],[147,78],[146,54]],
+    legN:[[188,98],[206,126],[208,156],[218,159]], legF:[[184,102],[202,130],[204,160],[214,163]],
+    mu:'chest', sh:[168,170,88,5],
+    gb: G.bench(114,108,208,108)+G.post(128,114,166,5)+G.post(196,114,166,5)+G.bar(122,161,202,161,4),
+    gf: G.bar(74,44,242,44)+G.plate(80,44,0,44,9)+G.plate(236,44,0,44,9)
+  };
+  /* 가슴 — 스미스 인클라인 */
+  P['smith-incline'] = {
+    chest:[150,86], pelvis:[184,110], neck:[136,76], head:[126,70], hr:[9.4,9.9], hrot:-30,
+    armN:[[150,84],[150,62],[152,40]], armF:[[155,89],[156,67],[158,45]],
+    legN:[[184,108],[198,132],[200,158],[210,161]], legF:[[180,112],[194,136],[196,162],[206,165]],
+    mu:'chest', sh:[172,170,84,5],
+    gb: G.bench(118,64,192,114)+G.post(196,120,166,5)+G.post(236,34,166,6)+G.post(240,34,60,3),
+    gf: G.bar(78,36,238,36)+G.plate(84,36,0,42,9)+G.plate(232,36,0,42,9)
+  };
+  /* 가슴 — 인클라인 덤벨 */
+  P['incline-db'] = {
+    chest:[150,86], pelvis:[184,110], neck:[136,76], head:[126,70], hr:[9.4,9.9], hrot:-30,
+    armN:[[150,84],[148,62],[150,44]], armF:[[155,89],[156,67],[158,48]],
+    legN:[[184,108],[198,132],[200,158],[210,161]], legF:[[180,112],[194,136],[196,162],[206,165]],
+    mu:'chest', sh:[172,170,84,5],
+    gb: G.bench(118,64,192,114)+G.post(196,120,166,5),
+    gf: G.db(148,40,-24)+G.db(160,44,-24)
+  };
+  /* 가슴 — 체스트 프레스 머신 */
+  P['chest-press'] = {
+    chest:[156,80], pelvis:[158,120], neck:[156,70], head:[157,62], hr:[9.4,9.9],
+    armN:[[156,86],[182,88],[206,86]], armF:[[160,90],[186,92],[208,90]],
+    legN:[[156,120],[188,124],[192,152],[202,155]], legF:[[152,124],[184,128],[188,156],[198,159]],
+    mu:'chest', sh:[164,170,72,4],
+    gb: G.seat(142,126,176,126)+G.post(140,74,122,9)+G.post(240,86,166,6),
+    gf: '<rect x="204" y="79" width="6" height="14" rx="3" fill="'+"url(#f3Eq2)"+'"/>'
+  };
+  /* 가슴 — 펙덱 플라이 */
+  P['pec-deck'] = {
+    chest:[160,74], pelvis:[160,108], neck:[160,64], head:[160,50], hr:[9.6,10.6],
+    armN:[[146,76],[120,78],[128,60]], armF:[[174,76],[200,78],[192,60]],
+    legN:[[152,108],[150,134],[152,160],[162,163]], legF:[[168,108],[170,134],[168,160],[178,163]],
+    mu:'chest', sh:[160,170,66,4],
+    gb: G.bench(160,66,160,110,15)+G.seat(146,114,174,114)+G.post(112,74,96,7)+G.post(208,74,96,7),
+    gf: ''
+  };
+  /* 가슴 — 케이블 플라이 */
+  P['cable-fly'] = {
+    chest:[160,58], pelvis:[160,96], neck:[160,48], head:[160,32], hr:[9.6,10.6],
+    armN:[[144,60],[118,64],[94,68]], armF:[[176,60],[202,64],[226,68]],
+    legN:[[152,96],[150,130],[150,158],[160,161]], legF:[[168,96],[170,130],[170,158],[180,161]],
+    mu:'chest', sh:[160,170,74,4],
+    gb: G.post(38,32,166,6)+G.post(282,32,166,6)+G.pulley(40,36)+G.pulley(280,36),
+    gf: G.cable(40,36,94,68)+G.cable(280,36,226,68)+G.bar(88,62,100,72,3)+G.bar(220,62,232,72,3)
+  };
+  /* 등 — 랫풀다운 */
+  P['lat-pulldown'] = {
+    chest:[160,76], pelvis:[160,110], neck:[160,66], head:[160,52], hr:[9.6,10.6],
+    armN:[[144,78],[132,54],[148,32]], armF:[[176,78],[188,54],[172,32]],
+    legN:[[152,110],[150,138],[152,164],[162,166]], legF:[[168,110],[170,138],[170,164],[180,166]],
+    mu:'back', sh:[160,170,62,4],
+    gb: G.bench(160,66,160,108,15)+G.seat(144,116,176,116)+G.bar(92,16,228,16)+G.post(160,16,8,4)+G.pulley(160,18),
+    gf: G.bar(96,26,224,26)+G.cable(160,20,160,26)
+  };
+  /* 등 — 바벨 로우 */
+  P['barbell-row'] = {
+    chest:[142,68], pelvis:[186,92], neck:[130,64], head:[118,58], hr:[9.4,10.2], hrot:-24,
+    armN:[[144,70],[146,98],[148,124]], armF:[[150,74],[152,102],[154,128]],
+    legN:[[186,92],[190,126],[188,160],[198,163]], legF:[[182,96],[186,130],[184,164],[194,166]],
+    mu:'back', sh:[168,170,86,5],
+    gf: G.bar(84,128,252,128)+G.plate(88,128,0,38,8)+G.plate(248,128,0,38,8)
+  };
+  /* 등 — 시티드 케이블 로우 */
+  P['seated-row'] = {
+    chest:[160,82], pelvis:[166,120], neck:[158,72], head:[156,64], hr:[9.4,9.9],
+    armN:[[162,88],[140,102],[118,96]], armF:[[166,92],[144,106],[122,100]],
+    legN:[[162,120],[196,122],[200,150],[210,153]], legF:[[158,124],[192,126],[196,154],[206,157]],
+    mu:'back', sh:[176,170,72,4],
+    gb: G.seat(150,126,192,126)+G.post(56,30,166,6)+G.pulley(58,96),
+    gf: G.cable(58,96,118,96)+G.bar(114,88,122,104,3)
+  };
+  /* 등 — 시티드 로우 머신 */
+  P['seated-row-machine'] = {
+    chest:[160,82], pelvis:[166,120], neck:[158,72], head:[156,64], hr:[9.4,9.9],
+    armN:[[162,88],[142,102],[124,98]], armF:[[166,92],[146,106],[128,102]],
+    legN:[[162,120],[196,122],[200,150],[210,153]], legF:[[158,124],[192,126],[196,154],[206,157]],
+    mu:'back', sh:[176,170,72,4],
+    gb: G.seat(150,126,192,126)+G.bench(128,84,128,112,12)+G.post(96,120,166,6),
+    gf: G.bar(120,90,128,106,3)
+  };
+  /* 등 — 인클라인 덤벨 로우 */
+  P['incline-db-row'] = {
+    chest:[148,86], pelvis:[180,108], neck:[136,78], head:[126,72], hr:[9.4,9.9], hrot:-28,
+    armN:[[148,88],[152,114],[160,92]], armF:[[154,92],[158,118],[166,96]],
+    legN:[[180,106],[194,130],[196,158],[206,161]], legF:[[176,110],[190,134],[192,162],[202,165]],
+    mu:'back', sh:[176,170,78,5],
+    gb: G.bench(120,66,190,114)+G.post(196,120,166,5),
+    gf: G.db(162,88,90)
+  };
+  /* 어깨 — 오버헤드 프레스 */
+  P.ohp = {
+    chest:[160,62], pelvis:[160,100], neck:[160,52], head:[160,36], hr:[9.6,10.6],
+    armN:[[144,64],[132,42],[148,24]], armF:[[176,64],[188,42],[172,24]],
+    legN:[[152,100],[150,132],[150,160],[160,163]], legF:[[168,100],[170,132],[170,160],[180,163]],
+    mu:'shoulder', sh:[160,170,70,4],
+    gf: G.bar(94,20,226,20)+G.plate(98,20,0,34,8)+G.plate(222,20,0,34,8)
+  };
+  /* 어깨 — 덤벨 숄더 프레스 */
+  P['db-shoulder-press'] = {
+    chest:[160,78], pelvis:[160,112], neck:[160,68], head:[160,54], hr:[9.6,10.6],
+    armN:[[144,80],[132,58],[146,38]], armF:[[176,80],[188,58],[174,38]],
+    legN:[[152,112],[150,138],[152,164],[162,166]], legF:[[168,112],[170,138],[170,164],[180,166]],
+    mu:'shoulder', sh:[160,170,62,4],
+    gb: G.bench(160,68,160,108,15)+G.seat(146,116,174,116),
+    gf: G.db(146,34,-16)+G.db(174,34,16)
+  };
+  /* 어깨 — 사이드 레터럴 레이즈 */
+  P['lateral-raise'] = {
+    chest:[160,60], pelvis:[160,98], neck:[160,50], head:[160,34], hr:[9.6,10.6],
+    armN:[[144,62],[118,66],[92,68]], armF:[[176,62],[202,66],[228,68]],
+    legN:[[152,98],[150,132],[150,158],[160,161]], legF:[[168,98],[170,132],[170,158],[180,161]],
+    mu:'shoulder', sh:[160,170,80,4],
+    gf: G.db(88,68,90)+G.db(232,68,90)
+  };
+  /* 어깨 — 리어 델트 플라이 */
+  P['rear-delt'] = {
+    chest:[144,72], pelvis:[180,96], neck:[132,67], head:[120,62], hr:[9.4,10.2], hrot:-24,
+    armN:[[146,74],[152,64],[176,54]], armF:[[150,78],[156,68],[180,58]],
+    legN:[[180,96],[186,128],[184,160],[194,163]], legF:[[176,100],[182,132],[180,164],[190,166]],
+    mu:'shoulder', sh:[172,170,84,5],
+    gf: G.db(180,52,64)+G.db(184,56,64)
+  };
+  /* 어깨 — 덤벨 프론트 레이즈 */
+  P['db-front-raise'] = {
+    chest:[152,54], pelvis:[152,94], neck:[152,44], head:[153,28], hr:[9.6,10.6],
+    armN:[[150,58],[166,56],[190,46]], armF:[[154,60],[170,58],[194,48]],
+    legN:[[152,94],[151,128],[151,158],[161,161]], legF:[[148,98],[147,132],[147,162],[157,164]],
+    mu:'shoulder', sh:[158,170,64,4],
+    gf: G.db(196,44,-24)
+  };
+  /* 하체 — 백 스쿼트 */
+  P.squat = {
+    chest:[142,58], pelvis:[148,100], neck:[142,48], head:[148,34], hr:[9.6,10.6],
+    armN:[[140,62],[126,52],[136,44]], armF:[[146,66],[132,56],[142,48]],
+    legN:[[148,100],[166,126],[150,160],[160,164]], legF:[[144,102],[162,128],[146,162],[156,166]],
+    mu:'legs', sh:[152,170,76,5],
+    gf: G.bar(84,34,222,34)+G.plate(90,34,0,40,9)+G.plate(216,34,0,40,9)
+  };
+  /* 하체 — 레그 프레스 */
+  P['leg-press'] = {
+    chest:[140,94], pelvis:[172,118], neck:[132,84], head:[122,76], hr:[9.4,10.2], hrot:-40,
+    armN:[[142,98],[160,108],[176,116]], armF:[[146,102],[164,112],[180,120]],
+    legN:[[172,116],[200,108],[222,84],[230,76]], legF:[[168,120],[196,112],[218,88],[226,80]],
+    mu:'legs', sh:[176,170,74,5],
+    gb: G.seat(150,124,188,124)+G.bench(134,88,156,114,14)+G.post(96,120,166,6),
+    gf: '<g transform="translate(236 76) rotate(-34)"><rect x="-6" y="-30" width="12" height="60" rx="6" fill="url(#f3Eq2)"/></g>'+
+        G.bar(214,96,244,58,3)
+  };
+  /* 하체 — 루마니안 데드리프트 */
+  P.rdl = {
+    chest:[146,70], pelvis:[176,96], neck:[134,65], head:[122,60], hr:[9.4,10.2], hrot:-22,
+    armN:[[148,72],[150,100],[152,124]], armF:[[152,76],[154,104],[156,128]],
+    legN:[[176,96],[180,128],[178,160],[188,163]], legF:[[172,100],[176,132],[174,164],[184,166]],
+    mu:'legs', sh:[168,170,80,5],
+    gf: G.bar(86,128,250,128)+G.plate(90,128,0,38,8)+G.plate(246,128,0,38,8)
+  };
+  /* 팔 — 덤벨 컬 */
+  P['db-curl'] = {
+    chest:[150,52], pelvis:[150,94], neck:[150,42], head:[151,26], hr:[9.6,10.6],
+    armN:[[148,56],[150,84],[168,64]], armF:[[152,58],[154,86],[172,66]],
+    legN:[[152,94],[151,128],[151,158],[161,161]], legF:[[148,98],[147,132],[147,162],[157,164]],
+    mu:'arms', sh:[158,170,62,4],
+    gf: G.db(174,62,-74)
+  };
+  /* 팔 — 해머 컬 */
+  P['hammer-curl'] = {
+    chest:[150,52], pelvis:[150,94], neck:[150,42], head:[151,26], hr:[9.6,10.6],
+    armN:[[148,56],[150,84],[168,62]], armF:[[152,58],[154,86],[172,64]],
+    legN:[[152,94],[151,128],[151,158],[161,161]], legF:[[148,98],[147,132],[147,162],[157,164]],
+    mu:'arms', sh:[158,170,62,4],
+    gf: G.db(174,60,-8)
+  };
+  /* 팔 — 이지바 컬 */
+  P['ez-curl'] = {
+    chest:[150,52], pelvis:[150,94], neck:[150,42], head:[151,26], hr:[9.6,10.6],
+    armN:[[148,56],[150,84],[168,64]], armF:[[152,58],[154,86],[172,66]],
+    legN:[[152,94],[151,128],[151,158],[161,161]], legF:[[148,98],[147,132],[147,162],[157,164]],
+    mu:'arms', sh:[158,170,62,4],
+    gf: G.bar(160,66,190,60,3.4)+G.plate(190,60,90,16,5)
+  };
+  /* 팔 — 암 컬 머신 */
+  P['arm-curl-machine'] = {
+    chest:[160,84], pelvis:[164,118], neck:[160,74], head:[159,66], hr:[9.4,9.9],
+    armN:[[160,88],[178,106],[164,90]], armF:[[164,92],[182,110],[168,94]],
+    legN:[[164,118],[190,124],[192,152],[202,155]], legF:[[160,122],[186,128],[188,156],[198,159]],
+    mu:'arms', sh:[176,170,66,4],
+    gb: G.seat(150,124,180,124)+G.bench(172,104,198,112,11)+G.post(206,120,166,6),
+    gf: G.bar(158,86,170,94,3)
+  };
+  /* 팔 — 케이블 푸시다운 */
+  P.pushdown = {
+    chest:[152,54], pelvis:[152,94], neck:[152,44], head:[153,28], hr:[9.6,10.6],
+    armN:[[150,58],[152,86],[158,110]], armF:[[154,60],[156,88],[162,112]],
+    legN:[[152,94],[151,128],[151,158],[161,161]], legF:[[148,98],[147,132],[147,162],[157,164]],
+    mu:'arms', sh:[160,170,60,4],
+    gb: G.post(238,18,166,6)+G.pulley(238,22),
+    gf: G.cable(238,22,160,112)+G.bar(150,110,172,110,3)
+  };
+  /* 팔 — 라잉 트라이셉스 익스텐션 */
+  P['skull-crusher'] = {
+    chest:[150,96], pelvis:[188,100], neck:[136,94], head:[124,92], hr:[9.4,9.9],
+    armN:[[150,92],[150,66],[134,54]], armF:[[155,98],[156,72],[140,60]],
+    legN:[[188,98],[206,126],[208,156],[218,159]], legF:[[184,102],[202,130],[204,160],[214,163]],
+    mu:'arms', sh:[168,170,86,5],
+    gb: G.bench(114,108,208,108)+G.post(128,114,166,5)+G.post(196,114,166,5),
+    gf: G.bar(114,50,160,50,3.2)+G.plate(118,50,0,30,7)+G.plate(156,50,0,30,7)
+  };
+  /* 팔 — 케이블 킥백 */
+  P['cable-kickback'] = {
+    chest:[146,70], pelvis:[180,96], neck:[134,65], head:[122,60], hr:[9.4,10.2], hrot:-22,
+    armN:[[148,74],[166,92],[192,86]], armF:[[152,78],[170,96],[196,90]],
+    legN:[[180,96],[186,128],[184,160],[194,163]], legF:[[176,100],[182,132],[180,164],[190,166]],
+    mu:'arms', sh:[172,170,84,5],
+    gb: G.post(56,40,166,6)+G.pulley(56,100),
+    gf: G.cable(56,100,192,86)+G.bar(188,82,198,90,3)
+  };
+  /* 가슴 — 어시스트 딥스 */
+  P['assist-dips'] = {
+    chest:[156,72], pelvis:[156,108], neck:[156,62], head:[158,52], hr:[9.4,9.9],
+    armN:[[150,76],[138,96],[150,118]], armF:[[162,76],[150,96],[162,118]],
+    legN:[[156,108],[170,132],[164,156],[174,160]], legF:[[152,112],[166,136],[160,160],[170,164]],
+    mu:'chest', sh:[160,170,64,4],
+    gb: G.bar(52,118,268,118,4)+G.post(56,118,166,5)+G.post(264,118,166,5)
+  };
+  /* 코어 — 플랭크 */
+  P.plank = {
+    chest:[140,118], pelvis:[186,126], neck:[122,113], head:[106,108], hr:[9.4,9.6], hrot:-12,
+    armN:[[142,120],[130,140],[110,144]], armF:[[146,124],[134,144],[114,148]],
+    legN:[[186,126],[214,134],[238,141],[246,145]], legF:[[184,130],[212,138],[236,145],[244,149]],
+    mu:'core', sh:[168,158,84,5],
+    gf: ''
+  };
+  /* 코어 — 케이블 크런치 */
+  P['cable-crunch'] = {
+    chest:[156,86], pelvis:[168,116], neck:[150,78], head:[142,70], hr:[9.4,9.9], hrot:-40,
+    armN:[[156,88],[152,70],[140,58]], armF:[[160,92],[156,74],[144,62]],
+    legN:[[168,116],[192,124],[186,150],[196,156]], legF:[[164,120],[188,128],[182,154],[192,160]],
+    mu:'core', sh:[172,166,70,5],
+    gb: G.post(244,20,166,6)+G.pulley(244,24),
+    gf: G.cable(244,24,140,58)
+  };
+  /* 코어 — 행잉 레그 레이즈 */
+  P['leg-raise'] = {
+    chest:[160,70], pelvis:[160,108], neck:[160,60], head:[160,50], hr:[9.4,9.9],
+    armN:[[146,72],[142,48],[150,32]], armF:[[174,72],[178,48],[170,32]],
+    legN:[[158,108],[190,102],[216,86],[222,78]], legF:[[162,112],[194,106],[220,90],[226,82]],
+    mu:'core', sh:[160,170,54,3],
+    gb: G.bar(96,30,224,30,4)+G.post(100,30,60,4)+G.post(220,30,60,4)
+  };
+  return P;
+})();
+
+/* ── 적용 ─────────────────────────────────────────────── */
+(function(){
+  try{
+    var map = { chest:'chest', back:'back', shoulder:'shoulder', arms:'arms', legs:'legs', core:'core' };
+    EX.forEach(function(e){
+      var pz = F3P[e.id];
+      if(!pz) return;
+      if(!pz.mu) pz.mu = map[e.part] || 'chest';
+      e.svg = FIG3.build(pz);
+    });
+    if(typeof render === 'function') render();
+  }catch(err){
+    if(window.console) console.error('FIG3', err);
+  }
+})();
+
 </script>
 </body>
 </html>
