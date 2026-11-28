@@ -3,7 +3,7 @@
 성원 님 개인용 운동 기록 앱 **핏로그**입니다. 빌드도 서버도 필요 없이 **`index.html` + `assets/*.png`** 만으로 동작합니다.
 (순수 HTML + CSS + Vanilla JS · `localStorage` 저장 · 종목 그림은 3D 일러스트 PNG · 앱 아이콘은 흰 바탕 `fitlog` 워드마크)
 
-- 파일: `work/weight-log-prototype/` · `work/lift-log-repo/` (동일 — `index.html` + `assets/` 37장 = 종목 30 + 부위 5 + 앱 아이콘 2)
+- 파일: `work/weight-log-prototype/` · `work/lift-log-repo/` (동일 — `index.html` + `assets/` 38장 = 종목 30 + 부위 5 + 앱 아이콘 2 + 로고 1)
 - 배포: https://ink9636-collab.github.io/lift-log/
 
 ---
@@ -21,11 +21,15 @@
 | 로그인 방식 | – | `signInWithPopup` 먼저 → iOS Safari·홈 화면 앱처럼 팝업이 막히면(`auth/popup-blocked` 등) `signInWithRedirect`로 자동 폴백. `LOCAL` 지속성 유지 |
 | 동기화 | – | 로그인 즉시 클라우드가 비었으면 이 기기 기록(5일치 운동·풋살·오늘 식단)을 바로 올리고, 있으면 **id 기준 합집합 + 최신 `updatedAt` 우선**으로 병합. 이후 저장할 때마다 1.2초 모아 `set(..., {merge:true})`, 다른 기기 변경은 `onSnapshot`으로 즉시 반영 (진행 중인 운동 세션은 기기 것을 우선해 입력을 잃지 않음) |
 | 보안 규칙 | `allow read, write: if true` (공개) | `users/{userId}/{document=**}` — `request.auth.uid == userId && request.auth.token.email == 'ink9636@gmail.com'` (비로그인·타 계정 전부 차단) |
+| 기록 달력 | 운동한 날 = 날짜 아래 작은 초록 점 | **날짜 숫자를 감싸는 빨간 두꺼운 링**(`2.5px #ef4444`, 선택된 날은 더 밝은 빨강). 풋살은 아래 점으로 구분하고 범례(`○ 운동 기록 · 풋살`)를 달력 아래에 추가 |
+| 하단 탭바 | 선택 탭은 초록색·굵게만 | 선택 탭을 **`scale(1.13)`로 아이콘·라벨 함께 살짝 확대**(`transform-origin` 아래쪽, 0.18s 전환). 레이아웃은 흔들리지 않음 |
+| 로고·앱 아이콘 | 글자마다 따로 렌더해 잉크 바닥을 맞춘 방식이라 `f i t l o g` 높낮이가 어긋남 | **한 줄(one-pass) 렌더**로 Roboto Black Italic 워드마크를 다시 그려 베이스라인·높이를 통일. `assets/fitlog-logo.png`(헤더·파비콘) · `app-icon.png`(512) · `app-icon-180.png`(180) 모두 새 로고 |
 | 식단 입력 | 음식명·kcal·단백질을 손으로 모두 입력 | **음식명만 치면 대략 칼로리·단백질 자동 입력** — 한국 식단·외식·편의점·헬스 음식 사전 100여 종 키워드 매칭 + 수량 배수(`계란 3개` → 1.5배, `삼겹살 200g`, `밥 2공기`, `초밥 12p`, `반`) + `+`로 여러 음식 합산. 입력칸 아래 **`⚡ 대략치 자동 입력됨 (직접 수정 가능)`** 표시, 손으로 고친 칸은 덮어쓰지 않음 |
 
 - 사전 예시: `돼지국밥 750kcal/35g` · `설렁탕 600/38` · `제육볶음 600/35` · `돈까스 900/35` · `삼겹살 200g 600/34` · `치킨 1인분 700/45` · `초밥 1피스 55/3.3` · `닭가슴살 100g 130/25` · `계란 2개 150/12` · `햇반 1공기 310/6` · `단백질쉐이크 40g 220/40` · `논알콜맥주 1캔 90/1` · `아메리카노 10/1`
 - 값은 **추정치**입니다. 정확한 영양성분이 아니라 입력 시간을 줄이는 용도이고, 모든 칸을 직접 고칠 수 있습니다.
-- 검증 캡처(390×844): `downloads/fitlog-v37-sync.png` · `downloads/fitlog-v37-home.png`
+- 검증 캡처(390×844): `downloads/fitlog-v37-home.png` · `downloads/fitlog-v37-sync.png` · `downloads/fitlog-v37-calendar.png` · `downloads/fitlog-v37-diet.png`
+- 로그인·동기화의 실제 왕복(Google 로그인 → 문서 쓰기)은 원격 브라우저의 2단계 인증이 필요해 이번 실행에서는 생략했습니다. 비로그인 상태의 앱 동작·SDK 초기화·콘솔 에러 0건까지 확인했고, 보안 규칙은 비로그인 REST 호출이 403으로 막히는 것을 확인했습니다.
 
 ### 1-0e. v3.6 — 식단·체중·크레아틴 기록 + 분석 4섹션 + 0세트 삭제 팝업 (2026-11-28 밤)
 
