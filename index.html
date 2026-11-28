@@ -12,7 +12,7 @@
 <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22%ED%95%8F%EB%A1%9C%EA%B7%B8%22%2C%22short_name%22%3A%22%ED%95%8F%EB%A1%9C%EA%B7%B8%22%2C%22display%22%3A%22standalone%22%2C%22orientation%22%3A%22portrait%22%2C%22start_url%22%3A%22.%2F%22%2C%22background_color%22%3A%22%23080b0c%22%2C%22theme_color%22%3A%22%23080b0c%22%7D">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="핏로그">
 <link rel="apple-touch-icon" sizes="180x180" href="./assets/app-icon-180.png?v=39">
 <link rel="apple-touch-icon" sizes="512x512" href="./assets/app-icon.png?v=39">
@@ -296,7 +296,7 @@ svg{display:block}
   flex:none;display:flex;align-items:center;gap:11px;
   padding:calc(14px + env(safe-area-inset-top)) 16px 11px;
   position:relative;z-index:20;
-  background:var(--tabbar-solid);
+  background:var(--bg);
   border-bottom:1px solid var(--line);
   box-shadow:0 10px 20px -20px rgba(8,20,16,.55);
   backdrop-filter:none;-webkit-backdrop-filter:none;
@@ -324,7 +324,7 @@ svg{display:block}
 @keyframes pulse{0%{box-shadow:0 0 0 0 var(--accent-line)}70%{box-shadow:0 0 0 7px transparent}100%{box-shadow:0 0 0 0 transparent}}
 
 /* workout header */
-.wo-top{flex:none;display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 12px 9px;position:relative;z-index:25;background:var(--tabbar-solid);border-bottom:1px solid var(--line);backdrop-filter:none;-webkit-backdrop-filter:none}
+.wo-top{flex:none;display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 12px 9px;position:relative;z-index:25;background:var(--bg);border-bottom:1px solid var(--line);backdrop-filter:none;-webkit-backdrop-filter:none}
 .wo-min{flex:none;width:38px;height:38px;border-radius:13px;display:grid;place-items:center;background:var(--surface-2);border:1px solid var(--line);color:var(--txt-2)}
 .wo-min svg{width:18px;height:18px}
 .wo-pills{flex:1;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:3px 2px;mask-image:linear-gradient(90deg,transparent,#000 22px,#000 calc(100% - 22px),transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 22px,#000 calc(100% - 22px),transparent)}
@@ -1133,8 +1133,9 @@ svg{display:block}
 .sum-top{
   flex:none;position:relative;z-index:40;
   padding:calc(6px + env(safe-area-inset-top)) 16px 15px;
-  background:linear-gradient(180deg,#171c1f 0%,#0a0d0f 100%);
+  background:#0b0e10;              /* v3.9 · 완전 불투명 (스크롤 콘텐츠 비침 없음) */
   color:#eef5f1;
+  backdrop-filter:none;-webkit-backdrop-filter:none;
   box-shadow:0 12px 28px -22px rgba(0,0,0,.8);
 }
 .st-row{display:grid;grid-template-columns:34px 1fr 60px;align-items:center;gap:8px}
@@ -2996,6 +2997,11 @@ function avgRpeIn(fromAgo, toAgo){
   return n ? sum / n : 0;
 }
 function weeklyFreq(){ return wSessionsIn(0, 7).length; }
+function weeklySetCount(){
+  var n = 0;
+  wSessionsIn(0, 7).forEach(function(s){ n += sessionSetCount(s); });
+  return n;
+}
 function futsalIn(fromAgo, toAgo){
   var set = {};
   sessionsIn(fromAgo, toAgo).forEach(function(s){ if (s.kind === 'futsal') set[s.date] = 1; });
@@ -3161,7 +3167,7 @@ function buildAdvice(){
   if (has('triceps')) {
     setTitle('가슴은 <em>프레스보다 자극</em> 위주로');
     bullets.push('삼두가 남아 있으니 <b>스미스·프레스 중량 10~15% 낮추고</b> 케이블 플라이·펙덱 비중을 늘리세요.');
-    bullets.push('프레스는 2~3세트만, 마지막 세트는 <b>RPE 8 상한</b>으로 마무리.');
+    bullets.push('프레스는 2~3세트만, 마지막 세트는 <b>1~2회 남기고</b> 마무리.');
     setRoutine('chest');
   } else if (has('shoulder')) {
     setTitle('어깨는 <em>프레스 빼고</em> 측면·후면 위주로');
@@ -3196,10 +3202,10 @@ function buildAdvice(){
     bullets.push('내일 <b>' + tomTime + ' 풋살</b>이 있으니 <b>하체 고중량은 금지</b>, 상체·코어 위주로 45분 안에 끝내세요.');
   }
   if (t.energy === 'low') {
-    bullets.push('에너지가 낮으니 <b>종목당 세트 -1</b>, RPE 8을 넘기지 마세요.');
+    bullets.push('에너지가 낮으니 <b>종목당 세트 -1</b>, 무게 욕심은 내지 마세요.');
   } else if (t.energy === 'great' && f.length === 0 && !fToday && !fTom) {
     setTitle('오늘은 <em>점진적 과부하</em> 데이');
-    bullets.push('컨디션이 최상이니 메인 종목에서 <b>+2.5kg 도전</b>, 마지막 세트는 RPE 9까지.');
+    bullets.push('컨디션이 최상이니 메인 종목에서 <b>+2.5kg 도전</b>, 마지막 세트까지 자극을 확실히.');
     bullets.push('자세가 흐트러지면 바로 무게를 내리고, <b>반복 수를 먼저 지키세요</b>.');
   }
   if (f.length === 0 && !fToday) {
@@ -3218,9 +3224,9 @@ function buildAdvice(){
     if (fresh.length) bullets.push('가장 오래 쉰 부위는 <b>' + fresh.join(' · ') + '</b> — 오늘은 <b>' + withRo(ROUTINE_NAME[routine] || '자유 운동') + '</b> 채우면 균형이 맞아요.');
     if (recent.length) bullets.push(recent.join(' · ') + '은 최근에 했으니 오늘은 <b>무게를 조금 낮춰</b> 자극만 가져가세요.');
     if (!bullets.length) bullets.push('특별한 피로 신호가 없으니 <b>메인 종목 3~4세트</b>로 평소 루틴을 진행하세요.');
-    if (bullets.length < 2) bullets.push('마지막 세트에서 <b>RPE 8~9</b>면 충분히 자극이 들어간 상태예요.');
+    if (bullets.length < 2) bullets.push('마지막 세트에서 <b>1~2회 더</b> 들 수 있을 만큼 남기면 충분히 자극이 들어간 상태예요.');
   } else if (bullets.length < 2) {
-    bullets.push('메인 종목 위주로 <b>3~4세트</b>, 마지막 세트는 RPE 8~9에서 마무리하세요.');
+    bullets.push('메인 종목 위주로 <b>3~4세트</b>, 마지막 세트는 1~2회 남기고 마무리하세요.');
   }
   var mins = fToday ? '35~40분' : '45~55분';
   if (t.energy === 'low') mins = '35~45분';
@@ -3252,9 +3258,9 @@ function weeklyFeedback(){
   out.push({ k:'info', html:'풋살 <b>' + fut + '회</b> + 하체 <b>' + sets.legs + '세트</b> — ' +
     (sets.legs <= 6 ? '부상 회복 중이라면 이 정도가 적절한 배합이에요.' : '풋살 전날은 하체를 비워 피로가 겹치지 않게 하세요.') });
   out.push({ k:'cut', html:'감량기 기준 <b>하루 2,000kcal · 단백질 130~145g</b>, 주 0.4~0.5kg 페이스가 근손실 없이 가장 안전해요.' });
-  var ar = avgRpeIn(0, 7);
-  if (ar) out.push({ k: ar >= 9 ? 'warn' : 'up',
-    html:'평균 RPE <b>' + (Math.round(ar * 10) / 10) + '</b> — ' + (ar >= 9 ? '강도가 높으니 이번 주는 1세트씩 줄여도 좋아요.' : '점진적 과부하를 넣기 좋은 강도예요.') });
+  var wsets = weeklySetCount();
+  if (wsets) out.push({ k: wsets >= 40 ? 'warn' : 'up',
+    html:'이번 주 <b>' + wsets + '세트</b> — ' + (wsets >= 40 ? '볼륨이 높으니 다음 주는 1세트씩 줄여 회복을 확보하세요.' : '점진적 과부하를 넣기 좋은 양이에요.') });
   return out.slice(0, 5);
 }
 
@@ -4101,7 +4107,7 @@ function todayHTML(){
 /* ── 다이어트 홈: 오늘 할 루틴 고르기 ──────────────────── */
 function todayHomeHTML(){
   var adv = buildAdvice();
-  var w = weeklyFreq(), vol = totalVolumeIn(0, 7), rpe = avgRpeIn(0, 7);
+  var w = weeklyFreq(), vol = totalVolumeIn(0, 7);
   var h = '';
   if (S.active) h += liveBannerHTML();
   h += '<div class="home-hd rise">' +
@@ -4110,7 +4116,7 @@ function todayHomeHTML(){
     '<div class="weekbar">' +
       '<div class="wk k1"><span>이번 주</span><b>' + w + '<small>회</small></b></div>' +
       '<div class="wk"><span>총 볼륨</span><b>' + fmtNum(vol) + '<small>kg</small></b></div>' +
-      '<div class="wk"><span>평균 RPE</span><b>' + (rpe ? (Math.round(rpe * 10) / 10) : '–') + '</b></div>' +
+      '<div class="wk"><span>총 세트</span><b>' + weeklySetCount() + '<small>세트</small></b></div>' +
     '</div>' +
   '</div>';
   h += todayDoneCardHTML();
@@ -4307,7 +4313,7 @@ function setRowHTML (en, i, si) {
   var badgeTxt = s.type === 'normal' ? String(i + 1) : type.short;
   return '<div class="srow' + (isCur ? ' cur' : '') + (s.done ? ' done' : '') + '">' +
       '<div class="badge-wrap"><button class="badge ' + typeClass(s.type) + '" data-act="set-type" data-i="' + i + '" aria-label="세트 유형">' + badgeTxt + '</button>' +
-        (s.rpe ? '<span class="rpe-tag">' + s.rpe + '</span>' : '') + '</div>' +
+        '</div>' +
       '<button class="w-btn" data-act="edit-set" data-i="' + i + '" data-f="kg"><span class="w-val">' + fmtW(s.kg) + '</span><span class="w-unit">' + unitName(en.unit) + '</span></button>' +
       '<button class="r-btn" data-act="edit-set" data-i="' + i + '" data-f="reps"><span class="r-val">' + (+s.reps) + '</span><span class="r-unit">회</span></button>' +
       '<button class="check' + (s.done ? ' on' : '') + '" data-act="toggle-set" data-i="' + i + '" aria-label="세트 완료">' + ICON.check + '</button>' +
@@ -4329,7 +4335,7 @@ function workoutHTML(){
   var prevTxt = '';
   if (!tgt.first && tgt.prev) {
     prevTxt = '직전 <b>' + fmtW(tgt.prev.kg) + unitName(tgt.prevUnit) + ' × ' + tgt.prev.reps + '</b>' +
-      (tgt.prev.rpe ? ' @' + tgt.prev.rpe : '') + ' · 오늘 목표 <b>' + tgt.text + '</b>';
+      ' · 오늘 목표 <b>' + tgt.text + '</b>';
   } else {
     prevTxt = '첫 기록 · <b>' + tgt.text + '</b>';
   }
@@ -4459,7 +4465,7 @@ function sessCardHTML(s, editable){
     var unit = e.unit || 'kg';
     var sets = e.sets.map(function(x){
       var tag = (x.type && x.type !== 'normal') ? (TYPE_OF[x.type] ? TYPE_OF[x.type].short + ' ' : '') : '';
-      return tag + fmtW(x.kg) + '×' + x.reps + (x.rpe ? '<i>@' + x.rpe + '</i>' : '');
+      return tag + fmtW(x.kg) + '×' + x.reps;
     }).join(' · ');
     return '<div><span class="en">' + esc(ex.name) + '</span><span class="es">' + sets + (unit !== 'kg' ? ' <i>(' + unit + ')</i>' : '') + '</span></div>';
   }).join('');
@@ -4964,7 +4970,7 @@ function openTypeSheet(i){
       (s.type === t.id ? '<span class="pick-plus">✓</span>' : '<span class="pick-plus" style="background:var(--surface-3);color:var(--dim)">·</span>') +
     '</button>';
   });
-  h += '<div class="note">W는 노랑, D는 보라, F는 빨강으로 표시되고 <b>RPE 뱃지</b>는 세트 번호 옆에 붙습니다.</div></div>';
+  h += '<div class="note">W는 노랑, D는 보라, F는 빨강으로 표시됩니다.</div></div>';
   openSheet(h);
 }
 
@@ -5012,7 +5018,7 @@ function editorHTML(){
   h += '<div class="ed-steps">' + steps.map(function(x){
     return '<button class="qs" data-act="ed-step" data-d="' + x + '">' + (x > 0 ? '+' : '−') + fmtW(Math.abs(x)) + '</button>';
   }).join('') + '</div>';
-  h += '<div class="ed-rpe">' + rpeChips(s.rpe) + '</div>';
+  /* v3.9 · RPE 선택 UI는 숨김(데이터는 그대로 유지) */
   h += '<div class="ed-pad">' +
     ['1','2','3','4','5','6','7','8','9','.','0','⌫'].map(function(k){
       var fn = (k === '.' || k === '⌫') ? ' fn' : '';
@@ -5088,7 +5094,7 @@ function openDetail(id){
   var week = exSetCount(ex.id, 0, 7);
   var pts = liftSeries(ex.id);
   var best = pts.length ? pts[pts.length - 1].v : 0;
-  var prevTxt = sg.first ? '–' : fmtW(sg.prev.kg) + unitName(sg.prevUnit) + ' × ' + sg.prev.reps + (sg.prev.rpe ? ' @' + sg.prev.rpe : '');
+  var prevTxt = sg.first ? '–' : fmtW(sg.prev.kg) + unitName(sg.prevUnit) + ' × ' + sg.prev.reps;
   var h = sheetHead(esc(ex.name), partName(ex.part) + (ex.muscle ? ' · ' + esc(ex.muscle) : '') + (ex.custom ? ' · 내 종목' : ''));
   h += '<div class="sheet-body" style="flex:1;min-height:0">';
   h += '<div class="det-pic">' + exFig(ex) + '</div>';
