@@ -5583,16 +5583,21 @@ function weightChartHTML(){
   if (!recs.length) return '';  /* 14일 안에 기록이 없으면 카드 설명만 남긴다 */
   var W = 320, H = 150, L = 30, R = 12, T = 16, B = 26;
   var tod = todayISO(), from = shiftISO(tod, -13);
+  /* 기록이 적으면 14일 창 대신 ‘첫 기록일 ~ 오늘’을 쓴다 */
+  if (recs[0].date > from) from = recs[0].date;
+  var spanDays = Math.round((parseISO(tod).getTime() - parseISO(from).getTime()) / 86400000);
   var pts = recs.map(function(w){
     var i = Math.round((parseISO(w.date).getTime() - parseISO(from).getTime()) / 86400000);
-    return { date: w.date, kg: +w.kg, i: clamp(i, 0, 13) };
+    return { date: w.date, kg: +w.kg, i: clamp(i, 0, Math.max(0, spanDays)) };
   });
   /* 세로축은 기록된 체중 기준(변화가 보이게). 목표가 범위 밖이면 바닥에 고정해 보여 준다 */
   var dmn = Math.min.apply(null, pts.map(function(p){ return p.kg; }));
   var dmx = Math.max.apply(null, pts.map(function(p){ return p.kg; }));
   var dspan = Math.max(0.8, dmx - dmn);
   var lo = dmn - dspan * 0.5, hi = dmx + dspan * 0.5;
-  var X = function(i){ return L + (i / 13) * (W - L - R); };
+  var X = spanDays > 0
+    ? function(i){ return L + (i / spanDays) * (W - L - R); }
+    : function(){ return L + (W - L - R) / 2; };
   var Y = function(v){ return T + (1 - (v - lo) / (hi - lo)) * (H - T - B); };
   var lastKg = pts[pts.length - 1].kg;
   var out = g.weight < lo ? -1 : (g.weight > hi ? 1 : 0);
@@ -5619,10 +5624,8 @@ function weightChartHTML(){
     var last = i === pts.length - 1;
     h += '<circle class="wt-dot' + (last ? ' last' : '') + '" cx="' + X(p.i).toFixed(1) + '" cy="' + Y(p.kg).toFixed(1) + '" r="' + (last ? 4 : 2.8) + '"/>';
   });
-  var lp = pts[pts.length - 1];
-  h += '<text class="ch-val" x="' + clamp(X(lp.i), L + 30, W - R).toFixed(1) + '" y="' + (Y(lp.kg) - 9).toFixed(1) + '" text-anchor="' + (lp.i > 9 ? 'end' : 'start') + '">' + fmtW(lp.kg) + 'kg</text>';
-  h += '<text class="ch-axis" x="' + L + '" y="' + (H - 6) + '">' + fmtDate(from) + '</text>';
-  h += '<text class="ch-axis" x="' + (W - R) + '" y="' + (H - 6) + '" text-anchor="end">' + fmtDate(tod) + '</text>';
+  h += '<text class="ch-axis" x="' + (spanDays > 0 ? L : W / 2) + '" y="' + (H - 6) + '"' + (spanDays > 0 ? '' : ' text-anchor="middle"') + '>' + fmtDate(from) + '</text>';
+  if (spanDays > 0) h += '<text class="ch-axis" x="' + (W - R) + '" y="' + (H - 6) + '" text-anchor="end">' + fmtDate(tod) + '</text>';
   return h + '</svg>';
 }
 function weightTrendHTML(){
@@ -5639,7 +5642,7 @@ function weightTrendHTML(){
   var avg7 = week.length ? week.reduce(function(s, w){ return s + (+w.kg); }, 0) / week.length : null;
   var left = Math.max(0, (+cur.kg) - g.weight);
   var dCls = (delta == null || Math.abs(delta) < 0.05) ? '' : (delta < 0 ? ' good' : ' bad');
-  h += '<div class="ib-head"><div class="ib-tt"><b>체중 추이</b><span>' +
+  h += '<div class="ib-head"><div class="ib-tt"><b>일별 체중</b><span>' +
     fmtDate(cur.date) + ' 최근 기록' + (prev ? ' · ' + fmtDate(prev.date) + ' 대비' : ' · 첫 기록') + '</span></div></div>';
   h += '<div class="ib-grid">';
   h += '<div class="ib-cell"><span>현재 체중</span><b>' + fmtW(cur.kg) + '<small>kg</small></b>' +
