@@ -336,7 +336,7 @@ svg{display:block}
 
 /* ── scroll view ──────────────────────────────────────── */
 .view{
-  flex:1;overflow-y:auto;overflow-x:hidden;
+  flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;
   padding:6px 16px calc(30px + env(safe-area-inset-bottom));
   scrollbar-width:none;
   -webkit-overflow-scrolling:touch;
@@ -963,7 +963,7 @@ svg{display:block}
 
 /* ── tab bar ──────────────────────────────────────────── */
 .tabbar{
-  flex:none;flex-shrink:0;min-height:max-content;display:grid;grid-template-columns:repeat(4,1fr);
+  flex:0 0 auto;flex-shrink:0;min-height:max-content;display:grid;grid-template-columns:repeat(4,1fr);
   padding:6px 8px max(8px, calc(env(safe-area-inset-bottom) - 14px));
   background:var(--tabbar-solid);
   border-top:1px solid var(--line);
@@ -5110,7 +5110,8 @@ function openDetail(id){
   var pts = liftSeries(ex.id);
   var best = pts.length ? pts[pts.length - 1].v : 0;
   var prevTxt = sg.first ? '–' : fmtW(sg.prev.kg) + unitName(sg.prevUnit) + ' × ' + sg.prev.reps;
-  var h = sheetHead(esc(ex.name), partName(ex.part) + (ex.muscle ? ' · ' + esc(ex.muscle) : '') + (ex.custom ? ' · 내 종목' : ''));
+  var sub = ex.custom ? (partName(ex.part) + ' · 내 종목') : (partName(ex.part) + (ex.muscle ? ' · ' + esc(ex.muscle) : ''));
+  var h = sheetHead(esc(ex.name), sub);
   h += '<div class="sheet-body" style="flex:1;min-height:0">';
   h += '<div class="det-pic">' + exFig(ex) + '</div>';
   h += '<div class="det-meta"><span class="tag">' + ex.short + '</span><span class="tag">휴식 ' + fmtRest(ex.rest) + '</span>' +
