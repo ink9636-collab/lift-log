@@ -21,6 +21,8 @@
 
 ## 2. 배포 (PWA)
 
+- **현재 배포 주소 (GitHub Pages)**: https://ink9636-collab.github.io/lift-log/ — 아이폰 사파리에서 열고 **공유 → 홈 화면에 추가**
+- 저장소: https://github.com/ink9636-collab/lift-log (main 브랜치에 push하면 Pages가 자동으로 다시 배포됩니다)
 - **Vercel**: 이 폴더를 그대로 드래그하거나 `vercel` CLI로 배포 (정적 사이트, 설정 불필요)
 - **GitHub Pages**: 저장소에 `index.html`을 올리고 Pages 활성화
 - 홈 화면에 추가하면 `apple-mobile-web-app-*` 메타태그와 manifest로 **전체화면(standalone)** 실행
