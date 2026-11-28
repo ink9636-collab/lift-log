@@ -18,15 +18,18 @@
     var cmds = h.split('&');
     try {
       var d = f.contentDocument;
-      var tab = null, sheet = null, modal = null;
+      var tab = null, sheet = null, modal = null, scroll = 0;
       cmds.forEach(function(c){
         var p = c.split('=');
         if (p[0] === 'tab') tab = p[1];
         if (p[0] === 'sheet') sheet = p[1];
         if (p[0] === 'modal') modal = p[1];
+        if (p[0] === 'scroll') scroll = parseInt(p[1], 10) || 0;
       });
       if (tab) { var t = d.querySelector('[data-tab="' + tab + '"]'); if (t) t.click(); }
       if (sheet === 'diet') { var dc = d.querySelector('.diet-card'); if (dc) dc.click(); }
+      if (sheet === 'settings') { var st0 = d.querySelector('[data-act="settings"]'); if (st0) st0.click(); }
+      if (scroll) { var v = d.getElementById('view'); if (v) v.scrollTop = scroll; }
       if (modal === 'zero') {
         var st = d.querySelector('[data-act="start"][data-r="back"]') || d.querySelector('[data-act="start"]');
         if (st) st.click();
@@ -37,6 +40,8 @@
         var del = d.querySelector('[data-act="del-sess"]');
         if (del) del.click();
       }
+      if (scroll && sheet) { var sb = d.querySelector('.sheet-body'); if (sb) sb.scrollTop = scroll; }
+      if (modal === 'zero' || modal === 'delete') { var mc = d.querySelector('.modal-card'); if (mc) mc.style.marginTop = '0'; }
     } catch (e) { document.title = 'err: ' + e.message; }
   }
   f.onload = run;
