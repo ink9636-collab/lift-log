@@ -1444,6 +1444,7 @@ html[data-theme="light"] .logo{ filter:none; }
   background:var(--surface);
   box-shadow:0 0 0 1px var(--line-2), 0 8px 18px -12px rgba(17,24,39,.28);
 }
+.v4-day > *{ pointer-events:none; }
 .v4-day .wd{ font-size:12.5px; font-weight:750; color:var(--dim); line-height:1; }
 .v4-day .dd{
   width:36px; height:36px; border-radius:50%; display:grid; place-items:center;
@@ -1736,7 +1737,7 @@ button, [data-act]{ cursor:pointer; }
   <nav class="tabbar" id="tabbar">
     <button class="tab" data-act="tab" data-tab="today">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M9.5 20v-5.5h5V20"/></svg>
-      <span>오늘</span>
+      <span>홈</span>
     </button>
     <button class="tab" data-act="tab" data-tab="record">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6M7 7v10M17 7v10M20 9v6M7 12h10"/></svg>
@@ -6926,6 +6927,7 @@ function onAction(el){
       if (act === 'open-day') { curTab = 'record'; workoutMode = false; }
       closeSheet();
       render();
+      if (act === 'open-day') { var _v = document.getElementById('view'); if (_v) _v.scrollTop = 0; }
       break;
 
     case 'cal-nav':
@@ -6996,7 +6998,7 @@ document.addEventListener('touchend', function(ev){
   if (!t) return;
   if (Math.abs(t.clientX - _tx) > 12 || Math.abs(t.clientY - _ty) > 12) return;
   var el = ev.target && ev.target.closest ? ev.target.closest('[data-act]') : null;
-  if (!el || !el.classList || !el.classList.contains('tab')) return;
+  if (!el || !el.classList || (!el.classList.contains('tab') && !el.classList.contains('v4-day'))) return;
   _lastTouchActAt = Date.now();
   ev.preventDefault();
   onAction(el);
