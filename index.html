@@ -4762,12 +4762,12 @@ var FIG3 = (function(){
     var sh=pz.shadow||[160,169,74,5];
     s+='<ellipse cx="'+sh[0]+'" cy="'+sh[1]+'" rx="'+sh[2]+'" ry="'+sh[3]+'" fill="url(#f3Shad)"/>';
     s+=pz.gb||'';
-    if(J.shA) s+=limbs([J.shA,J.elA,J.wrA],[6.9,5.3,3.5],FAR)+circle(J.wrA,4.2,FAR);
-    if(J.hipA) s+=limbs([J.hipA,J.knA,J.anA,J.toA],[9.4,6.8,4.4,3.4],FAR);
+    if(J.shA) s+=circle(J.shA,6.6,FAR)+limbs([J.shA,J.elA,J.wrA],[6.4,4.9,3.4],FAR)+circle(J.wrA,4.0,FAR);
+    if(J.hipA) s+=limbs([J.hipA,J.knA,J.anA,J.toA],[8.8,6.3,4.1,3.3],FAR);
     s+=torso(J.chest,J.hip,sw,ww,hw,BODY);
     s+=cap(J.hip,hw*0.92,add(J.hip,mul(J.dir,-3)),hw*0.86,BODY);
-    if(J.shB) s+=limbs([J.shB,J.elB,J.wrB],[7.7,5.9,3.9],BODY)+circle(J.wrB,4.7,BODY);
-    if(J.hipB) s+=limbs([J.hipB,J.knB,J.anB,J.toB],[10.6,7.3,4.8,3.8],BODY);
+    if(J.shB) s+=circle(J.shB,7.3,BODY)+limbs([J.shB,J.elB,J.wrB],[6.9,5.2,3.7],BODY)+circle(J.wrB,4.4,BODY);
+    if(J.hipB) s+=limbs([J.hipB,J.knB,J.anB,J.toB],[9.8,6.9,4.5,3.6],BODY);
     s+=head(add(J.chest,mul(J.dir,4)),J.head,(pz.hr&&pz.hr[0])||9.2,(pz.hr&&pz.hr[1])||10.4,J.headRot,BODY);
     s+=muscle(J,pz);
     s+=(typeof pz.gf==='function'?pz.gf(J,G):(pz.gf||''));
@@ -4816,7 +4816,7 @@ var F3P = (function(){
   P.bench = {
     hip:[196,104], spine:187, tl:50, sw:13.5, shOff:5, hipOff:5,
     armB:{a:[-96,-88], side:1},
-    armA:{a:[-96,-88], side:-1, off:[0,-5]},
+    armA:{a:[-92,-84], side:-1, off:[0,-10]},
     legB:{a:[62,90,20], side:1, len:34, sl:31},
     legA:{a:[62,90,20], side:-1, off:[0,-6], len:34, sl:31},
     mu:'chest', shadow:[168,168,90,5],
@@ -4829,7 +4829,7 @@ var F3P = (function(){
   P['smith-incline'] = {
     hip:[190,116], spine:-145, tl:50, sw:13.5, shOff:5, hipOff:5,
     armB:{a:[-84,-94], side:1},
-    armA:{a:[-84,-94], side:-1, off:[0,-5]},
+    armA:{a:[-80,-90], side:-1, off:[0,-9]},
     legB:{a:[58,86,10], side:1, len:34, sl:30},
     legA:{a:[58,86,10], side:-1, off:[0,-6], len:34, sl:30},
     mu:'chest', shadow:[172,168,86,5],
@@ -4839,7 +4839,7 @@ var F3P = (function(){
   P['incline-db'] = {
     hip:[190,116], spine:-145, tl:50, sw:13.5, shOff:5, hipOff:5,
     armB:{a:[-88,-96], side:1},
-    armA:{a:[-84,-92], side:-1, off:[0,-6]},
+    armA:{a:[-84,-92], side:-1, off:[0,-9]},
     legB:{a:[58,86,10], side:1, len:34, sl:30},
     legA:{a:[58,86,10], side:-1, off:[0,-6], len:34, sl:30},
     mu:'chest', shadow:[172,168,86,5],
@@ -4856,7 +4856,7 @@ var F3P = (function(){
   };
   P['pec-deck'] = {
     hip:[160,112], spine:-90, tl:52, shOff:14, hipOff:6.5,
-    armB:{a:[178,-104], side:1, len:24, fl:20}, armA:{a:[182,-100], side:-1, off:[0,3], len:24, fl:20},
+    armB:{a:[178,-104], side:1, len:24, fl:20}, armA:{a:[184,-100], side:-1, off:[-3,-2], len:24, fl:20},
     legB:{a:[88,94,10], side:1}, legA:{a:[92,96,10], side:-1, off:[-4,0]},
     mu:'chest', shadow:[160,168,64,4],
     gb:G.bench(160,64,160,108,15)+G.seat(146,116,174,116)+G.post(110,74,98,7)+G.post(210,74,98,7)
@@ -4888,7 +4888,7 @@ var F3P = (function(){
     hip:[158,120], spine:-88, tl:50, shOff:13, hipOff:6,
     armB:{a:[170,182], side:1},
     armA:{a:[174,186], side:-1, off:[-4,-4]},
-    legB:{a:[4,-6,10], side:1, len:36, sl:34}, legA:{a:[0,-10,10], side:-1, off:[-4,-2], len:36, sl:34},
+    legB:{a:[26,86,10], side:1, len:36, sl:34}, legA:{a:[22,90,10], side:-1, off:[-4,-2], len:36, sl:34},
     mu:'back', shadow:[160,168,74,4],
     gb:G.seat(140,126,180,126)+G.post(56,30,166,6)+G.pulley(58,96),
     gf:function(J){ return G.cable(58,96,J.wrB.x,J.wrB.y)+G.cable(58,96,J.wrA.x,J.wrA.y)+G.bar(J.wrB.x-3,J.wrB.y-6,J.wrB.x+3,J.wrB.y+6,3); }
@@ -4896,7 +4896,7 @@ var F3P = (function(){
   P['seated-row-machine'] = {
     hip:[158,120], spine:-88, tl:50, shOff:13, hipOff:6,
     armB:{a:[168,180], side:1}, armA:{a:[172,184], side:-1, off:[-4,-4]},
-    legB:{a:[4,-6,10], side:1, len:36, sl:34}, legA:{a:[0,-10,10], side:-1, off:[-4,-2], len:36, sl:34},
+    legB:{a:[26,86,10], side:1, len:36, sl:34}, legA:{a:[22,90,10], side:-1, off:[-4,-2], len:36, sl:34},
     mu:'back', shadow:[160,168,74,4],
     gb:G.seat(140,126,180,126)+G.bench(122,80,122,112,12)+G.post(96,120,166,6)
   };
@@ -5010,7 +5010,7 @@ var F3P = (function(){
   P['skull-crusher'] = {
     hip:[196,104], spine:187, tl:50, sw:13.5, shOff:5, hipOff:5,
     armB:{a:[-92,-158], side:1, len:25, fl:22},
-    armA:{a:[-92,-158], side:-1, off:[0,-5], len:25, fl:22},
+    armA:{a:[-88,-152], side:-1, off:[0,-9], len:25, fl:22},
     legB:{a:[62,90,20], side:1, len:34, sl:31}, legA:{a:[62,90,20], side:-1, off:[0,-6], len:34, sl:31},
     mu:'arms', shadow:[168,168,88,5],
     gb:G.bench(112,110,206,110)+G.post(126,116,166,5)+G.post(196,116,166,5),
