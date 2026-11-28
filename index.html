@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>핏로그 v4.0 · 운동 기록</title>
 <meta name="description" content="성원 님 개인용 운동 기록 앱 핏로그 — 웨이트·풋살 기록 · 세트 유형 · 휴식 타이머 · 종목 도감 · 주간 분석">
 <meta name="color-scheme" content="light dark">
@@ -12,7 +12,7 @@
 <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22%ED%95%8F%EB%A1%9C%EA%B7%B8%22%2C%22short_name%22%3A%22%ED%95%8F%EB%A1%9C%EA%B7%B8%22%2C%22display%22%3A%22standalone%22%2C%22orientation%22%3A%22portrait%22%2C%22start_url%22%3A%22.%2F%22%2C%22background_color%22%3A%22%23080b0c%22%2C%22theme_color%22%3A%22%23080b0c%22%7D">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="핏로그">
 <link rel="apple-touch-icon" sizes="180x180" href="./assets/app-icon-180.png?v=40">
 <link rel="apple-touch-icon" sizes="512x512" href="./assets/app-icon.png?v=40">
@@ -297,15 +297,15 @@ svg{display:block}
 .num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
 
 /* ── app frame ────────────────────────────────────────── */
-/* iOS PWA: 100dvh + viewport-fit=cover 조합에서 .app 높이가 홈 인디케이터 위까지만
+/* iOS PWA: 100dvh +  조합에서 .app 높이가 홈 인디케이터 위까지만
    잡혀 탭바 아래로 틈새가 생기던 문제 → 모바일은 fixed inset:0 으로 화면 끝까지 채운다.
    v3.9.1 · height:100% 를 같이 두면 inset:0(top/bottom) 보다 height 가 이겨서
    iOS 홈 화면 앱에서만 아래 60pt 가 비었다(과다 제약: top+height+bottom 이면 bottom 무시).
    → height 를 빼서 top:0·bottom:0 이 높이를 정하게 한다. */
 .app{
-  position:fixed;
-  inset:0;
+  position:relative;
   width:100%;
+  height:100%;
   max-width:430px;
   display:flex;flex-direction:column;
   background:var(--bg);
@@ -1342,7 +1342,7 @@ body{ background-image:none; background-color:var(--bg); }
    콘텐츠는 max(14px, safe-area-inset-top) 만큼 내려 다이내믹 아일랜드 아래에서 시작 */
 .topbar{
   background:var(--bg); border-bottom:0; box-shadow:none;
-  padding:max(14px, env(safe-area-inset-top)) 18px 8px;
+  padding:14px 18px 8px;
   position:relative; z-index:70;
 }
 .logo{
@@ -1387,7 +1387,7 @@ html[data-theme="light"] .logo{ filter:none; }
 /* ── 운동 중 요약 헤더(목록 모드): 솔리드 차콜 · 44px 버튼 ───────────── */
 .sum-top{
   background:#111827; color:#f9fafb;
-  padding:max(22px, calc(env(safe-area-inset-top) + 8px)) 16px 15px;
+  padding:14px 16px 15px;
   position:relative; z-index:70; border-bottom:0;
   box-shadow:0 12px 28px -24px rgba(0,0,0,.7);
 }
@@ -1560,7 +1560,7 @@ html[data-theme="light"] .logo{ filter:none; }
 .tabbar{
   position:relative; flex:0 0 auto; left:auto; right:auto; bottom:auto;
   height:auto; min-height:60px; display:grid; grid-template-columns:repeat(4,1fr); gap:2px;
-  padding:8px 10px max(14px, env(safe-area-inset-bottom));
+  padding:8px 10px 10px;
   border-radius:0; border:0; border-top:1px solid var(--line);
   background:var(--bg);
   box-shadow:none; backdrop-filter:none; -webkit-backdrop-filter:none;
