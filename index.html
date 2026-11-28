@@ -4699,7 +4699,6 @@ var FIG3 = (function(){
     var s=cap(neck,6.6,p,7.4,fill,ex);
     s+='<g transform="translate('+xy(p)+') rotate('+N(rot||0)+')">'+
        '<ellipse rx="'+N(rx)+'" ry="'+N(ry)+'" fill="'+fill+'"'+(ex||'')+'/>'+
-       '<ellipse cx="0" cy="'+N(-ry*0.34)+'" rx="'+N(rx*0.94)+'" ry="'+N(ry*0.52)+'" fill="var(--f3hair)"/>'+
        '<ellipse cx="'+N(-rx*0.2)+'" cy="'+N(-ry*0.26)+'" rx="'+N(rx*0.58)+'" ry="'+N(ry*0.5)+'" fill="url(#f3Hi)" opacity=".45"/></g>';
     return s;
   }
@@ -5006,21 +5005,21 @@ var F3P = (function(){
   };
   P['db-curl'] = {
     hip:[152,96], spine:-88, tl:52, shOff:5, hipOff:5,
-    armB:{a:[92,-34], side:1, len:26, fl:23}, armA:{a:[96,-30], side:-1, off:[-5,-1], len:26, fl:23},
+    armB:{a:[92,-8], side:1, len:26, fl:23}, armA:{a:[96,-4], side:-1, off:[-5,-1], len:26, fl:23},
     legB:{a:[88,92,10], side:1}, legA:{a:[92,96,10], side:-1, off:[-5,0]},
     mu:'arms', shadow:[158,168,62,4],
     gf:function(J){ return G.db(J.wrB.x+3,J.wrB.y,-70); }
   };
   P['hammer-curl'] = {
     hip:[152,96], spine:-88, tl:52, shOff:5, hipOff:5,
-    armB:{a:[92,-24], side:1, len:26, fl:23}, armA:{a:[96,-20], side:-1, off:[-5,-1], len:26, fl:23},
+    armB:{a:[92,-2], side:1, len:26, fl:23}, armA:{a:[96,2], side:-1, off:[-5,-1], len:26, fl:23},
     legB:{a:[88,92,10], side:1}, legA:{a:[92,96,10], side:-1, off:[-5,0]},
     mu:'arms', shadow:[158,168,62,4],
     gf:function(J){ return G.db(J.wrB.x+3,J.wrB.y,-8); }
   };
   P['ez-curl'] = {
     hip:[152,96], spine:-88, tl:52, shOff:5, hipOff:5,
-    armB:{a:[92,-30], side:1, len:26, fl:23}, armA:{a:[96,-26], side:-1, off:[-5,-1], len:26, fl:23},
+    armB:{a:[92,-6], side:1, len:26, fl:23}, armA:{a:[96,-2], side:-1, off:[-5,-1], len:26, fl:23},
     legB:{a:[88,92,10], side:1}, legA:{a:[92,96,10], side:-1, off:[-5,0]},
     mu:'arms', shadow:[158,168,64,4],
     gf:function(J){ var w=J.wrB; return G.bar(w.x-8,w.y+7,w.x+22,w.y-3,3.4)+G.plate(w.x+22,w.y-3,80,15,5); }
