@@ -664,6 +664,14 @@ svg{display:block}
 }
 .cal-d.out{color:var(--dim);opacity:.4}
 .cal-d.today{border-color:var(--line-2);font-weight:850;color:var(--txt)}
+/* v3.7 · 운동한 날 = 숫자를 감싸는 빨간 두꺼운 링 */
+.cal-d.has-w span{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;
+  border:2.5px solid #ef4444;font-weight:900;line-height:1}
+.cal-d.has-w.sel span{border-color:#ff7a7a}
+.cal-legend{display:flex;align-items:center;gap:14px;margin-top:10px;font-size:12.5px;font-weight:800;color:var(--dim)}
+.cal-legend i{display:inline-block;vertical-align:middle;margin-right:5px}
+.cal-legend i.ring{width:11px;height:11px;border-radius:50%;border:2.5px solid #ef4444}
+.cal-legend i.dotf{width:7px;height:7px;border-radius:50%;background:var(--mint)}
 .cal-d.sel{background:var(--txt);color:var(--bg);font-weight:850}
 .cal-d.sel .cal-dot{background:var(--bg);opacity:.8}
 .cal-dots{display:flex;gap:2px;margin-top:3px;height:4px}
@@ -4162,11 +4170,12 @@ function calHTML(){
     var dots = '';
     var plan = pmap[iso];
     var planDone = plan ? futDone(plan) : false;
-    if (list.length || plan) {
-      var hasW = list.some(function(s){ return s.kind !== 'futsal'; });
-      var hasF = list.some(function(s){ return s.kind === 'futsal'; });
-      var showPlan = plan && !(planDone && hasF);
-      dots = '<div class="cal-dots">' + (hasW ? '<i class="cal-dot"></i>' : '') + (hasF ? '<i class="cal-dot f"></i>' : '') +
+    var hasW = list.some(function(s){ return s.kind !== 'futsal'; });
+    var hasF = list.some(function(s){ return s.kind === 'futsal'; });
+    var showPlan = plan && !(planDone && hasF);
+    if (hasW) cls += ' has-w';
+    if (hasW || hasF || showPlan) {
+      dots = '<div class="cal-dots">' + (hasF ? '<i class="cal-dot f"></i>' : '') +
         (showPlan ? '<i class="cal-dot ' + (planDone ? 'f' : 'p') + '"></i>' : '') + '</div>';
     }
     cells += '<button class="' + cls + '" data-act="cal-day" data-d="' + iso + '"><span>' + d + '</span>' + dots + '</button>';
@@ -4187,6 +4196,7 @@ function calHTML(){
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button></div>' +
     '</div>' +
     '<div class="cal-grid">' + WD.map(function(w, i){ return '<div class="cal-wd' + (i === 0 ? ' sun' : '') + '">' + w + '</div>'; }).join('') + cells + '</div>' +
+    '<div class="cal-legend"><span><i class="ring"></i>운동 기록</span><span><i class="dotf"></i>풋살</span></div>' +
     '<div class="cal-sum"><span>이번 달 <b>' + mCnt + '회</b> · <b>' + fmtNum(mVol) + 'kg</b></span><span>풋살 <b>' + mFut + '회</b></span></div>' +
   '</div>';
 }
