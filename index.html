@@ -63,12 +63,12 @@
   --fig-gnd:#dfe6e2;
   --fig-mu:rgba(122,186,52,.42);
   --fig-lb:#8a9a94;
-  --f3b1:#d8e2de; --f3b2:#a8bab3; --f3b3:#8ba098;
-  --f3f1:#9aada6; --f3f2:#7d918a;
+  --f3b1:#c2d2cc; --f3b2:#94aaa3; --f3b3:#7a918a;
+  --f3f1:#7f958e; --f3f2:#657c76;
   --f3e1:#d4dedb; --f3e2:#9daba8;
   --f3mu1:#a8e058; --f3mu2:#7ec13a;
   --f3glow:rgba(150,214,80,.5); --f3mu-soft:rgba(150,214,80,.2);
-  --f3cab:rgba(120,136,130,.6); --f3hole:#eef2f0; --f3line:rgba(38,62,54,.22);
+  --f3cab:rgba(120,136,130,.6); --f3hole:#eef2f0; --f3line:rgba(34,58,50,.30);
   --r-lg:24px; --r-md:18px; --r-sm:12px;
   --tab-h:60px;
   --sans:-apple-system,BlinkMacSystemFont,"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
@@ -227,12 +227,12 @@ html[data-theme="light"]{
   --fig-gnd:#dfe6e2;
   --fig-mu:rgba(122,186,52,.42);
   --fig-lb:#8a9a94;
-  --f3b1:#d8e2de; --f3b2:#a8bab3; --f3b3:#8ba098;
-  --f3f1:#9aada6; --f3f2:#7d918a;
+  --f3b1:#c2d2cc; --f3b2:#94aaa3; --f3b3:#7a918a;
+  --f3f1:#7f958e; --f3f2:#657c76;
   --f3e1:#d4dedb; --f3e2:#9daba8;
   --f3mu1:#a8e058; --f3mu2:#7ec13a;
   --f3glow:rgba(150,214,80,.5); --f3mu-soft:rgba(150,214,80,.2);
-  --f3cab:rgba(120,136,130,.6); --f3hole:#eef2f0; --f3line:rgba(38,62,54,.22);
+  --f3cab:rgba(120,136,130,.6); --f3hole:#eef2f0; --f3line:rgba(34,58,50,.30);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
@@ -4878,7 +4878,7 @@ var F3P = (function(){
   P['chest-press'] = {
     hip:[160,120], spine:-84, tl:50, shOff:13, hipOff:6,
     armB:{a:[6,-4], side:1}, armA:{a:[10,0], side:-1, off:[0,-4]},
-    legB:{a:[74,92,20], side:1, len:34, sl:30}, legA:{a:[70,90,20], side:-1, off:[0,-5], len:34, sl:30},
+    legB:{a:[16,86,10], side:1, len:36, sl:34}, legA:{a:[12,90,10], side:-1, off:[0,-5], len:36, sl:34},
     mu:'chest', shadow:[168,168,70,4],
     gb:G.seat(144,126,178,126)+G.post(142,74,124,9)+G.post(246,86,166,6),
     gf:function(J){ return '<rect x="'+Math.round(J.wrB.x-3)+'" y="'+Math.round(J.wrB.y-7)+'" width="6" height="14" rx="3" fill="'+G.bar?'url(#f3Eq2)':'#ccc'+'"/>'; }
@@ -4886,7 +4886,7 @@ var F3P = (function(){
   P['pec-deck'] = {
     hip:[160,112], spine:-90, tl:52, shOff:14, hipOff:6.5,
     armB:{a:[178,-104], side:1, len:24, fl:20}, armA:{a:[184,-100], side:-1, off:[-3,-2], len:24, fl:20},
-    legB:{a:[88,94,10], side:1}, legA:{a:[92,96,10], side:-1, off:[-4,0]},
+    legB:{a:[18,86,10], side:1, len:36, sl:34}, legA:{a:[14,90,10], side:-1, off:[-4,0], len:36, sl:34},
     mu:'chest', shadow:[160,168,64,4],
     gb:G.bench(160,64,160,108,15)+G.seat(146,116,174,116)+G.post(110,74,98,7)+G.post(210,74,98,7)
   };
@@ -4901,7 +4901,7 @@ var F3P = (function(){
   P['lat-pulldown'] = {
     hip:[160,112], spine:-90, tl:52, shOff:14, hipOff:6,
     armB:{a:[-60,-108], side:1, len:24, fl:21}, armA:{a:[-120,-72], side:-1, off:[-4,0], len:24, fl:21},
-    legB:{a:[86,92,10], side:1}, legA:{a:[90,96,10], side:-1, off:[-4,0]},
+    legB:{a:[16,86,10], side:1, len:36, sl:34}, legA:{a:[12,90,10], side:-1, off:[-4,0], len:36, sl:34},
     mu:'back', shadow:[160,168,60,4],
     gb:G.bench(160,64,160,106,15)+G.seat(144,118,176,118)+G.post(160,6,20,4)+G.bar(96,20,224,20)+G.pulley(160,22),
     gf:function(J){ return G.bar(Math.min(J.wrA.x,J.wrB.x)-6,Math.min(J.wrA.y,J.wrB.y),Math.max(J.wrA.x,J.wrB.x)+6,Math.min(J.wrA.y,J.wrB.y),3)+G.cable(160,24,(J.wrA.x+J.wrB.x)/2,(J.wrA.y+J.wrB.y)/2); }
@@ -4948,7 +4948,7 @@ var F3P = (function(){
   P['db-shoulder-press'] = {
     hip:[160,112], spine:-90, tl:52, shOff:14, hipOff:6,
     armB:{a:[-76,-90], side:1}, armA:{a:[-104,-90], side:-1, off:[-4,0]},
-    legB:{a:[86,92,10], side:1}, legA:{a:[90,96,10], side:-1, off:[-4,0]},
+    legB:{a:[16,86,10], side:1, len:36, sl:34}, legA:{a:[12,90,10], side:-1, off:[-4,0], len:36, sl:34},
     mu:'shoulder', shadow:[160,168,62,4],
     gb:G.bench(160,64,160,106,15)+G.seat(146,118,174,118),
     gf:function(J){ return G.db(J.wrB.x,J.wrB.y,-14)+G.db(J.wrA.x,J.wrA.y,14); }
@@ -5023,7 +5023,7 @@ var F3P = (function(){
   P['arm-curl-machine'] = {
     hip:[162,118], spine:-86, tl:50, shOff:12, hipOff:6,
     armB:{a:[58,-62], side:1, len:24, fl:20}, armA:{a:[62,-58], side:-1, off:[0,-4], len:24, fl:20},
-    legB:{a:[76,92,20], side:1, len:34, sl:30}, legA:{a:[72,90,20], side:-1, off:[0,-5], len:34, sl:30},
+    legB:{a:[14,86,10], side:1, len:36, sl:34}, legA:{a:[10,90,10], side:-1, off:[0,-5], len:36, sl:34},
     mu:'arms', shadow:[176,168,66,4],
     gb:G.seat(148,124,182,124)+G.bench(168,104,196,112,11)+G.post(206,120,166,6),
     gf:function(J){ return G.bar(J.wrB.x-5,J.wrB.y-4,J.wrB.x+7,J.wrB.y+4,3); }
@@ -5071,7 +5071,7 @@ var F3P = (function(){
   P['cable-crunch'] = {
     hip:[170,116], spine:-104, tl:50, shOff:12, hipOff:6,
     armB:{a:[-96,-126], side:1, len:23, fl:20}, armA:{a:[-108,-134], side:-1, off:[0,-4], len:23, fl:20},
-    legB:{a:[70,88,10], side:1, len:32, sl:30}, legA:{a:[74,92,10], side:-1, off:[0,-5], len:32, sl:30},
+    legB:{a:[78,18,-8], side:1, len:34, sl:32}, legA:{a:[82,22,-8], side:-1, off:[0,-5], len:34, sl:32},
     mu:'core', shadow:[172,166,70,5],
     gb:G.post(244,20,166,6)+G.pulley(244,24),
     gf:function(J){ return G.cable(244,24,(J.wrA.x+J.wrB.x)/2,(J.wrA.y+J.wrB.y)/2); }
