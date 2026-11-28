@@ -515,11 +515,13 @@ svg{display:block}
 .log-vol.done svg{width:16px;height:16px}
 .fut-card.empty{border-style:dashed;background:transparent}
 .fut-card.empty .ft b{color:var(--muted)}
-.fut-form{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:8px;width:100%}
-.fut-form label{display:block;min-width:0;font-size:13.5px;font-weight:850;color:var(--muted);letter-spacing:.06em}
-.fut-form input{display:block;width:100%;max-width:100%;min-width:0;height:48px;box-sizing:border-box;-webkit-appearance:none;appearance:none;margin-top:6px;padding:0 11px;border-radius:12px;border:1px solid var(--line-2);
-  background:var(--surface-2);color:var(--txt);font-family:inherit;font-size:16px;font-weight:750;font-variant-numeric:tabular-nums}
-.fut-form input:focus{outline:none;border-color:var(--accent-line);box-shadow:0 0 0 3px var(--accent-soft)}
+.fut-form{display:flex;gap:8px;width:100%}
+.fut-form label{flex:1;min-width:0;display:block;font-size:13.5px;font-weight:850;color:var(--muted);letter-spacing:.06em}
+.fut-form label:first-child{flex:1.25}
+.fut-box{margin-top:6px;height:48px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface-2);overflow:hidden;display:flex;align-items:center;padding:0 10px;box-sizing:border-box}
+.fut-box:focus-within{border-color:var(--accent-line);box-shadow:0 0 0 3px var(--accent-soft)}
+.fut-form input{display:block;width:100%;max-width:100%;min-width:0;height:100%;border:0;background:transparent;color:var(--txt);font-family:inherit;font-size:15.5px;font-weight:750;font-variant-numeric:tabular-nums;-webkit-appearance:none;appearance:none;padding:0;margin:0}
+.fut-form input:focus{outline:none}
 .fut-save{width:100%;margin-top:11px;padding:14px;border-radius:14px;background:var(--cta);color:var(--cta-fg);
   font-size:15.5px;font-weight:900;letter-spacing:-.2px;box-shadow:var(--cta-shadow)}
 .fut-save:active{transform:scale(.99)}
@@ -4779,8 +4781,8 @@ function openFutsalSheet(){
   var h = sheetHead('풋살 일정', '날짜와 시간을 골라 등록하면 컨디션·회복 안내에 반영됩니다');
   h += '<div class="sheet-body" style="flex:1;min-height:0">';
   h += '<div class="fut-form">' +
-    '<label>날짜<input type="date" id="futDate" value="' + futDefaultDate() + '" min="' + todayISO() + '"></label>' +
-    '<label>시간<input type="time" id="futTime" value="' + defTime + '" step="600"></label>' +
+    '<label>날짜<div class="fut-box"><input type="date" id="futDate" value="' + futDefaultDate() + '"></div></label>' +
+    '<label>시간<div class="fut-box"><input type="time" id="futTime" value="' + defTime + '" step="600"></div></label>' +
   '</div>';
   h += '<button class="fut-save" data-act="fut-add">이 일정으로 등록</button>';
   h += '<div class="note" style="margin-top:9px">등록만 해두면 그날·전날 안내와 하체 목표 무게가 자동으로 조정돼요. 시간은 기본 20:00입니다.</div>';
@@ -4805,7 +4807,6 @@ function submitFutPlan(){
   var date = dEl ? dEl.value : '';
   var time = tEl ? tEl.value : '';
   if (!/^\d{4}-\d{2}-\d{2}$/.test(String(date)) || isNaN(parseISO(date).getTime())) { toast('날짜를 다시 골라 주세요'); return; }
-  if (date < todayISO()) { toast('지난 날짜는 등록할 수 없어요'); return; }
   if (!/^\d{2}:\d{2}$/.test(time)) time = '20:00';
   var replaced = addFutPlan(date, time);
   save(); renderKeep(); openFutsalSheet();
