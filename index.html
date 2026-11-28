@@ -4984,16 +4984,14 @@ var F3P = (function(){
   P['leg-press'] = {
     hip:[176,116], spine:-148, tl:48, shOff:6, hipOff:6,
     armB:{a:[16,30], side:1, len:22, fl:18}, armA:{a:[12,26], side:-1, off:[0,-4], len:22, fl:18},
-    legB:{a:[-8,-16,-30], side:1, len:38, sl:34}, legA:{a:[-4,-12,-30], side:-1, off:[0,-5], len:38, sl:34},
+    legB:{a:[-6,-18,-18], side:1, len:34, sl:30}, legA:{a:[-2,-14,-18], side:-1, off:[0,-5], len:34, sl:30},
     mu:'legs', shadow:[176,168,76,5],
     gb:G.seat(150,122,188,122)+G.bench(138,84,164,110,14)+G.post(96,120,166,6)+G.post(246,60,166,5),
     gf:function(J){
       var t=J.toB, a=J.anB, d=Math.atan2(t.y-a.y,t.x-a.x)*180/Math.PI;
-      var cx2=t.x+7, cy2=t.y+2;
+      var cx2=t.x+9, cy2=t.y+3;
       return '<g transform="translate('+Math.round(cx2)+' '+Math.round(cy2)+') rotate('+Math.round(d)+')">'+
-        '<rect x="-4" y="-34" width="10" height="68" rx="5" fill="url(#f3Eq2)"/>'+
-        '<rect x="8" y="-24" width="7" height="20" rx="3.5" fill="url(#f3Eq2)"/>'+
-        '<rect x="8" y="4" width="7" height="20" rx="3.5" fill="url(#f3Eq2)"/>'+
+        '<rect x="-5" y="-26" width="10" height="52" rx="5" fill="url(#f3Eq2)"/>'+
         '</g>';
     }
   };
