@@ -4726,7 +4726,7 @@ function todayHomeHTML(){
         (last.kind === 'futsal' ? (last.minutes || 90) + '분' : fmtNum(sessionVolume(last)) + 'kg') + '</span>'
       : '<span>아직 기록이 없어요 · 첫 운동을 시작해 보세요</span>') +
     '<span class="go">기록</span></button>';
-  h += '<div class="note" style="text-align:center;margin-top:24px;opacity:.75">핏로그 v4.0 · 아이폰 홈 화면에 추가해 쓰세요</div>';
+  h += '<div class="note" style="text-align:center;margin-top:24px;opacity:.75">핏로그 v4.1 · 아이폰 홈 화면에 추가해 쓰세요</div>';
   return h;
 }
 
@@ -5484,7 +5484,7 @@ function statsHTML(){
     return '<div class="hist-row"><span class="d">' + fmtDate(s.date) + '</span><span class="n">' + esc(s.kind === 'futsal' ? '풋살' : routineName(s.routine)) + '</span><span class="v">' + (s.kind === 'futsal' ? (s.minutes || 90) + '분' : fmtNum(sessionVolume(s)) + 'kg') + '</span></div>';
   }).join('') : '<div class="note" style="margin:0">기록이 없습니다.</div>') + '</div>';
 
-  h += '<div class="note" style="text-align:center;margin-top:16px;opacity:.8">핏로그 v4.0 · 단일 HTML · 기기 저장 + 클라우드 동기화</div>';
+  h += '<div class="note" style="text-align:center;margin-top:16px;opacity:.8">핏로그 v4.1 · 단일 HTML · 기기 저장 + 클라우드 동기화</div>';
   return h;
 }
 
