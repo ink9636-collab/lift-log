@@ -590,9 +590,9 @@ svg{display:block}
 .sess-vol{flex:none;text-align:right;font-size:12.5px;font-weight:850;font-variant-numeric:tabular-nums}
 .sess-vol small{display:block;font-size:9px;color:var(--dim);font-weight:700;margin-top:2px}
 .sess-ent{margin-top:10px;border-top:1px solid var(--line);padding-top:8px;display:grid;gap:7px}
-.sess-ent div{display:flex;gap:9px;align-items:baseline;font-size:11px;line-height:1.5}
-.sess-ent .en{flex:none;width:96px;font-weight:750;color:var(--txt-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sess-ent .es{flex:1;color:var(--muted);font-variant-numeric:tabular-nums}
+.sess-ent div{display:block;font-size:11px;line-height:1.5}
+.sess-ent .en{display:block;font-weight:750;color:var(--txt-2)}
+.sess-ent .es{display:block;margin-top:2px;color:var(--muted);font-variant-numeric:tabular-nums}
 .sess-ent .es i{font-style:normal;color:var(--dim)}
 .import-bar{display:flex;align-items:center;gap:10px;margin-top:10px;padding:11px 13px;border-radius:16px;border:1px dashed var(--accent-line);background:var(--accent-soft);width:100%}
 .import-bar .t{flex:1;text-align:left;font-size:11.5px;font-weight:750;color:var(--txt-2);line-height:1.45}
@@ -2115,6 +2115,10 @@ function render(){
   tickClock();
   scrollActivePill();
 }
+function scrollTop0(){
+  var v = document.getElementById('view');
+  if (v) v.scrollTop = 0;
+}
 function renderKeep(){
   var v = document.getElementById('view');
   var st = v ? v.scrollTop : 0;
@@ -2987,7 +2991,7 @@ function startSession(r){
   });
   save();
   workoutMode = true; curTab = 'record';
-  render();
+  render(); scrollTop0();
   toast(tpl.name + ' 시작 · 목표 무게를 채웠어요');
 }
 function addExercise(id){
@@ -3010,7 +3014,7 @@ function addExercise(id){
   S.active.entries.push({ exId:id, unit:unit, opts:{ perSide:!!ex.perSide, platesOnly:!!ex.platesOnly }, rest:ex.rest || S.prefs.rest, memo:S.setup[id] || '', sets:sets });
   S.active.idx = S.active.entries.length - 1;
   save(); closeSheet(); workoutMode = true; curTab = 'record';
-  render();
+  render(); scrollTop0();
   toast(ex.name + ' 추가');
 }
 function swapExercise(id){
@@ -3101,8 +3105,8 @@ function advanceExercise(){
   var next = nextExerciseIdx();
   if (next < 0) { finishSession(); return; }
   S.active.idx = next;
-  save(); render();
-  toast(exOf(S.active.entries[next].exId).name + ' 로 이동');
+  save(); render(); scrollTop0();
+  toast(withRo(exOf(S.active.entries[next].exId).name) + ' 이동');
 }
 function finishSession(){
   if (!S.active) return;
@@ -3235,7 +3239,7 @@ function onAction(el){
     case 'resume':
       if (!S.active) break;
       workoutMode = true; curTab = 'record';
-      render(); toast('운동 화면으로 돌아왔어요');
+      render(); scrollTop0(); toast('운동 화면으로 돌아왔어요');
       break;
 
     case 'wo-min':
@@ -3246,7 +3250,7 @@ function onAction(el){
     case 'wo-ex':
       if (!S.active) break;
       S.active.idx = clamp(+el.getAttribute('data-i'), 0, S.active.entries.length - 1);
-      render();
+      render(); scrollTop0();
       break;
 
     case 'wo-next':
