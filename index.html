@@ -4260,7 +4260,7 @@ function inbodyFat(r){
 }
 /* 증감 표시 — goodDown=true면 줄어드는 게 좋은 지표(체중·체지방) */
 function ibDelta(cur, prev, unit, goodDown){
-  if (cur == null || prev == null) return '<span class="ib-d">이전 기록 없음</span>';
+  if (cur == null || prev == null) return '';
   var d = Math.round((cur - prev) * 10) / 10;
   if (Math.abs(d) < 0.05) return '<span class="ib-d">±0' + unit + '</span>';
   var up = d > 0;
@@ -4288,8 +4288,8 @@ function inbodyCardHTML(){
       '<div class="ib-cell"><span>체지방량</span><b>' + fmtW(inbodyFat(cur)) + '<small>kg</small></b>' +
         ibDelta(inbodyFat(cur), inbodyFat(prev), 'kg', true) + '</div>' +
     '</div>';
-    h += '<div class="ib-foot"><span>체지방량 = 체중 × 체지방률</span><span>' +
-      (cur.score ? '인바디 점수 <b>' + cur.score + '</b>' : '점수는 선택 입력') + '</span></div>';
+    h += '<div class="ib-foot"><span>' + (prev ? fmtDate(prev.date) + ' 대비 ✓' : '첫 기록 · 다음 기록부터 변화가 표시돼요') +
+      '</span><span>' + (cur.score ? '인바디 점수 <b>' + cur.score + '</b>' : '체지방량 = 체중 × 체지방률') + '</span></div>';
   }
   return h + '</div>';
 }

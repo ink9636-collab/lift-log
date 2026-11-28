@@ -3,7 +3,7 @@
 성원 님 개인용 운동 기록 앱 **핏로그**입니다. 빌드도 서버도 필요 없이 **`index.html` + `assets/*.png`** 만으로 동작합니다.
 (순수 HTML + CSS + Vanilla JS · `localStorage` 저장 · 종목 그림은 3D 일러스트 PNG · 앱 아이콘은 흰 바탕 `fitlog` 워드마크)
 
-- 파일: `work/weight-log-prototype/` · `work/lift-log-repo/` (동일 — `index.html` + `assets/` 50장 = 종목 42 + 부위 5 + 앱 아이콘 2 + 로고 1)
+- 파일: `work/weight-log-prototype/` · `work/lift-log-repo/` (동일 — `index.html` + `assets/` 51장 = 종목 42 + 부위 5 + 앱 아이콘 2 + 로고·워드마크 2)
 - 배포: https://ink9636-collab.github.io/lift-log/
 
 ---
