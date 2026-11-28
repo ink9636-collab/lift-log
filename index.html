@@ -4636,10 +4636,9 @@ document.addEventListener('visibilitychange', function(){
 <script>
 /* ============================================================
    v3.2 · 3D 피트니스 피규어 엔진
-   자연스러운 인체 비례 실루엣 + 그라데이션 음영 + 타깃 근육 하이라이트
+   인체 비례 실루엣 + 그라데이션 음영 + 타깃 근육 하이라이트
    ============================================================ */
 var FIG3 = (function(){
-  var FLOOR = 166;
   function N(v){ return Math.round(v*10)/10; }
   function P(x,y){ return {x:x,y:y}; }
   function add(a,b){ return P(a.x+b.x,a.y+b.y); }
@@ -4666,387 +4665,394 @@ var FIG3 = (function(){
     for(var i=0;i<chain.length-1;i++) s+=cap(chain[i],radii[i],chain[i+1],radii[i+1],fill);
     return s;
   }
-  function pt(a){ return (a && a.length) ? P(a[0],a[1]) : a; }
   function circle(p,r,fill){ return '<circle cx="'+N(p.x)+'" cy="'+N(p.y)+'" r="'+N(r)+'" fill="'+fill+'"/>'; }
 
-  /* 몸통 — 승모근 → 견갑 → 허리 → 골반 실루엣 */
-  function torso(chest,pelvis,sw,ww,hw,fill){
-    var u=un(sub(pelvis,chest)), m=pv(u), L=len(sub(pelvis,chest));
+  /* 몸통 — 승모근 → 견갑 → 허리 → 골반 */
+  function torso(chest,hip,sw,ww,hw,fill){
+    var u=un(sub(hip,chest)), m=pv(u), L=len(sub(hip,chest));
     function q(t,w){ return add(add(chest,mul(u,L*t)),mul(m,w)); }
-    var sL=q(0,sw), sR=q(0,-sw), aL=q(0.24,sw*0.9), aR=q(0.24,-sw*0.9),
-        wL=q(0.58,ww), wR=q(0.58,-ww), hL=q(1,hw), hR=q(1,-hw),
-        nk=add(chest,mul(u,-L*0.2)), nL=add(nk,mul(m,sw*0.34)), nR=add(nk,mul(m,-sw*0.34));
-    var d='M'+xy(sL)+
-      'C'+xy(add(sL,mul(u,L*0.16)))+' '+xy(add(aL,mul(m,-1.5)))+' '+xy(aL)+
-      'C'+xy(add(aL,mul(u,L*0.16)))+' '+xy(add(wL,mul(u,-L*0.06)))+' '+xy(wL)+
-      'C'+xy(add(wL,mul(u,L*0.12)))+' '+xy(add(hL,mul(m,-1)))+' '+xy(hL)+
-      'L'+xy(hR)+
-      'C'+xy(add(hR,mul(m,1)))+' '+xy(add(wR,mul(u,-L*0.12)))+' '+xy(wR)+
-      'C'+xy(add(wR,mul(u,L*0.06)))+' '+xy(add(aR,mul(u,-L*0.16)))+' '+xy(aR)+
-      'C'+xy(add(aR,mul(m,1.5)))+' '+xy(add(sR,mul(u,-L*0.16)))+' '+xy(sR)+
-      'C'+xy(add(sR,mul(u,-L*0.1)))+' '+xy(add(nR,mul(u,2)))+' '+xy(nk)+
-      'C'+xy(add(nL,mul(u,2)))+' '+xy(add(sL,mul(u,-L*0.1)))+' '+xy(sL)+'Z';
+    var sL=q(0,sw), sR=q(0,-sw),
+        aL=q(0.22,sw*0.97), aR=q(0.22,-sw*0.97),
+        wL=q(0.62,ww), wR=q(0.62,-ww),
+        hL=q(1,hw), hR=q(1,-hw),
+        nk=add(chest,mul(u,-L*0.13)), nL=add(nk,mul(m,sw*0.34)), nR=add(nk,mul(m,-sw*0.34));
+    var d='M'+xy(nL)+
+      'C'+xy(add(nL,mul(m,-sw*0.3)))+' '+xy(add(add(sL,mul(u,-L*0.04)),mul(m,sw*0.1)))+' '+xy(sL)+
+      'C'+xy(add(sL,mul(u,L*0.14)))+' '+xy(add(add(aL,mul(u,-L*0.02)),mul(m,-sw*0.05)))+' '+xy(aL)+
+      'C'+xy(add(aL,mul(u,L*0.22)))+' '+xy(add(wL,mul(m,-2.5)))+' '+xy(wL)+
+      'C'+xy(add(wL,mul(u,L*0.18)))+' '+xy(add(hL,mul(m,-1)))+' '+xy(hL)+
+      'C'+xy(add(add(hL,mul(m,-hw*0.9)),mul(u,L*0.07)))+' '+xy(add(add(hR,mul(m,hw*0.9)),mul(u,L*0.07)))+' '+xy(hR)+
+      'C'+xy(add(hR,mul(u,-L*0.18)))+' '+xy(add(wR,mul(m,1)))+' '+xy(wR)+
+      'C'+xy(add(wR,mul(m,2.5)))+' '+xy(add(aR,mul(u,-L*0.22)))+' '+xy(aR)+
+      'C'+xy(add(add(aR,mul(u,L*0.02)),mul(m,sw*0.05)))+' '+xy(add(sR,mul(u,-L*0.14)))+' '+xy(sR)+
+      'C'+xy(add(add(sR,mul(u,-L*0.04)),mul(m,-sw*0.1)))+' '+xy(add(nR,mul(m,sw*0.3)))+' '+xy(nR)+
+      'C'+xy(add(nR,mul(u,-L*0.06)))+' '+xy(add(nL,mul(u,-L*0.06)))+' '+xy(nL)+'Z';
     return '<path d="'+d+'" fill="'+fill+'"/>';
   }
 
   function head(neck,p,rx,ry,rot,fill){
-    var s=cap(neck,6.1,p,7.0,fill);
+    var s=cap(neck,6.6,p,7.4,fill);
     s+='<g transform="translate('+xy(p)+') rotate('+N(rot||0)+')">'+
        '<ellipse rx="'+N(rx)+'" ry="'+N(ry)+'" fill="'+fill+'"/>'+
-       '<ellipse cx="'+N(-rx*0.22)+'" cy="'+N(-ry*0.26)+'" rx="'+N(rx*0.55)+'" ry="'+N(ry*0.5)+'" fill="url(#f3Hi)" opacity=".5"/></g>';
+       '<ellipse cx="'+N(-rx*0.2)+'" cy="'+N(-ry*0.26)+'" rx="'+N(rx*0.58)+'" ry="'+N(ry*0.5)+'" fill="url(#f3Hi)" opacity=".45"/></g>';
     return s;
   }
 
   /* 근육 하이라이트 */
-  function muscle(pz){
-    var c=pt(pz.chest), pv0=pt(pz.pelvis), u=un(sub(pv0,c)), m=pv(u), L=len(sub(pv0,c));
+  function muscle(J,pz){
+    var c=J.chest, hp=J.hip, u=un(sub(hp,c)), m=pv(u), L=len(sub(hp,c));
     function q(t,w){ return add(add(c,mul(u,L*t)),mul(m,w)); }
-    var md=deg(m), s='', t=pz.mu;
+    var md=deg(m), s='', t=pz.mu||'chest';
     function blob(pt,rx,ry,rot){
-      return '<g transform="translate('+xy(pt)+') rotate('+N(rot)+')">'+
-        '<ellipse rx="'+N(rx*1.55)+'" ry="'+N(ry*1.6)+'" fill="url(#f3Glow)"/>'+
+      return '<g transform="translate('+xy(pt)+') rotate('+N(rot||0)+')">'+
+        '<ellipse rx="'+N(rx*1.5)+'" ry="'+N(ry*1.55)+'" fill="url(#f3Glow)"/>'+
         '<ellipse rx="'+N(rx)+'" ry="'+N(ry)+'" fill="url(#f3Mu)"/></g>';
     }
     function seg(a,b,r){
-      return cap(a,r*2.2,b,r*2.2,'var(--f3mu-soft)')+cap(a,r,b,r,'url(#f3Mu)');
+      return cap(a,r*2.1,b,r*2.1,'var(--f3mu-soft)')+cap(a,r,b,r,'url(#f3Mu)');
     }
-    if(t==='chest'){ s+=blob(q(0.26,7.6),9.4,6.6,md)+blob(q(0.26,-7.6),9.4,6.6,md); }
-    else if(t==='back'){ s+=blob(q(0.36,9.6),7.2,11.5,md)+blob(q(0.36,-9.6),7.2,11.5,md); }
+    if(t==='chest'){ s+=blob(q(0.24,6.4),8.4,5.8,md)+blob(q(0.24,-6.4),8.4,5.8,md); }
+    else if(t==='back'){ s+=blob(q(0.30,8.6),6.2,10.5,md)+blob(q(0.30,-8.6),6.2,10.5,md); }
     else if(t==='shoulder'){
-      s+=blob(pt(pz.armN[0]),7.4,7.4,0);
-      if(pz.armF) s+=blob(pt(pz.armF[0]),6.6,6.6,0);
+      s+=blob(J.shB,6.8,6.8,0);
+      if(J.shA) s+=blob(J.shA,6.2,6.2,0);
     }
-    else if(t==='arms'){ s+=seg(pt(pz.armN[0]),pt(pz.armN[1]),5.4); if(pz.armF) s+=seg(pt(pz.armF[0]),pt(pz.armF[1]),4.6); }
+    else if(t==='arms'){ s+=seg(J.shB,J.elB,5.2); if(J.shA) s+=seg(J.shA,J.elA,4.6); }
     else if(t==='legs'){
-      s+=seg(pt(pz.legN[0]),pt(pz.legN[1]),7.4);
-      if(pz.legF) s+=seg(pt(pz.legF[0]),pt(pz.legF[1]),6.6);
+      s+=seg(J.hipB,J.knB,7.0);
+      if(J.hipA) s+=seg(J.hipA,J.knA,6.4);
     }
-    else if(t==='core'){ s+=blob(q(0.62,0),9.6,11.5,md); }
+    else if(t==='core'){ s+=blob(q(0.58,0),8.6,10.5,md); }
     return s;
   }
 
+  function joints(pz){
+    var hip=pt(pz.hip), sd=(pz.spine==null?-90:pz.spine);
+    var dir=un(pol(P(0,0),sd,1)), px=pv(dir);
+    var tl=pz.tl||54;
+    var chest=add(hip,mul(dir,tl));
+    var shOff=(pz.shOff==null?14:pz.shOff), hipOff=(pz.hipOff==null?6.4:pz.hipOff);
+    var UA=pz.ua||25, FA=pz.fa||22, TH=pz.th||36, SH=pz.sh||32, FT=pz.ft||9;
+    var J={hip:hip,chest:chest,dir:dir,px:px};
+    ['A','B'].forEach(function(k){
+      var a=pz['arm'+k];
+      if(a){
+        var off=a.off||[0,0], sg=(a.side==null?1:a.side);
+        var sh=add(add(chest,mul(px,shOff*sg)),P(off[0],off[1]));
+        var el=pol(sh,a.a[0],a.len||UA), wr=pol(el,a.a[1],a.fl||FA);
+        J['sh'+k]=sh; J['el'+k]=el; J['wr'+k]=wr;
+      }
+      var l=pz['leg'+k];
+      if(l){
+        var lo=l.off||[0,0], lg=(l.side==null?1:l.side);
+        var hp2=add(add(hip,mul(px,hipOff*lg)),P(lo[0],lo[1]));
+        var kn=pol(hp2,l.a[0],l.len||TH), an=pol(kn,l.a[1],l.sl||SH), to=pol(an,(l.a[2]==null?l.a[1]+90:l.a[2]),FT);
+        J['hip'+k]=hp2; J['kn'+k]=kn; J['an'+k]=an; J['to'+k]=to;
+      }
+    });
+    J.head=add(add(chest,mul(dir,13)),mul(px,pz.headOff||0));
+    J.headRot=sd+90+(pz.headRot||0);
+    return J;
+  }
+
   function build(pz){
+    var J=joints(pz);
+    var sw=pz.sw||17, ww=pz.ww||10.4, hw=pz.hw||12.2;
     var s='<svg class="f3" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">';
-    var Q=function(a){ return a.map(pt); };
-    var armN=pz.armN&&Q(pz.armN), armF=pz.armF&&Q(pz.armF), legN=pz.legN&&Q(pz.legN), legF=pz.legF&&Q(pz.legF);
-    var chest=pt(pz.chest), pelvis=pt(pz.pelvis), headP=pt(pz.head), neckP=pz.neck?pt(pz.neck):null;
-    var sh=pz.sh||[160,169,74,5];
+    var sh=pz.shadow||[160,169,74,5];
     s+='<ellipse cx="'+sh[0]+'" cy="'+sh[1]+'" rx="'+sh[2]+'" ry="'+sh[3]+'" fill="url(#f3Shad)"/>';
     s+=pz.gb||'';
-    if(armF) s+=limbs(armF,[7.0,5.4,3.6],FAR);
-    if(legF) s+=limbs(legF,[9.6,7.0,4.4,3.4],FAR);
-    var sw=pz.sw||16.5, ww=pz.ww||10, hw=pz.hw||12.4;
-    s+=torso(chest,pelvis,sw,ww,hw,BODY);
-    var u=un(sub(pelvis,chest));
-    s+=cap(pelvis,hw*0.98,add(pelvis,mul(u,3)),hw*0.9,BODY);
-    if(armN) s+=limbs(armN,[7.8,6.0,4.0],BODY)+circle(armN[2],4.6,BODY);
-    if(legN) s+=limbs(legN,[11,7.4,4.8,3.8],BODY);
-    var nk=neckP||add(chest,mul(u,-7));
-    s+=head(nk,headP,(pz.hr&&pz.hr[0])||9.6,(pz.hr&&pz.hr[1])||10.8,pz.hrot||0,BODY);
-    s+=muscle(pz);
-    s+=pz.gf||'';
+    if(J.shA) s+=limbs([J.shA,J.elA,J.wrA],[6.9,5.3,3.5],FAR)+circle(J.wrA,4.2,FAR);
+    if(J.hipA) s+=limbs([J.hipA,J.knA,J.anA,J.toA],[9.4,6.8,4.4,3.4],FAR);
+    s+=torso(J.chest,J.hip,sw,ww,hw,BODY);
+    s+=cap(J.hip,hw*0.92,add(J.hip,mul(J.dir,-3)),hw*0.86,BODY);
+    if(J.shB) s+=limbs([J.shB,J.elB,J.wrB],[7.7,5.9,3.9],BODY)+circle(J.wrB,4.7,BODY);
+    if(J.hipB) s+=limbs([J.hipB,J.knB,J.anB,J.toB],[10.6,7.3,4.8,3.8],BODY);
+    s+=head(add(J.chest,mul(J.dir,4)),J.head,(pz.hr&&pz.hr[0])||9.2,(pz.hr&&pz.hr[1])||10.4,J.headRot,BODY);
+    s+=muscle(J,pz);
+    s+=(typeof pz.gf==='function'?pz.gf(J,G):(pz.gf||''));
     s+='</svg>';
     return s;
   }
 
+  function pt(a){ return (a && a.length) ? P(a[0],a[1]) : a; }
+
   /* ── 기구 ─────────────────────────────────────────── */
   var G = {
     bar: function(x1,y1,x2,y2,w){
-      return '<path d="M'+x1+' '+y1+'L'+x2+' '+y2+'" stroke="'+EQ+'" stroke-width="'+N(w||3.2)+'" stroke-linecap="round" fill="none"/>'+
-        '<path d="M'+x1+' '+y1+'L'+x2+' '+y2+'" stroke="url(#f3Hi)" stroke-width="0.9" stroke-linecap="round" fill="none" opacity=".65"/>';
+      return '<path d="M'+N(x1)+' '+N(y1)+'L'+N(x2)+' '+N(y2)+'" stroke="'+EQ+'" stroke-width="'+N(w||3.2)+'" stroke-linecap="round" fill="none"/>'+
+        '<path d="M'+N(x1)+' '+N(y1)+'L'+N(x2)+' '+N(y2)+'" stroke="url(#f3Hi)" stroke-width="0.9" stroke-linecap="round" fill="none" opacity=".6"/>';
     },
     plate: function(cx,cy,rot,h,w2){
       w2=w2||8.5;
-      return '<g transform="translate('+cx+' '+cy+') rotate('+N(rot||0)+')">'+
+      return '<g transform="translate('+N(cx)+' '+N(cy)+') rotate('+N(rot||0)+')">'+
         '<rect x="'+N(-w2/2)+'" y="'+N(-h/2)+'" width="'+N(w2)+'" height="'+N(h)+'" rx="'+N(w2*0.42)+'" fill="'+EQ2+'"/>'+
-        '<rect x="'+N(-w2/2+1.6)+'" y="'+N(-h/2+3)+'" width="'+N(w2*0.34)+'" height="'+N(h-6)+'" rx="'+N(w2*0.2)+'" fill="url(#f3Hi)" opacity=".55"/></g>';
+        '<rect x="'+N(-w2/2+1.7)+'" y="'+N(-h/2+3)+'" width="'+N(w2*0.3)+'" height="'+N(h-6)+'" rx="'+N(w2*0.18)+'" fill="url(#f3Hi)" opacity=".5"/></g>';
     },
     db: function(cx,cy,rot){
-      return '<g transform="translate('+cx+' '+cy+') rotate('+N(rot||0)+')">'+
+      return '<g transform="translate('+N(cx)+' '+N(cy)+') rotate('+N(rot||0)+')">'+
         '<rect x="-8.5" y="-2.1" width="17" height="4.2" rx="2.1" fill="'+EQ+'"/>'+
-        '<rect x="-12" y="-5.4" width="4.6" height="10.8" rx="2.2" fill="'+EQ2+'"/>'+
-        '<rect x="7.4" y="-5.4" width="4.6" height="10.8" rx="2.2" fill="'+EQ2+'"/>'+
-        '<rect x="-11" y="-4" width="1.8" height="8" rx="0.9" fill="url(#f3Hi)" opacity=".7"/>'+
-        '<rect x="8.4" y="-4" width="1.8" height="8" rx="0.9" fill="url(#f3Hi)" opacity=".7"/></g>';
+        '<rect x="-12.2" y="-5.4" width="4.6" height="10.8" rx="2.2" fill="'+EQ2+'"/>'+
+        '<rect x="7.6" y="-5.4" width="4.6" height="10.8" rx="2.2" fill="'+EQ2+'"/>'+
+        '<rect x="-11.2" y="-4" width="1.7" height="8" rx="0.85" fill="url(#f3Hi)" opacity=".65"/>'+
+        '<rect x="8.6" y="-4" width="1.7" height="8" rx="0.85" fill="url(#f3Hi)" opacity=".65"/></g>';
     },
     bench: function(x1,y1,x2,y2,w){
-      return '<path d="M'+x1+' '+y1+'L'+x2+' '+y2+'" stroke="'+EQ+'" stroke-width="'+N(w||13)+'" stroke-linecap="round" fill="none"/>'+
-        '<path d="M'+x1+' '+y1+'L'+x2+' '+y2+'" stroke="url(#f3Hi)" stroke-width="'+N((w||13)*0.3)+'" stroke-linecap="round" fill="none" opacity=".45" transform="translate(0 -2.4)"/>';
+      return '<path d="M'+N(x1)+' '+N(y1)+'L'+N(x2)+' '+N(y2)+'" stroke="'+EQ+'" stroke-width="'+N(w||13)+'" stroke-linecap="round" fill="none"/>'+
+        '<path d="M'+N(x1)+' '+N(y1-2.2)+'L'+N(x2)+' '+N(y2-2.2)+'" stroke="url(#f3Hi)" stroke-width="'+N((w||13)*0.26)+'" stroke-linecap="round" fill="none" opacity=".4"/>';
     },
-    post: function(x,y1,y2,w){ return '<path d="M'+x+' '+y1+'V'+y2+'" stroke="'+EQ2+'" stroke-width="'+N(w||5)+'" stroke-linecap="round" fill="none"/>'; },
-    cable: function(x1,y1,x2,y2){ return '<path d="M'+x1+' '+y1+'L'+x2+' '+y2+'" stroke="var(--f3cab)" stroke-width="1.7" stroke-linecap="round" fill="none"/>'; },
+    post: function(x,y1,y2,w){ return '<path d="M'+N(x)+' '+N(y1)+'V'+N(y2)+'" stroke="'+EQ2+'" stroke-width="'+N(w||5)+'" stroke-linecap="round" fill="none"/>'; },
+    cable: function(x1,y1,x2,y2){ return '<path d="M'+N(x1)+' '+N(y1)+'L'+N(x2)+' '+N(y2)+'" stroke="var(--f3cab)" stroke-width="1.7" stroke-linecap="round" fill="none"/>'; },
     pulley: function(cx,cy,r){ r=r||5; return circle(P(cx,cy),r,EQ2)+circle(P(cx,cy),r*0.4,'var(--f3hole)'); },
-    seat: function(x1,y1,x2,y2){ return G.bench(x1,y1,x2,y2,11); },
-    band: function(x1,y1,x2,y2){ return '<path d="M'+x1+' '+y1+'L'+x2+' '+y2+'" stroke="'+EQ2+'" stroke-width="2.2" stroke-linecap="round" fill="none" opacity=".8"/>'; }
+    seat: function(x1,y1,x2,y2){ return G.bench(x1,y1,x2,y2,11); }
   };
 
-  return { build:build, G:G, P:P, add:add, sub:sub, mul:mul, pol:pol, un:un, pv:pv, len:len };
+  return { build:build, G:G, P:P };
 })();
 
-/* ── 종목별 포즈 (관절 좌표) ───────────────────────────── */
+/* ── 종목별 포즈 ──────────────────────────────────────── */
 var F3P = (function(){
-  var G = FIG3.G;
-  var P = {};
-  var STAND_LEG_N = [[152,94],[151,128],[151,160],[161,163]];
-  var STAND_LEG_F = [[148,98],[147,132],[147,164],[157,166]];
-
-  /* 가슴 — 바벨 벤치프레스 */
+  var G = FIG3.G, P = {};
   P.bench = {
-    chest:[150,96], pelvis:[188,100], neck:[136,94], head:[124,92], hr:[9.4,9.9],
-    armN:[[150,92],[140,72],[139,48]], armF:[[155,98],[147,78],[146,54]],
-    legN:[[188,98],[206,126],[208,156],[218,159]], legF:[[184,102],[202,130],[204,160],[214,163]],
-    mu:'chest', sh:[168,170,88,5],
-    gb: G.bench(114,108,208,108)+G.post(128,114,166,5)+G.post(196,114,166,5)+G.bar(122,161,202,161,4),
-    gf: G.bar(74,44,242,44)+G.plate(80,44,0,44,9)+G.plate(236,44,0,44,9)
+    hip:[196,104], spine:187, tl:50, sw:13.5, shOff:5, hipOff:5,
+    armB:{a:[-96,-88], side:1},
+    armA:{a:[-96,-88], side:-1, off:[0,-5]},
+    legB:{a:[62,90,20], side:1, len:34, sl:31},
+    legA:{a:[62,90,20], side:-1, off:[0,-6], len:34, sl:31},
+    mu:'chest', shadow:[168,168,90,5],
+    gb:G.bench(112,110,206,110)+G.post(126,116,166,5)+G.post(196,116,166,5)+G.bar(120,161,202,161,4),
+    gf:function(J){
+      var y=J.wrB.y, cx=(J.wrA.x+J.wrB.x)/2;
+      return G.bar(64,y,244,y)+G.plate(70,y,0,46,9)+G.plate(238,y,0,46,9);
+    }
   };
-  /* 가슴 — 스미스 인클라인 */
   P['smith-incline'] = {
-    chest:[150,86], pelvis:[184,110], neck:[136,76], head:[126,70], hr:[9.4,9.9], hrot:-30,
-    armN:[[150,84],[150,62],[152,40]], armF:[[155,89],[156,67],[158,45]],
-    legN:[[184,108],[198,132],[200,158],[210,161]], legF:[[180,112],[194,136],[196,162],[206,165]],
-    mu:'chest', sh:[172,170,84,5],
-    gb: G.bench(118,64,192,114)+G.post(196,120,166,5)+G.post(236,34,166,6)+G.post(240,34,60,3),
-    gf: G.bar(78,36,238,36)+G.plate(84,36,0,42,9)+G.plate(232,36,0,42,9)
+    hip:[190,116], spine:-145, tl:50, sw:13.5, shOff:5, hipOff:5,
+    armB:{a:[-84,-94], side:1},
+    armA:{a:[-84,-94], side:-1, off:[0,-5]},
+    legB:{a:[58,86,10], side:1, len:34, sl:30},
+    legA:{a:[58,86,10], side:-1, off:[0,-6], len:34, sl:30},
+    mu:'chest', shadow:[172,168,86,5],
+    gb:G.bench(112,70,196,118)+G.post(200,124,166,5)+G.post(238,30,166,6),
+    gf:function(J){ var y=J.wrB.y; return G.bar(70,y,246,y)+G.plate(76,y,0,44,9)+G.plate(240,y,0,44,9); }
   };
-  /* 가슴 — 인클라인 덤벨 */
   P['incline-db'] = {
-    chest:[150,86], pelvis:[184,110], neck:[136,76], head:[126,70], hr:[9.4,9.9], hrot:-30,
-    armN:[[150,84],[148,62],[150,44]], armF:[[155,89],[156,67],[158,48]],
-    legN:[[184,108],[198,132],[200,158],[210,161]], legF:[[180,112],[194,136],[196,162],[206,165]],
-    mu:'chest', sh:[172,170,84,5],
-    gb: G.bench(118,64,192,114)+G.post(196,120,166,5),
-    gf: G.db(148,40,-24)+G.db(160,44,-24)
+    hip:[190,116], spine:-145, tl:50, sw:13.5, shOff:5, hipOff:5,
+    armB:{a:[-88,-96], side:1},
+    armA:{a:[-84,-92], side:-1, off:[0,-6]},
+    legB:{a:[58,86,10], side:1, len:34, sl:30},
+    legA:{a:[58,86,10], side:-1, off:[0,-6], len:34, sl:30},
+    mu:'chest', shadow:[172,168,86,5],
+    gb:G.bench(112,70,196,118)+G.post(200,124,166,5),
+    gf:function(J){ return G.db(J.wrB.x,J.wrB.y-2,-22)+G.db(J.wrA.x,J.wrA.y-2,-22); }
   };
-  /* 가슴 — 체스트 프레스 머신 */
   P['chest-press'] = {
-    chest:[156,80], pelvis:[158,120], neck:[156,70], head:[157,62], hr:[9.4,9.9],
-    armN:[[156,86],[182,88],[206,86]], armF:[[160,90],[186,92],[208,90]],
-    legN:[[156,120],[188,124],[192,152],[202,155]], legF:[[152,124],[184,128],[188,156],[198,159]],
-    mu:'chest', sh:[164,170,72,4],
-    gb: G.seat(142,126,176,126)+G.post(140,74,122,9)+G.post(240,86,166,6),
-    gf: '<rect x="204" y="79" width="6" height="14" rx="3" fill="'+"url(#f3Eq2)"+'"/>'
+    hip:[160,120], spine:-84, tl:50, shOff:13, hipOff:6,
+    armB:{a:[6,-4], side:1}, armA:{a:[10,0], side:-1, off:[0,-4]},
+    legB:{a:[74,92,20], side:1, len:34, sl:30}, legA:{a:[70,90,20], side:-1, off:[0,-5], len:34, sl:30},
+    mu:'chest', shadow:[168,168,70,4],
+    gb:G.seat(144,126,178,126)+G.post(142,74,124,9)+G.post(246,86,166,6),
+    gf:function(J){ return '<rect x="'+Math.round(J.wrB.x-3)+'" y="'+Math.round(J.wrB.y-7)+'" width="6" height="14" rx="3" fill="'+G.bar?'url(#f3Eq2)':'#ccc'+'"/>'; }
   };
-  /* 가슴 — 펙덱 플라이 */
   P['pec-deck'] = {
-    chest:[160,74], pelvis:[160,108], neck:[160,64], head:[160,50], hr:[9.6,10.6],
-    armN:[[146,76],[120,78],[128,60]], armF:[[174,76],[200,78],[192,60]],
-    legN:[[152,108],[150,134],[152,160],[162,163]], legF:[[168,108],[170,134],[168,160],[178,163]],
-    mu:'chest', sh:[160,170,66,4],
-    gb: G.bench(160,66,160,110,15)+G.seat(146,114,174,114)+G.post(112,74,96,7)+G.post(208,74,96,7),
-    gf: ''
+    hip:[160,112], spine:-90, tl:52, shOff:14, hipOff:6.5,
+    armB:{a:[178,-104], side:1, len:24, fl:20}, armA:{a:[182,-100], side:-1, off:[0,3], len:24, fl:20},
+    legB:{a:[88,94,10], side:1}, legA:{a:[92,96,10], side:-1, off:[-4,0]},
+    mu:'chest', shadow:[160,168,64,4],
+    gb:G.bench(160,64,160,108,15)+G.seat(146,116,174,116)+G.post(110,74,98,7)+G.post(210,74,98,7)
   };
-  /* 가슴 — 케이블 플라이 */
   P['cable-fly'] = {
-    chest:[160,58], pelvis:[160,96], neck:[160,48], head:[160,32], hr:[9.6,10.6],
-    armN:[[144,60],[118,64],[94,68]], armF:[[176,60],[202,64],[226,68]],
-    legN:[[152,96],[150,130],[150,158],[160,161]], legF:[[168,96],[170,130],[170,158],[180,161]],
-    mu:'chest', sh:[160,170,74,4],
-    gb: G.post(38,32,166,6)+G.post(282,32,166,6)+G.pulley(40,36)+G.pulley(280,36),
-    gf: G.cable(40,36,94,68)+G.cable(280,36,226,68)+G.bar(88,62,100,72,3)+G.bar(220,62,232,72,3)
+    hip:[160,98], spine:-90, tl:52, shOff:14, hipOff:6.5,
+    armB:{a:[186,-160], side:1, len:25, fl:22}, armA:{a:[174,-160], side:-1, off:[-4,0], len:25, fl:22},
+    legB:{a:[88,92,10], side:1}, legA:{a:[92,96,10], side:-1, off:[-5,0]},
+    mu:'chest', shadow:[160,168,72,4],
+    gb:G.post(38,32,166,6)+G.post(282,32,166,6)+G.pulley(40,36)+G.pulley(280,36),
+    gf:function(J){ return G.cable(40,36,J.wrA.x,J.wrA.y)+G.cable(280,36,J.wrB.x,J.wrB.y)+G.bar(J.wrA.x-4,J.wrA.y-5,J.wrA.x+4,J.wrA.y+5,3)+G.bar(J.wrB.x-4,J.wrB.y-5,J.wrB.x+4,J.wrB.y+5,3); }
   };
-  /* 등 — 랫풀다운 */
   P['lat-pulldown'] = {
-    chest:[160,76], pelvis:[160,110], neck:[160,66], head:[160,52], hr:[9.6,10.6],
-    armN:[[144,78],[132,54],[148,32]], armF:[[176,78],[188,54],[172,32]],
-    legN:[[152,110],[150,138],[152,164],[162,166]], legF:[[168,110],[170,138],[170,164],[180,166]],
-    mu:'back', sh:[160,170,62,4],
-    gb: G.bench(160,66,160,108,15)+G.seat(144,116,176,116)+G.bar(92,16,228,16)+G.post(160,16,8,4)+G.pulley(160,18),
-    gf: G.bar(96,26,224,26)+G.cable(160,20,160,26)
+    hip:[160,112], spine:-90, tl:52, shOff:14, hipOff:6,
+    armB:{a:[-60,-108], side:1, len:24, fl:21}, armA:{a:[-120,-72], side:-1, off:[-4,0], len:24, fl:21},
+    legB:{a:[86,92,10], side:1}, legA:{a:[90,96,10], side:-1, off:[-4,0]},
+    mu:'back', shadow:[160,168,60,4],
+    gb:G.bench(160,64,160,106,15)+G.seat(144,118,176,118)+G.post(160,6,20,4)+G.bar(96,20,224,20)+G.pulley(160,22),
+    gf:function(J){ return G.bar(Math.min(J.wrA.x,J.wrB.x)-6,Math.min(J.wrA.y,J.wrB.y),Math.max(J.wrA.x,J.wrB.x)+6,Math.min(J.wrA.y,J.wrB.y),3)+G.cable(160,24,(J.wrA.x+J.wrB.x)/2,(J.wrA.y+J.wrB.y)/2); }
   };
-  /* 등 — 바벨 로우 */
   P['barbell-row'] = {
-    chest:[142,68], pelvis:[186,92], neck:[130,64], head:[118,58], hr:[9.4,10.2], hrot:-24,
-    armN:[[144,70],[146,98],[148,124]], armF:[[150,74],[152,102],[154,128]],
-    legN:[[186,92],[190,126],[188,160],[198,163]], legF:[[182,96],[186,130],[184,164],[194,166]],
-    mu:'back', sh:[168,170,86,5],
-    gf: G.bar(84,128,252,128)+G.plate(88,128,0,38,8)+G.plate(248,128,0,38,8)
+    hip:[188,96], spine:-155, tl:54, shOff:5, hipOff:5,
+    armB:{a:[84,92], side:1}, armA:{a:[88,96], side:-1, off:[-6,-2]},
+    legB:{a:[80,92,20], side:1, len:34, sl:30}, legA:{a:[84,96,20], side:-1, off:[-6,-2], len:34, sl:30},
+    mu:'back', shadow:[168,168,84,5],
+    gf:function(J){ var y=J.wrB.y; return G.bar(70,y,250,y)+G.plate(76,y,0,38,8)+G.plate(244,y,0,38,8); }
   };
-  /* 등 — 시티드 케이블 로우 */
   P['seated-row'] = {
-    chest:[160,82], pelvis:[166,120], neck:[158,72], head:[156,64], hr:[9.4,9.9],
-    armN:[[162,88],[140,102],[118,96]], armF:[[166,92],[144,106],[122,100]],
-    legN:[[162,120],[196,122],[200,150],[210,153]], legF:[[158,124],[192,126],[196,154],[206,157]],
-    mu:'back', sh:[176,170,72,4],
-    gb: G.seat(150,126,192,126)+G.post(56,30,166,6)+G.pulley(58,96),
-    gf: G.cable(58,96,118,96)+G.bar(114,88,122,104,3)
+    hip:[158,120], spine:-88, tl:50, shOff:13, hipOff:6,
+    armB:{a:[170,182], side:1},
+    armA:{a:[174,186], side:-1, off:[-4,-4]},
+    legB:{a:[4,-6,10], side:1, len:36, sl:34}, legA:{a:[0,-10,10], side:-1, off:[-4,-2], len:36, sl:34},
+    mu:'back', shadow:[160,168,74,4],
+    gb:G.seat(140,126,180,126)+G.post(56,30,166,6)+G.pulley(58,96),
+    gf:function(J){ return G.cable(58,96,J.wrB.x,J.wrB.y)+G.cable(58,96,J.wrA.x,J.wrA.y)+G.bar(J.wrB.x-3,J.wrB.y-6,J.wrB.x+3,J.wrB.y+6,3); }
   };
-  /* 등 — 시티드 로우 머신 */
   P['seated-row-machine'] = {
-    chest:[160,82], pelvis:[166,120], neck:[158,72], head:[156,64], hr:[9.4,9.9],
-    armN:[[162,88],[142,102],[124,98]], armF:[[166,92],[146,106],[128,102]],
-    legN:[[162,120],[196,122],[200,150],[210,153]], legF:[[158,124],[192,126],[196,154],[206,157]],
-    mu:'back', sh:[176,170,72,4],
-    gb: G.seat(150,126,192,126)+G.bench(128,84,128,112,12)+G.post(96,120,166,6),
-    gf: G.bar(120,90,128,106,3)
+    hip:[158,120], spine:-88, tl:50, shOff:13, hipOff:6,
+    armB:{a:[168,180], side:1}, armA:{a:[172,184], side:-1, off:[-4,-4]},
+    legB:{a:[4,-6,10], side:1, len:36, sl:34}, legA:{a:[0,-10,10], side:-1, off:[-4,-2], len:36, sl:34},
+    mu:'back', shadow:[160,168,74,4],
+    gb:G.seat(140,126,180,126)+G.bench(122,80,122,112,12)+G.post(96,120,166,6)
   };
-  /* 등 — 인클라인 덤벨 로우 */
   P['incline-db-row'] = {
-    chest:[148,86], pelvis:[180,108], neck:[136,78], head:[126,72], hr:[9.4,9.9], hrot:-28,
-    armN:[[148,88],[152,114],[160,92]], armF:[[154,92],[158,118],[166,96]],
-    legN:[[180,106],[194,130],[196,158],[206,161]], legF:[[176,110],[190,134],[192,162],[202,165]],
-    mu:'back', sh:[176,170,78,5],
-    gb: G.bench(120,66,190,114)+G.post(196,120,166,5),
-    gf: G.db(162,88,90)
+    hip:[190,114], spine:-145, tl:50, sw:13.5, shOff:5, hipOff:5,
+    armB:{a:[76,64], side:1, len:26, fl:22},
+    armA:{a:[80,68], side:-1, off:[0,-6], len:26, fl:22},
+    legB:{a:[58,86,10], side:1, len:34, sl:30}, legA:{a:[58,86,10], side:-1, off:[0,-6], len:34, sl:30},
+    mu:'back', shadow:[172,168,86,5],
+    gb:G.bench(112,70,196,118)+G.post(200,124,166,5),
+    gf:function(J){ return G.db(J.wrB.x,J.wrB.y+3,86); }
   };
-  /* 어깨 — 오버헤드 프레스 */
   P.ohp = {
-    chest:[160,62], pelvis:[160,100], neck:[160,52], head:[160,36], hr:[9.6,10.6],
-    armN:[[144,64],[132,42],[148,24]], armF:[[176,64],[188,42],[172,24]],
-    legN:[[152,100],[150,132],[150,160],[160,163]], legF:[[168,100],[170,132],[170,160],[180,163]],
-    mu:'shoulder', sh:[160,170,70,4],
-    gf: G.bar(94,20,226,20)+G.plate(98,20,0,34,8)+G.plate(222,20,0,34,8)
+    hip:[160,98], spine:-90, tl:52, shOff:14, hipOff:6.5,
+    armB:{a:[-84,-92], side:1}, armA:{a:[-96,-88], side:-1, off:[-4,0]},
+    legB:{a:[88,92,10], side:1}, legA:{a:[92,96,10], side:-1, off:[-5,0]},
+    mu:'shoulder', shadow:[160,168,70,4],
+    gf:function(J){ var y=(J.wrA.y+J.wrB.y)/2; return G.bar(84,y,236,y)+G.plate(90,y,0,34,8)+G.plate(230,y,0,34,8); }
   };
-  /* 어깨 — 덤벨 숄더 프레스 */
   P['db-shoulder-press'] = {
-    chest:[160,78], pelvis:[160,112], neck:[160,68], head:[160,54], hr:[9.6,10.6],
-    armN:[[144,80],[132,58],[146,38]], armF:[[176,80],[188,58],[174,38]],
-    legN:[[152,112],[150,138],[152,164],[162,166]], legF:[[168,112],[170,138],[170,164],[180,166]],
-    mu:'shoulder', sh:[160,170,62,4],
-    gb: G.bench(160,68,160,108,15)+G.seat(146,116,174,116),
-    gf: G.db(146,34,-16)+G.db(174,34,16)
+    hip:[160,112], spine:-90, tl:52, shOff:14, hipOff:6,
+    armB:{a:[-76,-90], side:1}, armA:{a:[-104,-90], side:-1, off:[-4,0]},
+    legB:{a:[86,92,10], side:1}, legA:{a:[90,96,10], side:-1, off:[-4,0]},
+    mu:'shoulder', shadow:[160,168,62,4],
+    gb:G.bench(160,64,160,106,15)+G.seat(146,118,174,118),
+    gf:function(J){ return G.db(J.wrB.x,J.wrB.y,-14)+G.db(J.wrA.x,J.wrA.y,14); }
   };
-  /* 어깨 — 사이드 레터럴 레이즈 */
   P['lateral-raise'] = {
-    chest:[160,60], pelvis:[160,98], neck:[160,50], head:[160,34], hr:[9.6,10.6],
-    armN:[[144,62],[118,66],[92,68]], armF:[[176,62],[202,66],[228,68]],
-    legN:[[152,98],[150,132],[150,158],[160,161]], legF:[[168,98],[170,132],[170,158],[180,161]],
-    mu:'shoulder', sh:[160,170,80,4],
-    gf: G.db(88,68,90)+G.db(232,68,90)
+    hip:[160,98], spine:-90, tl:52, shOff:14, hipOff:6.5,
+    armB:{a:[6,2], side:1, len:26, fl:23}, armA:{a:[174,-2], side:-1, off:[-4,0], len:26, fl:23},
+    legB:{a:[88,92,10], side:1}, legA:{a:[92,96,10], side:-1, off:[-5,0]},
+    mu:'shoulder', shadow:[160,168,80,4],
+    gf:function(J){ return G.db(J.wrB.x,J.wrB.y,90)+G.db(J.wrA.x,J.wrA.y,90); }
   };
-  /* 어깨 — 리어 델트 플라이 */
   P['rear-delt'] = {
-    chest:[144,72], pelvis:[180,96], neck:[132,67], head:[120,62], hr:[9.4,10.2], hrot:-24,
-    armN:[[146,74],[152,64],[176,54]], armF:[[150,78],[156,68],[180,58]],
-    legN:[[180,96],[186,128],[184,160],[194,163]], legF:[[176,100],[182,132],[180,164],[190,166]],
-    mu:'shoulder', sh:[172,170,84,5],
-    gf: G.db(180,52,64)+G.db(184,56,64)
+    hip:[182,96], spine:-160, tl:54, shOff:5, hipOff:5,
+    armB:{a:[-8,-16], side:1, len:26, fl:23}, armA:{a:[172,-24], side:-1, off:[-6,-2], len:26, fl:23},
+    legB:{a:[82,92,20], side:1, len:34, sl:30}, legA:{a:[86,96,20], side:-1, off:[-6,-2], len:34, sl:30},
+    mu:'shoulder', shadow:[168,168,86,5],
+    gf:function(J){ return G.db(J.wrB.x,J.wrB.y,66)+G.db(J.wrA.x,J.wrA.y,66); }
   };
-  /* 어깨 — 덤벨 프론트 레이즈 */
   P['db-front-raise'] = {
-    chest:[152,54], pelvis:[152,94], neck:[152,44], head:[153,28], hr:[9.6,10.6],
-    armN:[[150,58],[166,56],[190,46]], armF:[[154,60],[170,58],[194,48]],
-    legN:[[152,94],[151,128],[151,158],[161,161]], legF:[[148,98],[147,132],[147,162],[157,164]],
-    mu:'shoulder', sh:[158,170,64,4],
-    gf: G.db(196,44,-24)
+    hip:[152,96], spine:-90, tl:52, shOff:5, hipOff:5,
+    armB:{a:[-8,-24], side:1, len:26, fl:23}, armA:{a:[184,-30], side:-1, off:[-5,-1], len:26, fl:23},
+    legB:{a:[88,92,10], side:1}, legA:{a:[92,96,10], side:-1, off:[-5,0]},
+    mu:'shoulder', shadow:[158,168,64,4],
+    gf:function(J){ return G.db(J.wrB.x,J.wrB.y,-24); }
   };
-  /* 하체 — 백 스쿼트 */
   P.squat = {
-    chest:[142,58], pelvis:[148,100], neck:[142,48], head:[148,34], hr:[9.6,10.6],
-    armN:[[140,62],[126,52],[136,44]], armF:[[146,66],[132,56],[142,48]],
-    legN:[[148,100],[166,126],[150,160],[160,164]], legF:[[144,102],[162,128],[146,162],[156,166]],
-    mu:'legs', sh:[152,170,76,5],
-    gf: G.bar(84,34,222,34)+G.plate(90,34,0,40,9)+G.plate(216,34,0,40,9)
+    hip:[152,96], spine:-96, tl:54, shOff:5, hipOff:6,
+    armB:{a:[-166,-30], side:1, len:22, fl:18}, armA:{a:[166,-34], side:-1, off:[-5,-1], len:22, fl:18},
+    legB:{a:[64,104,6], side:1, len:36, sl:33}, legA:{a:[60,100,6], side:-1, off:[-6,0], len:36, sl:33},
+    mu:'legs', shadow:[156,168,76,5],
+    gf:function(J){ var y=J.chest.y-6; return G.bar(84,y,222,y)+G.plate(90,y,0,40,9)+G.plate(216,y,0,40,9); }
   };
-  /* 하체 — 레그 프레스 */
   P['leg-press'] = {
-    chest:[140,94], pelvis:[172,118], neck:[132,84], head:[122,76], hr:[9.4,10.2], hrot:-40,
-    armN:[[142,98],[160,108],[176,116]], armF:[[146,102],[164,112],[180,120]],
-    legN:[[172,116],[200,108],[222,84],[230,76]], legF:[[168,120],[196,112],[218,88],[226,80]],
-    mu:'legs', sh:[176,170,74,5],
-    gb: G.seat(150,124,188,124)+G.bench(134,88,156,114,14)+G.post(96,120,166,6),
-    gf: '<g transform="translate(236 76) rotate(-34)"><rect x="-6" y="-30" width="12" height="60" rx="6" fill="url(#f3Eq2)"/></g>'+
-        G.bar(214,96,244,58,3)
+    hip:[178,120], spine:-152, tl:48, shOff:6, hipOff:6,
+    armB:{a:[10,26], side:1, len:22, fl:18}, armA:{a:[6,22], side:-1, off:[0,-4], len:22, fl:18},
+    legB:{a:[-24,-8,-40], side:1, len:38, sl:36}, legA:{a:[-30,-12,-44], side:-1, off:[0,-5], len:38, sl:36},
+    mu:'legs', shadow:[176,168,76,5],
+    gb:G.seat(152,126,190,126)+G.bench(136,88,158,114,14)+G.post(96,124,166,6),
+    gf:function(J){
+      var a=J.anB, t=J.toB;
+      return '<g transform="translate('+Math.round(t.x)+' '+Math.round(t.y-26)+') rotate(-36)"><rect x="-7" y="-30" width="14" height="60" rx="6" fill="'+'url(#f3Eq2)'+'"/></g>';
+    }
   };
-  /* 하체 — 루마니안 데드리프트 */
   P.rdl = {
-    chest:[146,70], pelvis:[176,96], neck:[134,65], head:[122,60], hr:[9.4,10.2], hrot:-22,
-    armN:[[148,72],[150,100],[152,124]], armF:[[152,76],[154,104],[156,128]],
-    legN:[[176,96],[180,128],[178,160],[188,163]], legF:[[172,100],[176,132],[174,164],[184,166]],
-    mu:'legs', sh:[168,170,80,5],
-    gf: G.bar(86,128,250,128)+G.plate(90,128,0,38,8)+G.plate(246,128,0,38,8)
+    hip:[178,96], spine:-152, tl:54, shOff:5, hipOff:5,
+    armB:{a:[82,90], side:1}, armA:{a:[86,94], side:-1, off:[-6,-2]},
+    legB:{a:[84,92,20], side:1, len:35, sl:31}, legA:{a:[88,96,20], side:-1, off:[-6,-2], len:35, sl:31},
+    mu:'legs', shadow:[168,168,80,5],
+    gf:function(J){ var y=J.wrB.y; return G.bar(70,y,250,y)+G.plate(76,y,0,38,8)+G.plate(244,y,0,38,8); }
   };
-  /* 팔 — 덤벨 컬 */
   P['db-curl'] = {
-    chest:[150,52], pelvis:[150,94], neck:[150,42], head:[151,26], hr:[9.6,10.6],
-    armN:[[148,56],[150,84],[168,64]], armF:[[152,58],[154,86],[172,66]],
-    legN:[[152,94],[151,128],[151,158],[161,161]], legF:[[148,98],[147,132],[147,162],[157,164]],
-    mu:'arms', sh:[158,170,62,4],
-    gf: G.db(174,62,-74)
+    hip:[152,96], spine:-88, tl:52, shOff:5, hipOff:5,
+    armB:{a:[92,-34], side:1, len:26, fl:23}, armA:{a:[96,-30], side:-1, off:[-5,-1], len:26, fl:23},
+    legB:{a:[88,92,10], side:1}, legA:{a:[92,96,10], side:-1, off:[-5,0]},
+    mu:'arms', shadow:[158,168,62,4],
+    gf:function(J){ return G.db(J.wrB.x+3,J.wrB.y,-70); }
   };
-  /* 팔 — 해머 컬 */
   P['hammer-curl'] = {
-    chest:[150,52], pelvis:[150,94], neck:[150,42], head:[151,26], hr:[9.6,10.6],
-    armN:[[148,56],[150,84],[168,62]], armF:[[152,58],[154,86],[172,64]],
-    legN:[[152,94],[151,128],[151,158],[161,161]], legF:[[148,98],[147,132],[147,162],[157,164]],
-    mu:'arms', sh:[158,170,62,4],
-    gf: G.db(174,60,-8)
+    hip:[152,96], spine:-88, tl:52, shOff:5, hipOff:5,
+    armB:{a:[92,-24], side:1, len:26, fl:23}, armA:{a:[96,-20], side:-1, off:[-5,-1], len:26, fl:23},
+    legB:{a:[88,92,10], side:1}, legA:{a:[92,96,10], side:-1, off:[-5,0]},
+    mu:'arms', shadow:[158,168,62,4],
+    gf:function(J){ return G.db(J.wrB.x+3,J.wrB.y,-8); }
   };
-  /* 팔 — 이지바 컬 */
   P['ez-curl'] = {
-    chest:[150,52], pelvis:[150,94], neck:[150,42], head:[151,26], hr:[9.6,10.6],
-    armN:[[148,56],[150,84],[168,64]], armF:[[152,58],[154,86],[172,66]],
-    legN:[[152,94],[151,128],[151,158],[161,161]], legF:[[148,98],[147,132],[147,162],[157,164]],
-    mu:'arms', sh:[158,170,62,4],
-    gf: G.bar(160,66,190,60,3.4)+G.plate(190,60,90,16,5)
+    hip:[152,96], spine:-88, tl:52, shOff:5, hipOff:5,
+    armB:{a:[92,-30], side:1, len:26, fl:23}, armA:{a:[96,-26], side:-1, off:[-5,-1], len:26, fl:23},
+    legB:{a:[88,92,10], side:1}, legA:{a:[92,96,10], side:-1, off:[-5,0]},
+    mu:'arms', shadow:[158,168,64,4],
+    gf:function(J){ var w=J.wrB; return G.bar(w.x-8,w.y+7,w.x+22,w.y-3,3.4)+G.plate(w.x+22,w.y-3,80,15,5); }
   };
-  /* 팔 — 암 컬 머신 */
   P['arm-curl-machine'] = {
-    chest:[160,84], pelvis:[164,118], neck:[160,74], head:[159,66], hr:[9.4,9.9],
-    armN:[[160,88],[178,106],[164,90]], armF:[[164,92],[182,110],[168,94]],
-    legN:[[164,118],[190,124],[192,152],[202,155]], legF:[[160,122],[186,128],[188,156],[198,159]],
-    mu:'arms', sh:[176,170,66,4],
-    gb: G.seat(150,124,180,124)+G.bench(172,104,198,112,11)+G.post(206,120,166,6),
-    gf: G.bar(158,86,170,94,3)
+    hip:[162,118], spine:-86, tl:50, shOff:12, hipOff:6,
+    armB:{a:[58,-62], side:1, len:24, fl:20}, armA:{a:[62,-58], side:-1, off:[0,-4], len:24, fl:20},
+    legB:{a:[76,92,20], side:1, len:34, sl:30}, legA:{a:[72,90,20], side:-1, off:[0,-5], len:34, sl:30},
+    mu:'arms', shadow:[176,168,66,4],
+    gb:G.seat(148,124,182,124)+G.bench(168,104,196,112,11)+G.post(206,120,166,6),
+    gf:function(J){ return G.bar(J.wrB.x-5,J.wrB.y-4,J.wrB.x+7,J.wrB.y+4,3); }
   };
-  /* 팔 — 케이블 푸시다운 */
   P.pushdown = {
-    chest:[152,54], pelvis:[152,94], neck:[152,44], head:[153,28], hr:[9.6,10.6],
-    armN:[[150,58],[152,86],[158,110]], armF:[[154,60],[156,88],[162,112]],
-    legN:[[152,94],[151,128],[151,158],[161,161]], legF:[[148,98],[147,132],[147,162],[157,164]],
-    mu:'arms', sh:[160,170,60,4],
-    gb: G.post(238,18,166,6)+G.pulley(238,22),
-    gf: G.cable(238,22,160,112)+G.bar(150,110,172,110,3)
+    hip:[152,96], spine:-90, tl:52, shOff:5, hipOff:5,
+    armB:{a:[84,94], side:1, len:25, fl:22}, armA:{a:[88,98], side:-1, off:[-5,-1], len:25, fl:22},
+    legB:{a:[88,92,10], side:1}, legA:{a:[92,96,10], side:-1, off:[-5,0]},
+    mu:'arms', shadow:[160,168,60,4],
+    gb:G.post(238,18,166,6)+G.pulley(238,22),
+    gf:function(J){ return G.cable(238,22,J.wrB.x,J.wrB.y)+G.bar(J.wrB.x-8,J.wrB.y-1,J.wrB.x+8,J.wrB.y+1,3); }
   };
-  /* 팔 — 라잉 트라이셉스 익스텐션 */
   P['skull-crusher'] = {
-    chest:[150,96], pelvis:[188,100], neck:[136,94], head:[124,92], hr:[9.4,9.9],
-    armN:[[150,92],[150,66],[134,54]], armF:[[155,98],[156,72],[140,60]],
-    legN:[[188,98],[206,126],[208,156],[218,159]], legF:[[184,102],[202,130],[204,160],[214,163]],
-    mu:'arms', sh:[168,170,86,5],
-    gb: G.bench(114,108,208,108)+G.post(128,114,166,5)+G.post(196,114,166,5),
-    gf: G.bar(114,50,160,50,3.2)+G.plate(118,50,0,30,7)+G.plate(156,50,0,30,7)
+    hip:[196,104], spine:187, tl:50, sw:13.5, shOff:5, hipOff:5,
+    armB:{a:[-92,-158], side:1, len:25, fl:22},
+    armA:{a:[-92,-158], side:-1, off:[0,-5], len:25, fl:22},
+    legB:{a:[62,90,20], side:1, len:34, sl:31}, legA:{a:[62,90,20], side:-1, off:[0,-6], len:34, sl:31},
+    mu:'arms', shadow:[168,168,88,5],
+    gb:G.bench(112,110,206,110)+G.post(126,116,166,5)+G.post(196,116,166,5),
+    gf:function(J){ var w=J.wrB; return G.bar(w.x-24,w.y,w.x+26,w.y,3.2)+G.plate(w.x-20,w.y,0,26,6)+G.plate(w.x+22,w.y,0,26,6); }
   };
-  /* 팔 — 케이블 킥백 */
   P['cable-kickback'] = {
-    chest:[146,70], pelvis:[180,96], neck:[134,65], head:[122,60], hr:[9.4,10.2], hrot:-22,
-    armN:[[148,74],[166,92],[192,86]], armF:[[152,78],[170,96],[196,90]],
-    legN:[[180,96],[186,128],[184,160],[194,163]], legF:[[176,100],[182,132],[180,164],[190,166]],
-    mu:'arms', sh:[172,170,84,5],
-    gb: G.post(56,40,166,6)+G.pulley(56,100),
-    gf: G.cable(56,100,192,86)+G.bar(188,82,198,90,3)
+    hip:[184,96], spine:-158, tl:54, shOff:5, hipOff:5,
+    armB:{a:[92,16], side:1, len:25, fl:22},
+    armA:{a:[96,20], side:-1, off:[-6,-2], len:25, fl:22},
+    legB:{a:[82,92,20], side:1, len:35, sl:31}, legA:{a:[86,96,20], side:-1, off:[-6,-2], len:35, sl:31},
+    mu:'arms', shadow:[172,168,84,5],
+    gb:G.post(56,40,166,6)+G.pulley(56,100),
+    gf:function(J){ return G.cable(56,100,J.wrB.x,J.wrB.y)+G.bar(J.wrB.x-4,J.wrB.y-6,J.wrB.x+4,J.wrB.y+6,3); }
   };
-  /* 가슴 — 어시스트 딥스 */
   P['assist-dips'] = {
-    chest:[156,72], pelvis:[156,108], neck:[156,62], head:[158,52], hr:[9.4,9.9],
-    armN:[[150,76],[138,96],[150,118]], armF:[[162,76],[150,96],[162,118]],
-    legN:[[156,108],[170,132],[164,156],[174,160]], legF:[[152,112],[166,136],[160,160],[170,164]],
-    mu:'chest', sh:[160,170,64,4],
-    gb: G.bar(52,118,268,118,4)+G.post(56,118,166,5)+G.post(264,118,166,5)
+    hip:[156,108], spine:-90, tl:52, shOff:13, hipOff:6,
+    armB:{a:[96,80], side:1, len:24, fl:22}, armA:{a:[84,100], side:-1, off:[0,-4], len:24, fl:22},
+    legB:{a:[70,116,60], side:1, len:34, sl:30}, legA:{a:[66,120,60], side:-1, off:[0,-5], len:34, sl:30},
+    mu:'chest', shadow:[160,168,64,4],
+    gb:G.bar(46,124,272,124,4)+G.post(50,124,166,5)+G.post(268,124,166,5)
   };
-  /* 코어 — 플랭크 */
   P.plank = {
-    chest:[140,118], pelvis:[186,126], neck:[122,113], head:[106,108], hr:[9.4,9.6], hrot:-12,
-    armN:[[142,120],[130,140],[110,144]], armF:[[146,124],[134,144],[114,148]],
-    legN:[[186,126],[214,134],[238,141],[246,145]], legF:[[184,130],[212,138],[236,145],[244,149]],
-    mu:'core', sh:[168,158,84,5],
-    gf: ''
+    hip:[190,124], spine:-172, tl:54, sw:13, shOff:5, hipOff:5,
+    armB:{a:[76,92], side:1, len:25, fl:24}, armA:{a:[80,96], side:-1, off:[0,-5], len:25, fl:24},
+    legB:{a:[6,2,2], side:1, len:36, sl:34}, legA:{a:[2,-2,-2], side:-1, off:[0,-5], len:36, sl:34},
+    mu:'core', shadow:[168,158,86,5],
+    gb:''
   };
-  /* 코어 — 케이블 크런치 */
   P['cable-crunch'] = {
-    chest:[156,86], pelvis:[168,116], neck:[150,78], head:[142,70], hr:[9.4,9.9], hrot:-40,
-    armN:[[156,88],[152,70],[140,58]], armF:[[160,92],[156,74],[144,62]],
-    legN:[[168,116],[192,124],[186,150],[196,156]], legF:[[164,120],[188,128],[182,154],[192,160]],
-    mu:'core', sh:[172,166,70,5],
-    gb: G.post(244,20,166,6)+G.pulley(244,24),
-    gf: G.cable(244,24,140,58)
+    hip:[170,116], spine:-104, tl:50, shOff:12, hipOff:6,
+    armB:{a:[-96,-126], side:1, len:23, fl:20}, armA:{a:[-108,-134], side:-1, off:[0,-4], len:23, fl:20},
+    legB:{a:[70,88,10], side:1, len:32, sl:30}, legA:{a:[74,92,10], side:-1, off:[0,-5], len:32, sl:30},
+    mu:'core', shadow:[172,166,70,5],
+    gb:G.post(244,20,166,6)+G.pulley(244,24),
+    gf:function(J){ return G.cable(244,24,(J.wrA.x+J.wrB.x)/2,(J.wrA.y+J.wrB.y)/2); }
   };
-  /* 코어 — 행잉 레그 레이즈 */
   P['leg-raise'] = {
-    chest:[160,70], pelvis:[160,108], neck:[160,60], head:[160,50], hr:[9.4,9.9],
-    armN:[[146,72],[142,48],[150,32]], armF:[[174,72],[178,48],[170,32]],
-    legN:[[158,108],[190,102],[216,86],[222,78]], legF:[[162,112],[194,106],[220,90],[226,82]],
-    mu:'core', sh:[160,170,54,3],
-    gb: G.bar(96,30,224,30,4)+G.post(100,30,60,4)+G.post(220,30,60,4)
+    hip:[160,108], spine:-90, tl:52, shOff:13, hipOff:5.5,
+    armB:{a:[-92,-96], side:1, len:22, fl:20}, armA:{a:[-88,-92], side:-1, off:[0,-4], len:22, fl:20},
+    legB:{a:[-4,-14,-30], side:1, len:36, sl:33}, legA:{a:[4,-6,-26], side:-1, off:[0,-4], len:36, sl:33},
+    mu:'core', shadow:[160,168,54,3],
+    gb:G.bar(96,12,224,12,4)+G.post(100,12,46,4)+G.post(220,12,46,4)
   };
   return P;
 })();
