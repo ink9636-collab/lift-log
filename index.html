@@ -659,22 +659,30 @@ svg{display:block}
 .cal-wd{font-size:12.5px;font-weight:800;color:var(--dim);text-align:center;padding:3px 0 5px}
 .cal-wd.sun{color:var(--fail)}
 .cal-d{
-  position:relative;aspect-ratio:1/1.06;border-radius:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  position:relative;aspect-ratio:1/1.06;border-radius:11px;display:flex;align-items:center;justify-content:center;
   font-size:14px;font-weight:750;color:var(--txt-2);font-variant-numeric:tabular-nums;border:1px solid transparent;
 }
+/* v3.8 · 날짜 숫자도 채움 원과 같은 30px 원 안 정중앙에 — 숫자·빨간 원·파란 원의 중심을 1px도 어긋나지 않게 */
+.cal-d > span{
+  display:flex;flex:none;align-items:center;justify-content:center;
+  width:30px;height:30px;border-radius:50%;line-height:1;font-variant-numeric:tabular-nums;
+}
 .cal-d.out{color:var(--dim);opacity:.4}
-.cal-d.today{border-color:var(--line-2);font-weight:850;color:var(--txt)}
-/* v3.7 · 운동한 날 = 숫자를 감싸는 빨간 두꺼운 링 */
-.cal-d.has-w span{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;
-  border:2.5px solid #ef4444;font-weight:900;line-height:1}
-.cal-d.has-w.sel span{border-color:#ff7a7a}
+/* v3.8 · 오늘 = 파란 링 */
+.cal-d.today > span{box-shadow:inset 0 0 0 2px #3b82f6;color:#2563eb;font-weight:900}
+/* v3.8 · 선택한 날 = 핸즈 파란색으로 꽉 채운 원 */
+.cal-d.sel{background:rgba(37,99,235,.10);font-weight:850}
+.cal-d.sel > span{background:#2563eb;color:#fff;font-weight:900;box-shadow:none}
+/* v3.8 · 운동한 날 = 빨간색으로 꽉 채운 원 + 흰 숫자 */
+.cal-d.has-w > span{background:#ef4444;color:#fff;font-weight:900;box-shadow:0 1px 2px rgba(239,68,68,.42)}
+/* v3.8 · 운동 기록이 있는 오늘/선택 = 빨간 채움 원 바깥에 파란 링 */
+.cal-d.has-w.today > span, .cal-d.has-w.sel > span{box-shadow:0 0 0 2.5px #3b82f6}
 .cal-legend{display:flex;align-items:center;gap:14px;margin-top:10px;font-size:12.5px;font-weight:800;color:var(--dim)}
 .cal-legend i{display:inline-block;vertical-align:middle;margin-right:5px}
-.cal-legend i.ring{width:11px;height:11px;border-radius:50%;border:2.5px solid #ef4444}
+.cal-legend i.fill{width:11px;height:11px;border-radius:50%;background:#ef4444}
 .cal-legend i.dotf{width:7px;height:7px;border-radius:50%;background:var(--mint)}
-.cal-d.sel{background:var(--txt);color:var(--bg);font-weight:850}
-.cal-d.sel .cal-dot{background:var(--bg);opacity:.8}
-.cal-dots{display:flex;gap:2px;margin-top:3px;height:4px}
+/* v3.8 · 풋살 점은 숫자를 밀지 않게 셀 아래쪽에 절대 배치 */
+.cal-dots{position:absolute;left:50%;bottom:2px;transform:translateX(-50%);display:flex;gap:3px;height:4px;margin:0}
 .cal-dot{width:4px;height:4px;border-radius:50%;background:var(--accent-fill)}
 .cal-dot.f{background:var(--mint)}
 .cal-dot.r{background:var(--warm)}
@@ -968,6 +976,7 @@ svg{display:block}
 .cloud-btn.ghost{background:var(--surface-2);color:var(--txt-2);border:1px solid var(--line-2)}
 .cloud-btn[disabled]{opacity:.55}
 .cloud-acts{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:11px}
+.cloud-acts.one{grid-template-columns:1fr}
 .cloud-acts .cloud-btn{margin-top:0}
 .cloud-dot{width:8px;height:8px;border-radius:50%;background:var(--dim);flex:none}
 .cloud-dot.on{background:var(--accent-fill);box-shadow:0 0 0 3px var(--accent-soft)}
@@ -3484,8 +3493,8 @@ function todayDoneCardHTML(){
 }
 /* ── v3.6 · 오늘 식단 카드 · 식단 기록 시트 ─────────────── */
 var dietMeal = 'snack';
-var dietDraft = { name:'', kcal:'', protein:'', manKcal:false, manProt:false, autoOn:false };
-function dietDraftBlank(){ return { name:'', kcal:'', protein:'', manKcal:false, manProt:false, autoOn:false }; }
+var dietDraft = { name:'', kcal:'', protein:'', manKcal:false, manProt:false, autoOn:false, autoKcal:false, autoProt:false };
+function dietDraftBlank(){ return { name:'', kcal:'', protein:'', manKcal:false, manProt:false, autoOn:false, autoKcal:false, autoProt:false }; }
 function dietMealNow(){
   var hh = new Date().getHours();
   if (hh < 10) return 'breakfast';
@@ -3534,9 +3543,14 @@ function dietAutoFill(){
   if (p && !String(p.value || '').replace(/\s/g, '')) dietDraft.manProt = false;
   if (dietDraft.manKcal && dietDraft.manProt) { dietDraft.autoOn = false; paintDietAuto(); return; }
   var g = String(n.value || '').trim() ? foodGuess(n.value) : null;
-  if (!g) { dietDraft.autoOn = false; paintDietAuto(); return; }
-  if (k && !dietDraft.manKcal) { k.value = String(g.kcal); dietDraft.kcal = k.value; }
-  if (p && !dietDraft.manProt) { p.value = String(g.protein); dietDraft.protein = p.value; }
+  if (!g) {
+    /* v3.8 · 음식명을 지웠거나 사전 매칭이 풀리면, 자동으로 채워 둔 칼로리·단백질도 같이 지운다 (직접 고친 칸은 그대로) */
+    if (k && !dietDraft.manKcal && dietDraft.autoKcal) { k.value = ''; dietDraft.kcal = ''; dietDraft.autoKcal = false; }
+    if (p && !dietDraft.manProt && dietDraft.autoProt) { p.value = ''; dietDraft.protein = ''; dietDraft.autoProt = false; }
+    dietDraft.autoOn = false; paintDietAuto(); return;
+  }
+  if (k && !dietDraft.manKcal) { k.value = String(g.kcal); dietDraft.kcal = k.value; dietDraft.autoKcal = true; }
+  if (p && !dietDraft.manProt) { p.value = String(g.protein); dietDraft.protein = p.value; dietDraft.autoProt = true; }
   dietDraft.autoOn = true;
   paintDietAuto();
 }
@@ -3878,7 +3892,7 @@ function todayHomeHTML(){
         (last.kind === 'futsal' ? (last.minutes || 90) + '분' : fmtNum(sessionVolume(last)) + 'kg') + '</span>'
       : '<span>아직 기록이 없어요 · 첫 운동을 시작해 보세요</span>') +
     '<span class="go">기록</span></button>';
-  h += '<div class="note" style="text-align:center;margin-top:24px;opacity:.75">핏로그 v3.7 · 아이폰 홈 화면에 추가해 쓰세요</div>';
+  h += '<div class="note" style="text-align:center;margin-top:24px;opacity:.75">핏로그 v3.8 · 아이폰 홈 화면에 추가해 쓰세요</div>';
   return h;
 }
 
@@ -4198,7 +4212,7 @@ function calHTML(){
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button></div>' +
     '</div>' +
     '<div class="cal-grid">' + WD.map(function(w, i){ return '<div class="cal-wd' + (i === 0 ? ' sun' : '') + '">' + w + '</div>'; }).join('') + cells + '</div>' +
-    '<div class="cal-legend"><span><i class="ring"></i>운동 기록</span><span><i class="dotf"></i>풋살</span></div>' +
+    '<div class="cal-legend"><span><i class="fill"></i>운동 기록</span><span><i class="dotf"></i>풋살</span></div>' +
     '<div class="cal-sum"><span>이번 달 <b>' + mCnt + '회</b> · <b>' + fmtNum(mVol) + 'kg</b></span><span>풋살 <b>' + mFut + '회</b></span></div>' +
   '</div>';
 }
@@ -4646,7 +4660,7 @@ function statsHTML(){
     return '<div class="hist-row"><span class="d">' + fmtDate(s.date) + '</span><span class="n">' + esc(s.kind === 'futsal' ? '풋살' : routineName(s.routine)) + '</span><span class="v">' + (s.kind === 'futsal' ? (s.minutes || 90) + '분' : fmtNum(sessionVolume(s)) + 'kg') + '</span></div>';
   }).join('') : '<div class="note" style="margin:0">기록이 없습니다.</div>') + '</div>';
 
-  h += '<div class="note" style="text-align:center;margin-top:16px;opacity:.8">핏로그 v3.7 · 단일 HTML · 기기 저장 + 클라우드 동기화</div>';
+  h += '<div class="note" style="text-align:center;margin-top:16px;opacity:.8">핏로그 v3.8 · 단일 HTML · 기기 저장 + 클라우드 동기화</div>';
   return h;
 }
 
@@ -4700,7 +4714,7 @@ function openSettings(){
     '<button class="tool wide" data-act="reset" style="color:var(--fail)">모든 기록 초기화</button>' +
   '</div>' +
     '<div class="note" style="margin-top:8px">내보낸 파일은 다른 기기에서 그대로 불러올 수 있어요. <b>모든 기록 초기화</b>는 되돌릴 수 없습니다.</div></div>';
-  h += '<div class="det-sec"><h4>정보</h4><div class="note">핏로그 v3.7 · 종목 ' + EX.length + '개 · 식단 ' + (S.dietLogs || []).length + '건 · 기록은 이 기기에 저장되고 로그인 시 클라우드에 백업</div></div>';
+  h += '<div class="det-sec"><h4>정보</h4><div class="note">핏로그 v3.8 · 종목 ' + EX.length + '개 · 식단 ' + (S.dietLogs || []).length + '건 · 기록은 이 기기에 저장되고 로그인 시 클라우드에 백업</div></div>';
   h += '</div>';
   openSheet(h);
 }
@@ -5512,13 +5526,10 @@ function cloudCardInner(){
     '<span class="cc-state">' + (on ? 'Google 로그인됨 · 자동 동기화' : (busy ? '연결 중…' : '이 기기에만 저장 중')) + '</span></div>';
   if (on) {
     h += '<div class="cc-mail">' + esc(cloud.user.email || '') + '</div>';
-    h += '<div class="cc-time">마지막 동기화 ' + cloudLastText() + (cloud.busy ? ' · 올리는 중…' : '') + '</div>';
+    h += '<div class="cc-time">자동으로 클라우드에 저장돼요</div>';
     if (cloud.err) h += '<div class="cc-msg">' + esc(cloudErrText(cloud.err)) + '</div>';
-    else if (cloud.note) h += '<div class="cc-time">' + esc(cloud.note) + '</div>';
-    h += '<div class="cloud-acts">' +
-      '<button class="cloud-btn ghost" data-act="cloud-sync"' + (cloud.busy ? ' disabled' : '') + '>지금 동기화</button>' +
+    h += '<div class="cloud-acts one">' +
       '<button class="cloud-btn ghost" data-act="cloud-logout">로그아웃</button></div>';
-    h += '<div class="note" style="margin-top:9px">운동·식단·체중 기록이 <b>ink9636@gmail.com</b> 계정에만 열리는 공간에 자동으로 백업됩니다. 다른 기기에서 같은 계정으로 로그인하면 이어서 쓸 수 있어요.</div>';
   } else {
     h += '<div class="cc-time">Google 로그인 한 번이면 기록이 계정에 백업되고, 다른 기기에서도 이어서 기록할 수 있어요.</div>';
     if (cloud.err) h += '<div class="cc-msg">' + esc(cloudErrText(cloud.err)) + '</div>';
@@ -6076,7 +6087,8 @@ document.addEventListener('input', function(ev){
     if (ddf === 'kcal' || ddf === 'protein') {
       t.value = String(t.value).replace(/[^0-9]/g, '').slice(0, 5);
       dietDraft[ddf] = t.value;
-      if (ddf === 'kcal') dietDraft.manKcal = true; else dietDraft.manProt = true;
+      if (ddf === 'kcal') { dietDraft.manKcal = true; dietDraft.autoKcal = false; }
+      else { dietDraft.manProt = true; dietDraft.autoProt = false; }
       paintDietAuto();
       return;
     }
