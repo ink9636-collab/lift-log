@@ -963,7 +963,7 @@ svg{display:block}
 
 /* ── tab bar ──────────────────────────────────────────── */
 .tabbar{
-  flex:0 0 auto;flex-shrink:0;min-height:max-content;display:grid;grid-template-columns:repeat(4,1fr);
+  flex:0 0 auto;flex-shrink:0;min-height:max(56px, max-content);display:grid;grid-template-columns:repeat(4,1fr);
   padding:6px 8px max(8px, calc(env(safe-area-inset-bottom) - 14px));
   background:var(--tabbar-solid);
   border-top:1px solid var(--line);
