@@ -60,9 +60,9 @@
   --pill-bg:rgba(255,255,255,.95);
   --pill-border:rgba(17,24,39,.05);
   --pill-shadow:0 8px 28px rgba(17,24,39,.10);
-  --pill-bottom:max(20px, env(safe-area-inset-bottom));
+  --pill-bottom:12px;
   --chip-on:#f1f3f5;
-  --cal-w:#111827; --cal-w-fg:#ffffff;
+  --cal-w:#ef4444; --cal-w-fg:#ffffff;
   --cal-f:#10b981; --cal-f-fg:#ffffff;
   --fig-body:#1f2937;
   --fig-eq:#c3c9d2;
@@ -123,9 +123,9 @@
     --pill-bg:rgba(22,25,31,.96);
     --pill-border:rgba(255,255,255,.07);
     --pill-shadow:0 10px 30px rgba(0,0,0,.5);
-    --pill-bottom:max(20px, env(safe-area-inset-bottom));
+    --pill-bottom:12px;
     --chip-on:#242936;
-    --cal-w:#4b5563; --cal-w-fg:#ffffff;
+    --cal-w:#ef4444; --cal-w-fg:#ffffff;
     --cal-f:#10b981; --cal-f-fg:#ffffff;
     --fig-body:#e5e7eb;
     --fig-eq:#4b5563;
@@ -185,9 +185,9 @@ html[data-theme="dark"]{
   --pill-bg:rgba(22,25,31,.96);
   --pill-border:rgba(255,255,255,.07);
   --pill-shadow:0 10px 30px rgba(0,0,0,.5);
-  --pill-bottom:max(20px, env(safe-area-inset-bottom));
+  --pill-bottom:12px;
   --chip-on:#242936;
-  --cal-w:#4b5563; --cal-w-fg:#ffffff;
+  --cal-w:#ef4444; --cal-w-fg:#ffffff;
   --cal-f:#10b981; --cal-f-fg:#ffffff;
   --fig-body:#e5e7eb;
   --fig-eq:#4b5563;
@@ -248,9 +248,9 @@ html[data-theme="light"]{
   --pill-bg:rgba(255,255,255,.95);
   --pill-border:rgba(17,24,39,.05);
   --pill-shadow:0 8px 28px rgba(17,24,39,.10);
-  --pill-bottom:max(20px, env(safe-area-inset-bottom));
+  --pill-bottom:12px;
   --chip-on:#f1f3f5;
-  --cal-w:#111827; --cal-w-fg:#ffffff;
+  --cal-w:#ef4444; --cal-w-fg:#ffffff;
   --cal-f:#10b981; --cal-f-fg:#ffffff;
   --fig-body:#1f2937;
   --fig-eq:#c3c9d2;
@@ -1387,7 +1387,7 @@ html[data-theme="light"] .logo{ filter:none; }
 /* ── 운동 중 요약 헤더(목록 모드): 솔리드 차콜 · 44px 버튼 ───────────── */
 .sum-top{
   background:#111827; color:#f9fafb;
-  padding:max(14px, env(safe-area-inset-top)) 16px 15px;
+  padding:max(22px, calc(env(safe-area-inset-top) + 8px)) 16px 15px;
   position:relative; z-index:70; border-bottom:0;
   box-shadow:0 12px 28px -24px rgba(0,0,0,.7);
 }
@@ -7077,6 +7077,15 @@ document.addEventListener('visibilitychange', function(){
   try { var _rawLs = localStorage.getItem(LS_KEY); hadLegacySeed = !!_rawLs && /"id":"seed/i.test(_rawLs); } catch(e){}
   S = loadState();
   applyTheme();
+  try {
+    if (!localStorage.getItem("liftlog.v401.cleanActive")) {
+      if (S.active && !sessionTotals(S.active).done) {
+        S.active = null;
+        S.sync = { at: Date.now(), by: cloudClientId() };
+      }
+      localStorage.setItem("liftlog.v401.cleanActive", "1");
+    }
+  } catch(e){}
   if (hadLegacySeed) { S.sync = { at: Date.now(), by: cloudClientId() }; saveLocal(); }
   saveLocal();
   bootReady = true;
