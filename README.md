@@ -3,12 +3,29 @@
 성원 님 개인용 웨이트 트레이닝 기록 앱입니다. 빌드도 서버도 필요 없이 **`index.html` + `assets/*.png`** 만으로 동작합니다.
 (순수 HTML + CSS + Vanilla JS · `localStorage` 저장 · 종목 그림은 3D 일러스트 PNG)
 
-- 파일: `work/weight-log-prototype/` · `work/lift-log-repo/` (동일 — `index.html` + `assets/` 30장)
+- 파일: `work/weight-log-prototype/` · `work/lift-log-repo/` (동일 — `index.html` + `assets/` 35장 = 종목 30 + 부위 5)
 - 배포: https://ink9636-collab.github.io/lift-log/
 
 ---
 
 ## 1. v3에서 달라진 것 (2026-11-28)
+
+### 1-0c. v3.4 — 하단바 비침 제거 · 풋살 완료 자동 전환 · 부위 3D 아이콘 · 헬베티카·가독성 (2026-11-28 밤)
+
+성원 님의 아이폰 스크린샷(IMG_7701·IMG_7702·IMG_7703)에서 확인한 4가지를 반영했습니다.
+
+| 항목 | 이전 | 지금 |
+|---|---|---|
+| 하단 탭바 아래 흰 알약 | `.tabbar`가 반투명(`--dock-bg` + `backdrop-filter`)이라 뒤로 지나가는 마지막 카드의 둥근 하단 테두리가 비쳐 보임 | `.tabbar` 배경을 **완전 불투명 `--tabbar-solid`**(라이트 `#ffffff` · 다크 `#141815`)로 바꾸고 `backdrop-filter:none`. safe-area까지 같은 색으로 채워 카드가 절대 비치지 않음 |
+| 풋살 표시 | 날짜만 비교해 `11/28(토) 18:00`이 지나도 `풋살 예정`·`풋살 0회` | 일정의 **`date + time`이 지금을 지났는지**(`futDone`)로 판별해 **`풋살 완료`** 배지(✓)로 전환. 기록 탭 선택일 카드·달력 점·최근 운동 목록·컨디션 시트 모두 완료로 표시 |
+| 지난 풋살 정리 | 3일 지난 일정 자동 삭제 | **삭제하지 않고** `풋살 완료` 기록으로 계속 남김. 기록 탭 이번 달 `풋살 N회`는 그 달의 **완료된 풋살(시간 경과) 날짜 수**로 계산(같은 날 풋살 기록과 중복 없이) |
+| 홈 부위 아이콘 | 몸 실루엣 SVG 5종 | **3D 해부학 부위 아이콘 PNG 5장**(`assets/part-chest.png` · `part-back.png` · `part-shoulder.png` · `part-arm.png` · `part-leg.png`). 회색 마네킹 + 타깃 근육 초록 글로우, 순백 256px 정사각 캔버스로 여백 트림·크기 정규화(장당 45~56KB). 홈 카드 40px 흰 배지 · 하체·코어 칩 22px. 로딩 실패 시 예전 SVG로 폴백 |
+| 글꼴·가독성 | 시스템 폰트, 9~10.5px 짜잘한 글씨 다수 | **`'Helvetica Neue', Helvetica, -apple-system, 'Apple SD Gothic Neo', sans-serif`**, 9~10.5px → **11.5~13px**로 일괄 상향(글꼴 크기 166곳), `--muted`/`--dim` 대비 상향(라이트 `#55665f`/`#71837a` · 다크 `#9fada6`/`#7e8c8a`) |
+
+- 풋살 완료 판정: `futStart(p)`가 `날짜 + 시간(기본 20:00)`을 Date로 만들고 `futDone(p)`가 `<= Date.now()`로 비교합니다. `futToday()`·`futTomorrow()`(하체 목표 무게 −20%/−10%)도 **아직 시작 전인 일정만** 반영하도록 바꿔, 시간이 지난 풋살이 하체 무게를 깎지 않습니다.
+- 완료된 일정은 기록이므로 ✕를 누르면 확인창을 거쳐 지웁니다(지우면 이번 달 횟수에서도 빠짐).
+- 부위 아이콘 생성 프롬프트: `3d anatomical fitness bust icon focusing on {부위}, clean pure white background, smooth matte gray 3d mannequin torso, glowing bright green highlighted {타깃 근육} muscles, minimal studio lighting, centered icon style, no text, no watermark` (등은 `rear view`).
+- 검증 캡처(390×844): `downloads/lift-log-v5-home.png` · `downloads/lift-log-v5-history.png`
 
 ### 1-0b. v3.3 — 30종목 3D 해부학 일러스트 · 하단 빈 알약 완전 제거 · 버튼 겹침 수정 (2026-11-28 저녁)
 
