@@ -940,6 +940,34 @@ svg{display:block}
 .tab.on span{font-weight:900}
 .tab .nd{position:absolute;top:3px;right:calc(50% - 17px);width:5px;height:5px;border-radius:50%;background:var(--accent-fill)}
 
+/* ── v3.7 · 클라우드 동기화 · 식단 자동 계산 ────────────── */
+.sync-chip{display:inline-flex;align-items:center;gap:5px;flex:none;padding:5px 10px;border-radius:999px;
+  background:var(--accent-soft);border:1px solid var(--accent-line);color:var(--accent);
+  font-size:12.5px;font-weight:900;letter-spacing:-.1px}
+.sync-chip:active{transform:scale(.97)}
+.home-hd .hd-top{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.cloud-card{padding:13px 14px 14px;border-radius:18px;background:var(--card-grad);border:1px solid var(--line-2);box-shadow:var(--shadow-sm)}
+.cloud-card .cc-top{display:flex;align-items:center;gap:8px}
+.cloud-card .cc-state{font-size:14px;font-weight:900;letter-spacing:-.3px;color:var(--txt)}
+.cloud-card .cc-mail{font-size:13px;color:var(--muted);font-weight:750;margin-top:4px;word-break:break-all}
+.cloud-card .cc-time{font-size:12.5px;color:var(--dim);font-weight:750;margin-top:3px;line-height:1.5}
+.cloud-card .cc-msg{font-size:12.5px;color:var(--warm);font-weight:800;margin-top:6px;line-height:1.5}
+.cloud-btn{width:100%;margin-top:11px;padding:12px;border-radius:12px;background:var(--cta);color:var(--cta-fg);
+  font-size:14.5px;font-weight:900;letter-spacing:-.2px;display:flex;align-items:center;justify-content:center;gap:7px}
+.cloud-btn:active{transform:scale(.99)}
+.cloud-btn.ghost{background:var(--surface-2);color:var(--txt-2);border:1px solid var(--line-2)}
+.cloud-btn[disabled]{opacity:.55}
+.cloud-acts{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:11px}
+.cloud-acts .cloud-btn{margin-top:0}
+.cloud-dot{width:8px;height:8px;border-radius:50%;background:var(--dim);flex:none}
+.cloud-dot.on{background:var(--accent-fill);box-shadow:0 0 0 3px var(--accent-soft)}
+.cloud-dot.sync{background:var(--warm-fill);animation:cloudPulse 1s ease-in-out infinite}
+@keyframes cloudPulse{0%,100%{opacity:1}50%{opacity:.3}}
+.diet-auto{grid-column:1/-1;display:none;align-items:center;gap:5px;padding:7px 10px;border-radius:10px;
+  background:var(--accent-soft);border:1px solid var(--accent-line);color:var(--accent);
+  font-size:12.5px;font-weight:850;letter-spacing:-.1px;line-height:1.4}
+.diet-auto.on{display:flex}
+
 /* ── sheets ───────────────────────────────────────────── */
 .sheet-root{position:absolute;inset:0;z-index:200;display:none}
 .sheet-root.on{display:block}
@@ -2055,6 +2083,7 @@ function newToday(){
 function blankState(){
   return {
     v: 3,
+    sync: { at: 0, by: '' },
     sessions: [],
     futsal: [],
     active: null,
@@ -2089,6 +2118,170 @@ const DIET_PRESETS = [
   { name:'계란 2개',         kcal:150, protein:12 },
   { name:'초밥 12p',         kcal:650, protein:40 }
 ];
+
+/* ── v3.7 · 음식명 → 대략 칼로리·단백질 사전 ────────────────
+   숫자는 '기본 1회분'의 대략치 (count × unit 또는 g 기준).
+   예: 계란 150kcal/12g = 2개 기준 → '계란 3개'는 1.5배 = 225kcal/18g
+   완벽한 영양 DB가 아니라 손으로 적는 번거로움을 줄이는 추정치입니다. */
+const FOOD_DB = [
+  /* 밥 · 죽 */
+  { label:'흰쌀밥',   keys:['쌀밥','흰밥','공기밥','햇반','밥'], kcal:310, protein:6, g:210, unit:'공기', count:1 },
+  { label:'현미밥',   keys:['현미밥'], kcal:310, protein:6, g:210, unit:'공기', count:1 },
+  { label:'잡곡밥',   keys:['잡곡밥'], kcal:310, protein:7, g:210, unit:'공기', count:1 },
+  { label:'볶음밥',   keys:['볶음밥'], kcal:600, protein:14, g:350, unit:'그릇', count:1 },
+  { label:'비빔밥',   keys:['비빔밥'], kcal:650, protein:20, g:500, unit:'그릇', count:1 },
+  { label:'제육덮밥', keys:['제육덮밥'], kcal:780, protein:32, g:600, unit:'그릇', count:1 },
+  { label:'카레라이스', keys:['카레라이스','카레밥','카레'], kcal:700, protein:18, g:500, unit:'그릇', count:1 },
+  { label:'오므라이스', keys:['오므라이스'], kcal:800, protein:22, g:550, unit:'그릇', count:1 },
+  { label:'김밥',     keys:['김밥'], kcal:480, protein:14, g:300, unit:'줄', count:1 },
+  { label:'삼각김밥', keys:['삼각김밥'], kcal:200, protein:5, g:110, unit:'개', count:1 },
+  { label:'주먹밥',   keys:['주먹밥'], kcal:220, protein:6, g:120, unit:'개', count:1 },
+  { label:'죽',       keys:['전복죽','야채죽','죽'], kcal:300, protein:8, g:400, unit:'그릇', count:1 },
+  /* 면 · 분식 */
+  { label:'라면',     keys:['라면'], kcal:500, protein:10, g:550, unit:'봉지', count:1 },
+  { label:'컵라면',   keys:['컵라면'], kcal:400, protein:8, g:110, unit:'개', count:1 },
+  { label:'우동',     keys:['우동'], kcal:450, protein:12, g:600, unit:'그릇', count:1 },
+  { label:'짜장면',   keys:['짜장면','자장면'], kcal:700, protein:20, g:650, unit:'그릇', count:1 },
+  { label:'짬뽕',     keys:['짬뽕'], kcal:700, protein:28, g:700, unit:'그릇', count:1 },
+  { label:'칼국수',   keys:['칼국수'], kcal:600, protein:18, g:650, unit:'그릇', count:1 },
+  { label:'수제비',   keys:['수제비'], kcal:550, protein:15, g:600, unit:'그릇', count:1 },
+  { label:'파스타',   keys:['파스타','스파게티'], kcal:650, protein:22, g:400, unit:'인분', count:1 },
+  { label:'쫄면',     keys:['쫄면'], kcal:550, protein:15, g:500, unit:'그릇', count:1 },
+  { label:'냉면',     keys:['냉면','막국수'], kcal:550, protein:18, g:600, unit:'그릇', count:1 },
+  { label:'떡볶이',   keys:['떡볶이'], kcal:500, protein:12, g:300, unit:'인분', count:1 },
+  { label:'순대',     keys:['순대'], kcal:400, protein:20, g:200, unit:'인분', count:1 },
+  { label:'어묵',     keys:['어묵','오뎅'], kcal:60, protein:5, g:40, unit:'개', count:1 },
+  { label:'튀김',     keys:['튀김'], kcal:300, protein:6, g:150, unit:'인분', count:1 },
+  { label:'만두',     keys:['만두'], kcal:480, protein:20, g:200, unit:'인분', count:1 },
+  /* 국 · 찌개 · 고기 */
+  { label:'돼지국밥', keys:['돼지국밥','국밥'], kcal:750, protein:35, g:700, unit:'그릇', count:1 },
+  { label:'설렁탕',   keys:['설렁탕'], kcal:600, protein:38, g:700, unit:'그릇', count:1 },
+  { label:'곰탕',     keys:['곰탕'], kcal:550, protein:35, g:700, unit:'그릇', count:1 },
+  { label:'순대국',   keys:['순대국','순댓국'], kcal:700, protein:35, g:700, unit:'그릇', count:1 },
+  { label:'감자탕',   keys:['감자탕'], kcal:800, protein:45, g:700, unit:'그릇', count:1 },
+  { label:'해장국',   keys:['해장국'], kcal:650, protein:30, g:700, unit:'그릇', count:1 },
+  { label:'부대찌개', keys:['부대찌개'], kcal:550, protein:25, g:500, unit:'인분', count:1 },
+  { label:'김치찌개', keys:['김치찌개'], kcal:350, protein:22, g:400, unit:'인분', count:1 },
+  { label:'된장찌개', keys:['된장찌개'], kcal:300, protein:20, g:400, unit:'인분', count:1 },
+  { label:'순두부찌개', keys:['순두부찌개','순두부'], kcal:350, protein:22, g:450, unit:'인분', count:1 },
+  { label:'청국장',   keys:['청국장'], kcal:350, protein:22, g:450, unit:'인분', count:1 },
+  { label:'제육볶음', keys:['제육볶음','제육'], kcal:600, protein:35, g:300, unit:'인분', count:1 },
+  { label:'불고기',   keys:['불고기'], kcal:550, protein:35, g:300, unit:'인분', count:1 },
+  { label:'삼겹살',   keys:['삼겹살','삼겹'], kcal:600, protein:34, g:200, unit:'인분', count:1 },
+  { label:'목살',     keys:['목살'], kcal:560, protein:38, g:200, unit:'인분', count:1 },
+  { label:'갈비',     keys:['갈비'], kcal:700, protein:40, g:250, unit:'인분', count:1 },
+  { label:'닭갈비',   keys:['닭갈비'], kcal:550, protein:35, g:350, unit:'인분', count:1 },
+  { label:'찜닭',     keys:['찜닭'], kcal:650, protein:40, g:400, unit:'인분', count:1 },
+  { label:'치킨',     keys:['치킨','후라이드','양념치킨'], kcal:700, protein:45, g:300, unit:'인분', count:1 },
+  { label:'닭가슴살', keys:['닭가슴살','닭안심'], kcal:130, protein:25, g:100, unit:'팩', count:1 },
+  { label:'닭다리',   keys:['닭다리'], kcal:180, protein:22, g:100, unit:'개', count:1 },
+  { label:'계란',     keys:['계란','달걀','계란후라이'], kcal:150, protein:12, g:100, unit:'개', count:2 },
+  { label:'계란흰자', keys:['계란흰자','흰자'], kcal:20, protein:5, g:30, unit:'개', count:1 },
+  { label:'두부',     keys:['두부'], kcal:240, protein:24, g:300, unit:'모', count:1 },
+  { label:'소고기',   keys:['소고기','등심','안심','차돌박이'], kcal:300, protein:26, g:100, unit:'인분', count:1 },
+  { label:'돼지고기', keys:['돼지고기','앞다리','뒷다리'], kcal:300, protein:27, g:100, unit:'인분', count:1 },
+  { label:'스테이크', keys:['스테이크'], kcal:500, protein:45, g:200, unit:'인분', count:1 },
+  { label:'연어',     keys:['연어','사시미','회'], kcal:250, protein:25, g:150, unit:'인분', count:1 },
+  { label:'고등어',   keys:['고등어'], kcal:300, protein:25, g:150, unit:'인분', count:1 },
+  { label:'김치',     keys:['김치'], kcal:15, protein:1, g:50, unit:'접시', count:1 },
+  /* 외식 · 패스트푸드 */
+  { label:'돈까스',   keys:['돈까스','돈가스'], kcal:900, protein:35, g:250, unit:'인분', count:1 },
+  { label:'탕수육',   keys:['탕수육'], kcal:700, protein:30, g:200, unit:'인분', count:1 },
+  { label:'햄버거',   keys:['햄버거'], kcal:550, protein:25, g:220, unit:'개', count:1 },
+  { label:'치즈버거', keys:['치즈버거'], kcal:600, protein:28, g:230, unit:'개', count:1 },
+  { label:'불고기버거', keys:['불고기버거'], kcal:450, protein:20, g:200, unit:'개', count:1 },
+  { label:'새우버거', keys:['새우버거'], kcal:400, protein:16, g:180, unit:'개', count:1 },
+  { label:'피자',     keys:['피자'], kcal:300, protein:13, g:120, unit:'조각', count:1 },
+  { label:'감자튀김', keys:['감자튀김','후렌치'], kcal:400, protein:5, g:120, unit:'봉', count:1 },
+  { label:'핫도그',   keys:['핫도그'], kcal:350, protein:12, g:120, unit:'개', count:1 },
+  { label:'샌드위치', keys:['샌드위치'], kcal:400, protein:20, g:200, unit:'개', count:1 },
+  { label:'서브웨이', keys:['서브웨이','샌드위치세트'], kcal:500, protein:30, g:300, unit:'개', count:1 },
+  { label:'초밥',     keys:['초밥','스시'], kcal:55, protein:3.3, g:30, unit:'피스', count:1 },
+  { label:'회덮밥',   keys:['회덮밥'], kcal:700, protein:35, g:600, unit:'그릇', count:1 },
+  { label:'포케',     keys:['포케','poke'], kcal:600, protein:35, g:450, unit:'그릇', count:1 },
+  { label:'샐러드',   keys:['샐러드'], kcal:250, protein:15, g:250, unit:'인분', count:1 },
+  { label:'닭가슴살샐러드', keys:['닭가슴살샐러드'], kcal:350, protein:30, g:300, unit:'그릇', count:1 },
+  /* 과일 · 채소 · 유제품 */
+  { label:'바나나',   keys:['바나나'], kcal:100, protein:1, g:120, unit:'개', count:1 },
+  { label:'사과',     keys:['사과'], kcal:95, protein:1, g:200, unit:'개', count:1 },
+  { label:'귤',       keys:['귤','감귤'], kcal:40, protein:1, g:80, unit:'개', count:1 },
+  { label:'포도',     keys:['포도'], kcal:60, protein:0.6, g:100, unit:'인분', count:1 },
+  { label:'고구마',   keys:['고구마'], kcal:150, protein:2.5, g:150, unit:'개', count:1 },
+  { label:'감자',     keys:['감자'], kcal:130, protein:3, g:150, unit:'개', count:1 },
+  { label:'아보카도', keys:['아보카도'], kcal:160, protein:2, g:100, unit:'개', count:1 },
+  { label:'방울토마토', keys:['방울토마토','토마토'], kcal:30, protein:1, g:100, unit:'접시', count:1 },
+  { label:'그릭요거트', keys:['그릭요거트'], kcal:100, protein:10, g:100, unit:'개', count:1 },
+  { label:'요거트',   keys:['요거트','요구르트'], kcal:110, protein:6, g:150, unit:'개', count:1 },
+  { label:'우유',     keys:['우유'], kcal:130, protein:7, g:200, unit:'잔', count:1 },
+  { label:'두유',     keys:['두유'], kcal:190, protein:8, g:190, unit:'팩', count:1 },
+  /* 보충제 · 간식 */
+  { label:'단백질쉐이크', keys:['단백질쉐이크','프로틴','웨이','쉐이크'], kcal:220, protein:40, g:40, unit:'스쿱', count:1 },
+  { label:'단백질바', keys:['단백질바'], kcal:200, protein:20, g:60, unit:'개', count:1 },
+  { label:'그래놀라바', keys:['그래놀라바','그래놀라'], kcal:180, protein:5, g:40, unit:'개', count:1 },
+  { label:'젤리',     keys:['젤리'], kcal:200, protein:2, g:60, unit:'봉지', count:1 },
+  { label:'초콜릿',   keys:['초콜릿','초코'], kcal:250, protein:3, g:50, unit:'개', count:1 },
+  { label:'과자',     keys:['과자','스낵'], kcal:300, protein:4, g:60, unit:'봉지', count:1 },
+  { label:'아이스크림', keys:['아이스크림','빙수'], kcal:250, protein:4, g:100, unit:'개', count:1 },
+  { label:'식빵',     keys:['식빵','빵'], kcal:70, protein:2.5, g:35, unit:'장', count:1 },
+  { label:'크루아상', keys:['크루아상','크로아상'], kcal:250, protein:5, g:60, unit:'개', count:1 },
+  { label:'도넛',     keys:['도넛'], kcal:300, protein:4, g:70, unit:'개', count:1 },
+  { label:'케이크',   keys:['케이크'], kcal:350, protein:5, g:100, unit:'조각', count:1 },
+  /* 음료 */
+  { label:'커피',     keys:['아메리카노','커피'], kcal:10, protein:1, g:200, unit:'잔', count:1 },
+  { label:'카페라떼', keys:['카페라떼','라떼'], kcal:180, protein:9, g:350, unit:'잔', count:1 },
+  { label:'카푸치노', keys:['카푸치노'], kcal:120, protein:6, g:300, unit:'잔', count:1 },
+  { label:'커피믹스', keys:['커피믹스','믹스커피'], kcal:50, protein:1, g:12, unit:'개', count:1 },
+  { label:'콜라',     keys:['콜라'], kcal:200, protein:0, g:250, unit:'캔', count:1 },
+  { label:'제로콜라', keys:['제로콜라','코카콜라제로'], kcal:0, protein:0, g:250, unit:'캔', count:1 },
+  { label:'사이다',   keys:['사이다','스프라이트'], kcal:200, protein:0, g:250, unit:'캔', count:1 },
+  { label:'맥주',     keys:['맥주'], kcal:150, protein:1.5, g:500, unit:'캔', count:1 },
+  { label:'논알콜맥주', keys:['논알콜맥주','논알콜','무알콜'], kcal:90, protein:1, g:500, unit:'캔', count:1 },
+  { label:'소주',     keys:['소주'], kcal:400, protein:0, g:360, unit:'병', count:1 },
+  { label:'주스',     keys:['오렌지주스','주스'], kcal:150, protein:2, g:200, unit:'잔', count:1 },
+  { label:'이온음료', keys:['이온음료','스포츠음료','게토레이','포카리스웨트'], kcal:100, protein:0, g:500, unit:'병', count:1 }
+];
+
+/* 음식명 → {kcal, protein, label} 추정 · 매칭 실패 시 null */
+function foodGuess(name){
+  var raw = String(name || '').trim();
+  if (!raw) return null;
+  var parts = raw.split(/[+,·\/]|그리고/).map(function(s){ return s.trim(); }).filter(function(s){ return !!s; });
+  if (!parts.length) return null;
+  var totK = 0, totP = 0, hit = 0, labels = [];
+  parts.forEach(function(part){
+    var pn = part.toLowerCase().replace(/\s+/g, '');
+    if (!pn) return;
+    var best = null, bestLen = 0;
+    for (var i=0;i<FOOD_DB.length;i++){
+      var keys = FOOD_DB[i].keys;
+      for (var k=0;k<keys.length;k++){
+        if (pn.indexOf(keys[k]) >= 0 && keys[k].length > bestLen) { best = FOOD_DB[i]; bestLen = keys[k].length; }
+      }
+    }
+    if (!best) return;
+    var mult = foodMult(part, best);
+    totK += best.kcal * mult;
+    totP += best.protein * mult;
+    hit++;
+    labels.push(best.label + (Math.round(mult * 100) / 100 !== 1 ? ' ×' + (Math.round(mult * 100) / 100) : ''));
+  });
+  if (!hit || !(totK > 0 || totP > 0)) return null;
+  return { kcal: Math.round(totK), protein: Math.round(totP), label: labels.join(' + ') };
+}
+/* '2개·1.5배·200g·반' 같은 수량 표현을 배수로 */
+function foodMult(part, f){
+  var s = ' ' + String(part || '').toLowerCase() + ' ';
+  var m = s.match(/(\d+(?:\.\d+)?)\s*(?:kg|킬로)/);
+  if (m && f.g) return (+m[1] * 1000) / (+f.g || 1);
+  m = s.match(/(\d+(?:\.\d+)?)\s*(?:g|그램|gram)/);
+  if (m && f.g) return (+m[1]) / (+f.g || 1);
+  m = s.match(/(\d+(?:\.\d+)?)\s*(?:배|x|×|\*)/);
+  if (m) return +m[1];
+  m = s.match(/(\d+(?:\.\d+)?)\s*(?:개|알|공기|팩|그릇|인분|조각|장|잔|병|캔|봉지|봉|컵|스쿱|줄|피스|미|마리|접시|모|송이|p(?![a-z]))/);
+  if (m) return (+m[1]) / (+f.count || 1);
+  if (/반\s*(?:개|공기|그릇|인분|팩|봉|모|장)?/.test(s) && /반/.test(s)) return 0.5;
+  return 1;
+}
 function dietGoal(){
   var g = S.dietGoal || {};
   return { kcal: +g.kcal > 0 ? +g.kcal : 2000, protein: +g.protein > 0 ? +g.protein : 135, weight: +g.weight > 0 ? +g.weight : 66.5 };
@@ -2231,8 +2424,14 @@ function delFutPlan(id){
 }
 
 let S = blankState();
+var bootReady = false;   // 첫 로드 뒤부터는 기록 변경으로 본다
 
 function save(){
+  if (bootReady && !cloud.applying) S.sync = { at: Date.now(), by: cloudClientId() };
+  try { localStorage.setItem(LS_KEY, JSON.stringify(S)); } catch(e){}
+  cloudAfterSave();
+}
+function saveLocal(){
   try { localStorage.setItem(LS_KEY, JSON.stringify(S)); } catch(e){}
 }
 
@@ -2323,6 +2522,10 @@ function normalize(st){
   st.dietGoal.protein = +st.dietGoal.protein > 0 ? +st.dietGoal.protein : 135;
   st.dietGoal.weight = +st.dietGoal.weight > 0 ? +st.dietGoal.weight : 66.5;
   dietSeedOnce(st);
+  /* v3.7 동기화 리비전 (이 기기 기록이 마지막으로 바뀐 시각) */
+  st.sync = st.sync && typeof st.sync === 'object'
+    ? { at: +st.sync.at || 0, by: String(st.sync.by || '') }
+    : { at: 0, by: '' };
   st.v = 3;
   return st;
 }
@@ -3271,7 +3474,8 @@ function todayDoneCardHTML(){
 }
 /* ── v3.6 · 오늘 식단 카드 · 식단 기록 시트 ─────────────── */
 var dietMeal = 'snack';
-var dietDraft = { name:'', kcal:'', protein:'' };
+var dietDraft = { name:'', kcal:'', protein:'', manKcal:false, manProt:false, autoOn:false };
+function dietDraftBlank(){ return { name:'', kcal:'', protein:'', manKcal:false, manProt:false, autoOn:false }; }
 function dietMealNow(){
   var hh = new Date().getHours();
   if (hh < 10) return 'breakfast';
@@ -3310,6 +3514,28 @@ function dietDraftSync(){
   if (k) dietDraft.kcal = k.value;
   if (p) dietDraft.protein = p.value;
 }
+/* 음식명을 보고 칼로리·단백질을 채운다 (직접 고친 칸은 건드리지 않음) */
+function dietAutoFill(){
+  var n = document.getElementById('dName');
+  if (!n) return;
+  dietDraft.name = n.value;
+  var k = document.getElementById('dKcal'), p = document.getElementById('dProt');
+  if (k && !String(k.value || '').replace(/\s/g, '')) dietDraft.manKcal = false;
+  if (p && !String(p.value || '').replace(/\s/g, '')) dietDraft.manProt = false;
+  if (dietDraft.manKcal && dietDraft.manProt) { dietDraft.autoOn = false; paintDietAuto(); return; }
+  var g = String(n.value || '').trim() ? foodGuess(n.value) : null;
+  if (!g) { dietDraft.autoOn = false; paintDietAuto(); return; }
+  if (k && !dietDraft.manKcal) { k.value = String(g.kcal); dietDraft.kcal = k.value; }
+  if (p && !dietDraft.manProt) { p.value = String(g.protein); dietDraft.protein = p.value; }
+  dietDraft.autoOn = true;
+  paintDietAuto();
+}
+function paintDietAuto(){
+  var a = document.getElementById('dAuto');
+  if (!a) return;
+  a.classList.toggle('on', !!dietDraft.autoOn);
+  a.textContent = '⚡ 대략치 자동 입력됨 (직접 수정 가능)';
+}
 function dietSheetHTML(date){
   date = date || todayISO();
   var g = dietGoal(), sum = dietSum(date);
@@ -3326,9 +3552,10 @@ function dietSheetHTML(date){
       return '<button class="' + (dietMeal === m.id ? 'on' : '') + '" data-act="diet-meal" data-v="' + m.id + '">' + m.name + '</button>';
     }).join('') + '</div></div>';
   h += '<div class="diet-form">' +
-    '<input type="text" id="dName" data-dd="name" placeholder="음식명" autocomplete="off" value="' + esc(dietDraft.name) + '">' +
+    '<input type="text" id="dName" data-dd="name" placeholder="음식명 · 예: 국밥, 계란 3개" autocomplete="off" value="' + esc(dietDraft.name) + '">' +
     '<input type="text" id="dKcal" data-dd="kcal" inputmode="numeric" placeholder="kcal" autocomplete="off" value="' + esc(dietDraft.kcal) + '">' +
     '<input type="text" id="dProt" data-dd="protein" inputmode="numeric" placeholder="단백질" autocomplete="off" value="' + esc(dietDraft.protein) + '">' +
+    '<div class="diet-auto' + (dietDraft.autoOn ? ' on' : '') + '" id="dAuto">⚡ 대략치 자동 입력됨 (직접 수정 가능)</div>' +
     '<button class="diet-add-btn" data-act="diet-add">＋ ' + mealName(dietMeal) + '에 추가</button>' +
   '</div>';
   h += '<div class="det-sec"><h4>자주 먹는 음식</h4><div class="preset-grid">' +
@@ -3378,7 +3605,7 @@ function addDietFromForm(){
   if (!name) { toast('음식명을 적어 주세요'); if (n) n.focus(); return; }
   if (!kcal && !prot) { toast('칼로리나 단백질을 넣어 주세요'); if (k) k.focus(); return; }
   addDietLog(dietMeal, name, kcal, prot);
-  dietDraft = { name:'', kcal:'', protein:'' };
+  dietDraft = dietDraftBlank();
   save(); buzz(20); openDietSheet(); renderKeep();
   toast(mealName(dietMeal) + '에 ' + name + ' 기록 · ' + fmtNum(kcal) + 'kcal');
 }
@@ -3622,7 +3849,7 @@ function todayHomeHTML(){
   var h = '';
   if (S.active) h += liveBannerHTML();
   h += '<div class="home-hd rise">' +
-    '<div class="d">' + fmtDateLong(todayISO()) + '</div>' +
+    '<div class="hd-top"><div class="d">' + fmtDateLong(todayISO()) + '</div>' + cloudChipHTML() + '</div>' +
     '<h1>오늘은 <em>' + esc(adv.recName) + '</em> 어때요?</h1>' +
     '<div class="weekbar">' +
       '<div class="wk k1"><span>이번 주</span><b>' + w + '<small>회</small></b></div>' +
@@ -3641,7 +3868,7 @@ function todayHomeHTML(){
         (last.kind === 'futsal' ? (last.minutes || 90) + '분' : fmtNum(sessionVolume(last)) + 'kg') + '</span>'
       : '<span>아직 기록이 없어요 · 첫 운동을 시작해 보세요</span>') +
     '<span class="go">기록</span></button>';
-  h += '<div class="note" style="text-align:center;margin-top:24px;opacity:.75">핏로그 v3.6 · 아이폰 홈 화면에 추가해 쓰세요</div>';
+  h += '<div class="note" style="text-align:center;margin-top:24px;opacity:.75">핏로그 v3.7 · 아이폰 홈 화면에 추가해 쓰세요</div>';
   return h;
 }
 
@@ -4434,8 +4661,9 @@ function sheetHead(title, sub){
 function openSettings(){
   var th = (S.prefs.theme || 'auto');
   var g = dietGoal();
-  var h = sheetHead('설정', '화면 밝기 · 휴식 기본값 · 식단 목표 · 데이터');
+  var h = sheetHead('설정', '클라우드 동기화 · 화면 밝기 · 식단 목표 · 데이터');
   h += '<div class="sheet-body" style="flex:1;min-height:0">';
+  h += cloudCardHTML();
   h += '<div class="det-sec"><h4>화면 밝기</h4><div class="seg" style="grid-template-columns:repeat(3,1fr)">' +
     [['auto','시스템 자동'],['light','라이트'],['dark','다크']].map(function(x){
       return '<button class="' + (th === x[0] ? 'on' : '') + '" data-act="theme" data-v="' + x[0] + '">' + x[1] + '</button>';
@@ -4460,7 +4688,7 @@ function openSettings(){
     '<button class="tool wide" data-act="reset" style="color:var(--fail)">모든 기록 초기화</button>' +
   '</div>' +
     '<div class="note" style="margin-top:8px">내보낸 파일은 다른 기기에서 그대로 불러올 수 있어요. <b>모든 기록 초기화</b>는 되돌릴 수 없습니다.</div></div>';
-  h += '<div class="det-sec"><h4>정보</h4><div class="note">핏로그 v3.6 · 종목 ' + EX.length + '개 · 식단 ' + (S.dietLogs || []).length + '건 · 기록은 이 기기(localStorage)에만 저장 · 서버 전송 없음</div></div>';
+  h += '<div class="det-sec"><h4>정보</h4><div class="note">핏로그 v3.7 · 종목 ' + EX.length + '개 · 식단 ' + (S.dietLogs || []).length + '건 · 기록은 이 기기(localStorage)에만 저장 · 서버 전송 없음</div></div>';
   h += '</div>';
   openSheet(h);
 }
@@ -4951,6 +5179,361 @@ function importJSON(file){
 /* ============================================================
    이벤트
    ============================================================ */
+/* ============================================================
+   v3.7 · 클라우드 동기화 (Firebase Auth + Firestore)
+   ─ 로그인 전에는 지금처럼 localStorage만 쓰고 앱은 그대로 돈다.
+   ─ 로그인하면 users/{uid}/app/state 한 문서에 통째로 백업.
+     · 저장할 때마다 1.2초 모아 자동 업로드 (set merge)
+     · 다른 기기 변경은 onSnapshot으로 받아 즉시 반영
+     · 처음 로그인 때 양쪽을 합치고, 같은 항목은 최신 updatedAt 우선
+   ============================================================ */
+const FB_CFG = {
+  apiKey: 'AIzaSyCzPzG3UVqyFgHyTXKSFDOQc-UQeJVs_5o',
+  authDomain: 'fitlog-sante.firebaseapp.com',
+  projectId: 'fitlog-sante',
+  storageBucket: 'fitlog-sante.firebasestorage.app',
+  messagingSenderId: '461693892009',
+  appId: '1:461693892009:web:8857a21d817e38bd96c0b8'
+};
+const FB_SDK_BASE = 'https://www.gstatic.com/firebasejs/10.12.5/';
+var cloud = {
+  ready:false, loading:null, auth:null, db:null, user:null, unsub:null,
+  lastAt:0, hash:'', timer:null, applying:false, busy:false, queued:false,
+  err:'', note:'', cid:'', redirecting:false
+};
+
+function cloudClientId(){
+  if (cloud.cid) return cloud.cid;
+  var k = 'liftlog.sante.client.v1', v = '';
+  try { v = localStorage.getItem(k) || ''; } catch(e){}
+  if (!v) {
+    v = 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    try { localStorage.setItem(k, v); } catch(e){}
+  }
+  cloud.cid = v;
+  return v;
+}
+function cloudScript(src){
+  return new Promise(function(res, rej){
+    var s = document.createElement('script');
+    s.src = src; s.async = true;
+    s.onload = function(){ res(); };
+    s.onerror = function(){ rej(new Error('load: ' + src)); };
+    document.head.appendChild(s);
+  });
+}
+function cloudLoad(){
+  if (cloud.ready) return Promise.resolve();
+  if (cloud.loading) return cloud.loading;
+  cloud.loading = cloudScript(FB_SDK_BASE + 'firebase-app-compat.js')
+    .then(function(){ return cloudScript(FB_SDK_BASE + 'firebase-auth-compat.js'); })
+    .then(function(){ return cloudScript(FB_SDK_BASE + 'firebase-firestore-compat.js'); })
+    .then(function(){
+      if (!window.firebase) throw new Error('firebase-sdk');
+      if (!firebase.apps.length) firebase.initializeApp(FB_CFG);
+      cloud.auth = firebase.auth();
+      cloud.db = firebase.firestore();
+      cloud.ready = true;
+      try { cloud.auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL); } catch(e){}
+      cloud.auth.onAuthStateChanged(cloudOnAuth);
+      return cloud.auth.getRedirectResult().then(function(r){
+        if (r && r.user) cloud.note = '로그인해서 동기화를 켰어요';
+      }).catch(function(){});
+    })
+    .catch(function(e){
+      cloud.loading = null;
+      cloud.err = (e && e.message === 'firebase-sdk') ? 'firebase-sdk' : 'sdk-load';
+      cloudRender();
+      throw e;
+    });
+  return cloud.loading;
+}
+function cloudBoot(){
+  setTimeout(function(){ cloudLoad().catch(function(){}); }, 600);
+}
+function cloudDocRef(){
+  if (!cloud.user || !cloud.db) return null;
+  return cloud.db.collection('users').doc(cloud.user.uid).collection('app').doc('state');
+}
+function cloudOnAuth(user){
+  cloud.user = user || null;
+  cloud.err = '';
+  if (!user) { cloudDetach(); cloud.lastAt = 0; cloudRender(); render(); return; }
+  cloudListen();
+  cloudPull();
+  cloudRender();
+}
+function cloudDetach(){
+  if (cloud.unsub) { try { cloud.unsub(); } catch(e){} cloud.unsub = null; }
+}
+function cloudListen(){
+  cloudDetach();
+  var ref = cloudDocRef();
+  if (!ref) return;
+  cloud.unsub = ref.onSnapshot(function(snap){
+    if (!snap.exists) return;
+    if (snap.metadata && snap.metadata.hasPendingWrites) return;   // 내가 방금 올린 것
+    var d = snap.data() || {};
+    var at = +d.updatedAt || 0;
+    if (at && at > (+S.sync.at || 0)) cloudApply(d, at);
+    else if (at) { cloud.lastAt = at; cloudRender(); }
+  }, function(e){
+    cloud.err = (e && e.code) || 'listen';
+    cloudRender();
+  });
+}
+/* 클라우드 → 이 기기 (최신) */
+function cloudApply(d, at){
+  if (!d || !d.data) return;
+  cloud.applying = true;
+  try {
+    var inc = normalize(d.data);
+    var merged = cloudMerge(inc, S, true);
+    merged.sync = { at: at, by: String(d.by || '') };
+    S = merged;
+    var clean = cloudClean(S);
+    cloud.hash = JSON.stringify(clean) + '|' + at;
+    cloud.lastAt = at;
+    cloud.err = '';
+    cloud.note = '클라우드에서 받아왔어요';
+    try { localStorage.setItem(LS_KEY, JSON.stringify(S)); } catch(e){}
+    render();
+    toast('☁️ 클라우드 기록을 받아왔어요');
+  } finally {
+    cloud.applying = false;
+  }
+  cloudRender();
+}
+/* 이 기기 → 클라우드 */
+function cloudPull(){
+  var ref = cloudDocRef();
+  if (!ref) return Promise.resolve();
+  var localAt = +S.sync.at || 0;
+  return ref.get().then(function(snap){
+    if (!snap.exists) return cloudPush(true);
+    var d = snap.data() || {};
+    var at = +d.updatedAt || 0;
+    if (at && at > localAt) {
+      cloudApply(d, at);
+      return cloudPush(true);   // 합친 결과를 한 번 더 올려 양쪽을 맞춘다
+    }
+    if (d.data) {
+      var merged = cloudMerge(S, d.data, false);   // 이 기기가 최신 기준
+      merged.sync = { at: Math.max(localAt, Date.now()), by: cloudClientId() };
+      S = merged;
+      cloud.applying = true;
+      try { try { localStorage.setItem(LS_KEY, JSON.stringify(S)); } catch(e){} render(); }
+      finally { cloud.applying = false; }
+    }
+    return cloudPush(true);
+  }).catch(function(e){
+    cloud.err = (e && e.code) || 'pull';
+    cloud.note = '';
+    cloudRender();
+  });
+}
+function cloudPush(force){
+  var ref = cloudDocRef();
+  if (!ref || !cloud.user) return Promise.resolve();
+  if (cloud.busy) { cloud.queued = true; return Promise.resolve(); }
+  var data = cloudClean(S);
+  var at = (+S.sync && +S.sync.at) || Date.now();
+  var payload = {
+    v: 1, app: 'fitlog', updatedAt: at,
+    by: (S.sync && S.sync.by) || cloudClientId(),
+    savedAt: Date.now(), data: data
+  };
+  var hash = JSON.stringify(data) + '|' + at;
+  if (!force && hash === cloud.hash) return Promise.resolve();
+  cloud.busy = true;
+  cloud.note = '동기화 중…';
+  cloudRender();
+  return ref.set(payload, { merge: true }).then(function(){
+    cloud.hash = hash;
+    cloud.lastAt = at;
+    cloud.err = '';
+    cloud.note = '';
+  }).catch(function(e){
+    cloud.err = (e && e.code) || 'push';
+    cloud.note = '';
+  }).then(function(){
+    cloud.busy = false;
+    cloudRender();
+    if (cloud.queued) { cloud.queued = false; cloudPush(false); }
+  });
+}
+function cloudAfterSave(){
+  if (!cloud.user || cloud.applying || !cloud.ready) return;
+  clearTimeout(cloud.timer);
+  cloud.timer = setTimeout(function(){ cloud.timer = null; cloudPush(false); }, 1200);
+}
+function cloudClean(st){
+  var out = {}, s = st || {};
+  Object.keys(s).forEach(function(k){ if (k !== 'sync') out[k] = s[k]; });
+  return JSON.parse(JSON.stringify(out));
+}
+/* 두 상태 합치기 · base를 최신 기준으로 삼고 목록은 id로 합집합 */
+function cloudMerge(base, other, keepOtherActive){
+  var out = JSON.parse(JSON.stringify(base || {}));
+  var o = other || {};
+  out.sessions = cloudUnion(out.sessions, o.sessions, bySort);
+  out.futsal = cloudUnion(out.futsal, o.futsal, futSort);
+  out.dietLogs = cloudUnion(out.dietLogs, o.dietLogs, function(a, b){
+    return String(a.date || '') < String(b.date || '') ? -1 : (String(a.date || '') > String(b.date || '') ? 1 : 0);
+  });
+  out.creatine = cloudUniq((out.creatine || []).concat(o.creatine || [])).sort();
+  out.weights = cloudWeights(out.weights, o.weights);
+  out.setup = Object.assign({}, o.setup || {}, out.setup || {});
+  out.active = keepOtherActive ? (o.active || out.active) : (out.active || o.active);
+  return out;
+}
+function cloudUnion(a, b, cmp){
+  var seen = {}, out = [];
+  (a || []).concat(b || []).forEach(function(it){
+    if (!it || typeof it !== 'object') return;
+    var id = it.id || ('h' + JSON.stringify(it).slice(0, 40));
+    if (seen[id]) return;
+    seen[id] = 1;
+    out.push(it);
+  });
+  out.sort(cmp || function(x, y){ return String(x.id) < String(y.id) ? -1 : 1; });
+  return out;
+}
+function cloudUniq(list){
+  var seen = {}, out = [];
+  (list || []).forEach(function(v){ if (seen[v]) return; seen[v] = 1; out.push(v); });
+  return out;
+}
+function cloudWeights(a, b){
+  var map = {};
+  (b || []).forEach(function(w){ if (w && w.date) map[w.date] = w; });
+  (a || []).forEach(function(w){ if (w && w.date) map[w.date] = w; });
+  return Object.keys(map).sort().map(function(k){ return map[k]; });
+}
+function cloudErrText(code){
+  if (!code) return '';
+  if (code === 'auth/unauthorized-domain') return '이 주소가 Firebase 승인 도메인에 없어요';
+  if (code === 'auth/popup-closed-by-user') return '로그인 창을 닫았어요. 다시 시도해 주세요.';
+  if (code === 'auth/cancelled-popup-request') return '로그인 창이 취소됐어요. 다시 시도해 주세요.';
+  if (code === 'auth/network-request-failed') return '네트워크 연결을 확인해 주세요.';
+  if (code === 'auth/operation-not-allowed') return 'Firebase에서 Google 로그인이 꺼져 있어요.';
+  if (code === 'permission-denied') return '보안 규칙에 막혔어요 · ink9636@gmail.com 계정으로 로그인했는지 확인해 주세요.';
+  if (code === 'unavailable' || code === 'failed-precondition') return 'Firestore에 연결하지 못했어요. 잠시 뒤 다시 시도해 주세요.';
+  if (code === 'sdk-load') return '동기화 모듈을 불러오지 못했어요. 네트워크를 확인해 주세요.';
+  if (code === 'firebase-sdk') return '동기화 모듈을 초기화하지 못했어요.';
+  return '동기화 오류 · ' + code;
+}
+function cloudSignIn(){
+  cloud.err = '';
+  cloud.note = cloud.ready ? '로그인 창을 여는 중…' : '연결 중…';
+  cloudRender();
+  cloudLoad().then(function(){
+    var provider = new firebase.auth.GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: 'select_account' });
+    return cloud.auth.signInWithPopup(provider);
+  }).then(function(){
+    cloud.note = '';
+    cloudRender();
+    if (sheetOpen) openSettings();
+    render();
+    toast('☁️ Google 로그인 완료 · 자동 동기화를 켰어요');
+  }).catch(function(e){
+    var code = (e && e.code) || '';
+    cloud.note = '';
+    if (code === 'auth/popup-blocked' || code === 'auth/operation-not-supported-in-this-environment' || code === 'auth/web-storage-unsupported') {
+      /* iOS Safari·홈 화면 앱: 팝업이 막히면 리다이렉트로 */
+      try {
+        cloud.redirecting = true;
+        cloud.note = 'Google 로그인 화면으로 이동합니다…';
+        cloudRender();
+        cloud.auth.signInWithRedirect(new firebase.auth.GoogleAuthProvider());
+        return;
+      } catch(e2) { cloud.redirecting = false; code = (e2 && e2.code) || code; }
+    }
+    cloud.err = cloudErrText(code);
+    cloudRender();
+  });
+}
+function cloudSyncNow(){
+  if (!cloud.ready) {
+    cloud.note = '연결 중…'; cloudRender();
+    cloudLoad().then(function(){ if (cloud.user) cloudPull(); }).catch(function(){});
+    return;
+  }
+  if (!cloud.user) { cloudSignIn(); return; }
+  cloud.err = '';
+  cloud.note = '동기화 중…';
+  cloudRender();
+  cloudPull().then(function(){
+    toast('☁️ 동기화 완료');
+  });
+}
+function cloudSignOut(){
+  if (!cloud.auth || !cloud.user) return;
+  if (!confirm('클라우드 동기화를 끌까요?\n이 기기의 기록은 그대로 남고, 다시 로그인하면 이어집니다.')) return;
+  cloudDetach();
+  clearTimeout(cloud.timer);
+  cloud.timer = null;
+  cloud.auth.signOut().then(function(){
+    cloud.note = '';
+    cloud.err = '';
+    toast('로그아웃했어요 · 이 기기 기록은 그대로예요');
+    if (sheetOpen) openSettings();
+    render();
+  }).catch(function(e){
+    cloud.err = (e && e.code) || 'signout';
+    cloudRender();
+    toast('로그아웃하지 못했어요');
+  });
+}
+function cloudLastText(){
+  var t = cloud.lastAt || 0;
+  if (!t) return '아직 없음';
+  var d = new Date(t), now = new Date();
+  var same = d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth() && d.getDate() === now.getDate();
+  return (same ? '오늘 ' : fmtDate(isoOf(d)) + ' ') + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+}
+function cloudCardInner(){
+  var on = !!cloud.user;
+  var busy = cloud.busy || cloud.redirecting || (!!cloud.loading && !cloud.ready);
+  var h = '<div class="cc-top"><span class="cloud-dot' + (on ? (cloud.busy ? ' sync' : ' on') : '') + '"></span>' +
+    '<span class="cc-state">' + (on ? 'Google 로그인됨 · 자동 동기화' : (busy ? '연결 중…' : '이 기기에만 저장 중')) + '</span></div>';
+  if (on) {
+    h += '<div class="cc-mail">' + esc(cloud.user.email || '') + '</div>';
+    h += '<div class="cc-time">마지막 동기화 ' + cloudLastText() + (cloud.busy ? ' · 올리는 중…' : '') + '</div>';
+    if (cloud.err) h += '<div class="cc-msg">' + esc(cloudErrText(cloud.err)) + '</div>';
+    else if (cloud.note) h += '<div class="cc-time">' + esc(cloud.note) + '</div>';
+    h += '<div class="cloud-acts">' +
+      '<button class="cloud-btn ghost" data-act="cloud-sync"' + (cloud.busy ? ' disabled' : '') + '>지금 동기화</button>' +
+      '<button class="cloud-btn ghost" data-act="cloud-logout">로그아웃</button></div>';
+    h += '<div class="note" style="margin-top:9px">운동·식단·체중 기록이 <b>ink9636@gmail.com</b> 계정에만 열리는 공간에 자동으로 백업됩니다. 다른 기기에서 같은 계정으로 로그인하면 이어서 쓸 수 있어요.</div>';
+  } else {
+    h += '<div class="cc-time">Google 로그인 한 번이면 기록이 계정에 백업되고, 다른 기기에서도 이어서 기록할 수 있어요.</div>';
+    if (cloud.err) h += '<div class="cc-msg">' + esc(cloudErrText(cloud.err)) + '</div>';
+    else if (cloud.note) h += '<div class="cc-time">' + esc(cloud.note) + '</div>';
+    h += '<button class="cloud-btn" data-act="cloud-login">' + (busy ? '연결 중…' : 'Google로 로그인') + '</button>';
+    h += '<div class="note" style="margin-top:9px">로그인하지 않아도 앱은 지금처럼 이 기기에서 그대로 쓸 수 있어요.</div>';
+  }
+  return h;
+}
+function cloudCardHTML(){
+  return '<div class="det-sec"><h4>클라우드 동기화</h4><div class="cloud-card" id="cloudCard">' + cloudCardInner() + '</div></div>';
+}
+function cloudChipHTML(){
+  if (cloud.user) return '';
+  return '<button class="sync-chip" id="cloudChip" data-act="cloud-login">☁️ 동기화</button>';
+}
+function cloudRender(){
+  var el = document.getElementById('cloudCard');
+  if (el) el.innerHTML = cloudCardInner();
+}
+window.addEventListener('pagehide', function(){
+  if (!cloud.user || !cloud.timer) return;
+  clearTimeout(cloud.timer);
+  cloud.timer = null;
+  cloudPush(true);
+});
+
 function onAction(el){
   var act = el.getAttribute('data-act');
   var v, i, en, d;
@@ -4962,6 +5545,18 @@ function onAction(el){
 
     case 'settings':
       openSettings();
+      break;
+
+    case 'cloud-login':
+      cloudSignIn();
+      break;
+
+    case 'cloud-sync':
+      cloudSyncNow();
+      break;
+
+    case 'cloud-logout':
+      cloudSignOut();
       break;
 
     case 'close-sheet':
@@ -5466,7 +6061,14 @@ document.addEventListener('input', function(ev){
   if (t.hasAttribute('data-dd')) {
     var ddf = t.getAttribute('data-dd');
     if (dietDraft[ddf] !== undefined) dietDraft[ddf] = t.value;
-    if (ddf === 'kcal' || ddf === 'protein') t.value = String(t.value).replace(/[^0-9]/g, '').slice(0, 5);
+    if (ddf === 'kcal' || ddf === 'protein') {
+      t.value = String(t.value).replace(/[^0-9]/g, '').slice(0, 5);
+      dietDraft[ddf] = t.value;
+      if (ddf === 'kcal') dietDraft.manKcal = true; else dietDraft.manProt = true;
+      paintDietAuto();
+      return;
+    }
+    if (ddf === 'name') dietAutoFill();
     return;
   }
   if (t.hasAttribute('data-memo')) {
@@ -5498,6 +6100,12 @@ document.addEventListener('keydown', function(ev){
   if (ev.key === 'Escape' && sheetOpen) closeSheet();
 });
 
+/* 음식명 입력을 마치면 대략치를 채운다 */
+document.addEventListener('focusout', function(ev){
+  var t = ev.target;
+  if (t && t.id === 'dName') dietAutoFill();
+});
+
 document.addEventListener('visibilitychange', function(){
   if (!document.hidden) tickClock();
 });
@@ -5519,8 +6127,10 @@ document.addEventListener('visibilitychange', function(){
 
   S = loadState();
   applyTheme();
-  save();
+  saveLocal();
+  bootReady = true;
   render();
+  cloudBoot();
 
   setInterval(tickClock, 500);
 
