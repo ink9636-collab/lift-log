@@ -2959,8 +2959,8 @@ function futsalCardHTML(){
   var p = done[0];
   return '<button class="fut-card is-done" data-act="futsal">' +
     '<span class="ball">⚽</span>' +
-    '<span class="ft"><b>' + futLabel(p) + ' 풋살 완료</b><small>' + futDday(p.date) +
-      ' 경기 · 완료 기록은 기록 탭에 남아요</small></span>' +
+    '<span class="ft"><b>' + futLabel(p) + ' 풋살 완료</b><small>' +
+      (daysAgo(p.date) === 0 ? '오늘 완료' : futDday(p.date) + ' 완료') + ' · 기록 탭에 남아요</small></span>' +
     '<span class="go done">' + ICON.check + '완료</span></button>';
 }
 /* 오늘 이미 끝낸 운동 요약 (진행 중 세션이 없을 때만) */
