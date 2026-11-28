@@ -68,7 +68,7 @@
   --f3e1:#d4dedb; --f3e2:#9daba8;
   --f3mu1:#a8e058; --f3mu2:#7ec13a;
   --f3glow:rgba(150,214,80,.5); --f3mu-soft:rgba(150,214,80,.2);
-  --f3cab:rgba(120,136,130,.6); --f3hole:#eef2f0; --f3line:rgba(34,58,50,.30);
+  --f3cab:rgba(120,136,130,.6); --f3hole:#eef2f0; --f3line:rgba(34,58,50,.30); --f3hair:rgba(52,78,70,.35);
   --r-lg:24px; --r-md:18px; --r-sm:12px;
   --tab-h:60px;
   --sans:-apple-system,BlinkMacSystemFont,"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
@@ -125,7 +125,7 @@
   --f3e1:#52666c; --f3e2:#38484e;
   --f3mu1:#c9f66d; --f3mu2:#9ade4a;
   --f3glow:rgba(201,246,109,.4); --f3mu-soft:rgba(201,246,109,.18);
-  --f3cab:rgba(150,170,165,.50); --f3hole:#070c0d; --f3line:rgba(0,0,0,.55);
+  --f3cab:rgba(150,170,165,.50); --f3hole:#070c0d; --f3line:rgba(0,0,0,.55); --f3hair:rgba(0,0,0,.3);
   }
 }
 /* ── tokens · 수동 다크 ────────────────────────────────── */
@@ -179,7 +179,7 @@ html[data-theme="dark"]{
   --f3e1:#52666c; --f3e2:#38484e;
   --f3mu1:#c9f66d; --f3mu2:#9ade4a;
   --f3glow:rgba(201,246,109,.4); --f3mu-soft:rgba(201,246,109,.18);
-  --f3cab:rgba(150,170,165,.50); --f3hole:#070c0d; --f3line:rgba(0,0,0,.55);
+  --f3cab:rgba(150,170,165,.50); --f3hole:#070c0d; --f3line:rgba(0,0,0,.55); --f3hair:rgba(0,0,0,.3);
 }
 /* ── tokens · 수동 라이트 ──────────────────────────────── */
 html[data-theme="light"]{
@@ -232,7 +232,7 @@ html[data-theme="light"]{
   --f3e1:#d4dedb; --f3e2:#9daba8;
   --f3mu1:#a8e058; --f3mu2:#7ec13a;
   --f3glow:rgba(150,214,80,.5); --f3mu-soft:rgba(150,214,80,.2);
-  --f3cab:rgba(120,136,130,.6); --f3hole:#eef2f0; --f3line:rgba(34,58,50,.30);
+  --f3cab:rgba(120,136,130,.6); --f3hole:#eef2f0; --f3line:rgba(34,58,50,.30); --f3hair:rgba(52,78,70,.35);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
@@ -4699,6 +4699,7 @@ var FIG3 = (function(){
     var s=cap(neck,6.6,p,7.4,fill,ex);
     s+='<g transform="translate('+xy(p)+') rotate('+N(rot||0)+')">'+
        '<ellipse rx="'+N(rx)+'" ry="'+N(ry)+'" fill="'+fill+'"'+(ex||'')+'/>'+
+       '<ellipse cx="0" cy="'+N(-ry*0.34)+'" rx="'+N(rx*0.94)+'" ry="'+N(ry*0.52)+'" fill="var(--f3hair)"/>'+
        '<ellipse cx="'+N(-rx*0.2)+'" cy="'+N(-ry*0.26)+'" rx="'+N(rx*0.58)+'" ry="'+N(ry*0.5)+'" fill="url(#f3Hi)" opacity=".45"/></g>';
     return s;
   }
@@ -4988,8 +4989,12 @@ var F3P = (function(){
     mu:'legs', shadow:[176,168,76,5],
     gb:G.seat(152,126,190,126)+G.bench(136,88,158,114,14)+G.post(96,124,166,6),
     gf:function(J){
-      var a=J.anB, t=J.toB;
-      return '<g transform="translate('+Math.round(t.x)+' '+Math.round(t.y-26)+') rotate(-36)"><rect x="-7" y="-30" width="14" height="60" rx="6" fill="'+'url(#f3Eq2)'+'"/></g>';
+      var t=J.toB, a=J.anB, d=Math.atan2(t.y-a.y,t.x-a.x)*180/Math.PI;
+      var px2=t.x+6, py2=t.y+6;
+      return '<g transform="translate('+N(px2)+' '+N(py2)+') rotate('+N(d+90)+')">'+
+        '<rect x="-26" y="-45" width="9" height="52" rx="4" fill="'+'url(#f3Eq2)'+'"/>'+
+        '<rect x="-26" y="-4" width="9" height="52" rx="4" fill="'+'url(#f3Eq2)'+'"/>'+
+        '</g>'+G.bar(t.x-2,t.y-10,t.x+2,t.y+10,5);
     }
   };
   P.rdl = {
