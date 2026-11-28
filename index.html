@@ -4432,12 +4432,12 @@ function logRowHTML(s, act){
 }
 /* 완료된 풋살 일정도 기록처럼 보여 주기 (같은 날 풋살 기록이 있으면 기록 우선) */
 function logItems(){
-  var out = S.sessions.map(function(s){ return { date: s.date, s: s }; });
+  var out = (S.sessions || []).filter(Boolean).map(function(s){ return { date: s.date, s: s }; });
   futCompleted().forEach(function(p){
-    if (out.some(function(it){ return it.s.kind === 'futsal' && it.s.date === p.date; })) return;
+    if (out.some(function(it){ return it.s && it.s.kind === 'futsal' && it.s.date === p.date; })) return;
     out.push({ date: p.date, plan: p });
   });
-  out.sort(function(a, b){ return a.date < b.date ? 1 : (a.date > b.date ? -1 : 0); });
+  out.sort(function(a, b){ return (a.date || '') < (b.date || '') ? 1 : ((a.date || '') > (b.date || '') ? -1 : 0); });
   return out;
 }
 function futLogRowHTML(p){
