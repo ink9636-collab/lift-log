@@ -1579,7 +1579,8 @@ html[data-theme="light"] .logo{ filter:none; }
 .tab.on::before{
   content:""; position:absolute; inset:0; border-radius:999px; background:var(--chip-on);
 }
-.tab svg, .tab span, .tab .nd, .tab::before{ position:relative; z-index:1; pointer-events:none !important; }
+.tab svg, .tab span{ position:relative; z-index:1; pointer-events:none !important; }
+.tab .nd, .tab::before{ pointer-events:none !important; }
 .tabbar{ z-index:95 !important; }
 .tab svg{ width:20px; height:20px; flex:none; transform:none; }
 .tab span{ font-size:12.5px; font-weight:750; letter-spacing:0; line-height:1.2; white-space:nowrap; }
@@ -3789,6 +3790,7 @@ function isListMode(){
   return !workoutMode && curTab === 'today' && !!S.active && !todayShowHome;
 }
 function render(){
+  try {
   if (!S.active) { workoutMode = false; todayShowHome = false; miniHidden = false; }
   renderHeader();
   var v = document.getElementById('view');
@@ -6413,6 +6415,7 @@ window.addEventListener('pagehide', function(){
 });
 
 function onAction(el){
+  try {
   var act = el.getAttribute('data-act');
   var v, i, en, d;
 
@@ -6987,6 +6990,7 @@ function onAction(el){
     default:
       break;
   }
+  } catch(err){ try{ toast("동작 오류: " + (err && err.message ? err.message : err)); }catch(e){} }
 }
 
 var _lastTouchActAt = 0, _tx = 0, _ty = 0;
