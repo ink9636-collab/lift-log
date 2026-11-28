@@ -980,7 +980,10 @@ svg{display:block}
 .tab svg{width:21px;height:21px;flex:none}
 .tab span{font-size:13px;font-weight:800;letter-spacing:.01em;line-height:1.25;white-space:nowrap}
 /* v3.7 · 선택한 탭은 아이콘·라벨을 같이 살짝 확대 */
-.tab.on{color:var(--accent);transform:scale(1.13) translateY(-1px);transform-origin:50% 92%}
+/* v3.9.1 · 활성 탭을 13% 키우면 옆 칸을 6px씩 덮어 가장자리 터치가 이웃 탭으로 새거나(또는
+   활성 탭이 그 터치를 먹어 '안 눌리는' 것처럼) 보였다 → 버튼은 키우지 않고 아이콘만 살짝 키운다 */
+.tab.on{color:var(--accent);transform:translateY(-1px);transform-origin:50% 92%}
+.tab.on svg{transform:scale(1.12);transform-origin:50% 100%}
 .tab.on svg,.tab.on svg path,.tab.on svg circle,.tab.on svg rect,.tab.on svg line{stroke-width:2.3}
 .tab.on span{font-weight:900}
 .tab .nd{position:absolute;top:3px;right:calc(50% - 17px);width:5px;height:5px;border-radius:50%;background:var(--accent-fill)}

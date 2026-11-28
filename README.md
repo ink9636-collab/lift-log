@@ -17,11 +17,11 @@
 | 문제 | 원인 | 지금 (v3.9.1) |
 |---|---|---|
 | 홈 화면 앱에서 탭바 아래 두꺼운 여백(실측 59.5pt) | `.app`에 `position:fixed; inset:0`과 `height:100%`가 같이 있어 과다 제약이 됨 — iOS는 이때 `bottom:0`을 버리고 `height`를 써서 화면보다 짧게 잡혔다 | `.app`의 `height:100%` 삭제(`top:0`·`bottom:0`이 높이를 정함) → `.app`·탭바가 화면 끝(852pt)까지 붙음 |
-| `기록` 탭이 가끔 안 눌림 | 탭바 아래 여백을 누르면 아무 것도 없었고, 탭 버튼 터치 영역이 아이콘+글자 높이뿐 | 탭바 `position:relative; z-index:50; touch-action:manipulation`, 하단 패딩 `max(12px, env(safe-area-inset-bottom))`, `.tab`은 `width:100%; min-height:48px`로 4칸 전체가 터치 영역 |
+| `기록` 탭이 가끔 안 눌림 | 탭바 아래 여백을 누르면 아무 것도 없었고, 탭 버튼 터치 영역이 아이콘+글자 높이뿐이었으며, 활성 탭을 13% 키운 `transform:scale()`이 이우 칸을 6px씩 덮어 그 가장자리 터치가 이우 탭으로 가거나 활성 탭이 먹어 버림 | 탭바 `position:relative; z-index:50; touch-action:manipulation`, 하단 패딩 `max(12px, env(safe-area-inset-bottom))`, `.tab`은 `width:100%; min-height:48px`로 4칸 전체가 터치 영역. 활성 탭 확대는 **버튼 대신 아이콘만**(`.tab.on svg{transform:scale(1.12)}`)으로 바꿔 이우 칸 침범 없음 |
 | 화면 밝기가 저장 안 됨(동기화하면 되돌아감) | `cloudMerge()`가 항상 “이 기기 prefs 우선”이라 새로고침·재로그인 시 기본값 `auto`가 클라우드의 `dark`/`light`를 덮어씀 | `S.prefs.themeAt`(테마 바꾼 시각) 도입 — `setTheme()`이 themeAt을 찍고 `cloudPush(true)`로 즉시 업로드, `cloudMerge()`는 로컬·클라우드 중 **themeAt이 더 최신인 theme** 채택, 적용 직후 `applyTheme()` |
 | 11/15·17·19·21 기록과 20시 풋살이 있음 | v1~v2에서 만들어진 예시 데이터(`seed13`·`seed11`·`seed9`·`seed7`·`seed6`·`seed4`·`seed2`·`seed1`·`seedfutsal`)가 클라우드 문서에 합쳐져 남아 있었음 | Firestore 문서에서 `seed*` 세션 9개 삭제(실제 `real2026*`·직접 추가 기록·18:00 풋살은 유지). 코드에서 `seedHistory()`·`case 'seed'` 삭제, `normalize()`·`cloudMerge()`에서 `seed*`를 읽는 즉시 버리는 필터 추가 |
 
-- 검증(390×844·iPhone 크기): `.app`·`.tabbar` bottom = 844(여백 0), 탭 4개 모두 탭바 하단 지점 클릭으로 즉시 전환, 밝기 dark/light 선택 후 새로고침에도 유지, seed*가 로컬에 남아 있어도 로드 즉시 사라짐.
+- 검증(390×844·iPhone 크기): `.app`·`.tabbar` bottom = 844(여백 0), 탭 4개 모두 탭바 하단 지점 클릭으로 즉시 전환, 탭바 전 폭 히트테스트(4칸 × 291지점)에서 다른 탭으로 새는 곳 0곳(칸 경계 1px 제외), 밝기 dark/light 선택 후 새로고침에도 유지, seed*가 로컬에 남아 있어도 로드 즉시 사라짐.
 
 ### 1-0h. v3.9 — 반반 달력 · 대표 운동 12종(3D) · 내 종목 추가 · 분석 정리 · 과거 식단 (2026-11-28 밤)
 
