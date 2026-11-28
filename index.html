@@ -4666,6 +4666,7 @@ var FIG3 = (function(){
     for(var i=0;i<chain.length-1;i++) s+=cap(chain[i],radii[i],chain[i+1],radii[i+1],fill);
     return s;
   }
+  function pt(a){ return (a && a.length) ? P(a[0],a[1]) : a; }
   function circle(p,r,fill){ return '<circle cx="'+N(p.x)+'" cy="'+N(p.y)+'" r="'+N(r)+'" fill="'+fill+'"/>'; }
 
   /* 몸통 — 승모근 → 견갑 → 허리 → 골반 실루엣 */
@@ -4698,7 +4699,7 @@ var FIG3 = (function(){
 
   /* 근육 하이라이트 */
   function muscle(pz){
-    var c=pz.chest, pv0=pz.pelvis, u=un(sub(pv0,c)), m=pv(u), L=len(sub(pv0,c));
+    var c=pt(pz.chest), pv0=pt(pz.pelvis), u=un(sub(pv0,c)), m=pv(u), L=len(sub(pv0,c));
     function q(t,w){ return add(add(c,mul(u,L*t)),mul(m,w)); }
     var md=deg(m), s='', t=pz.mu;
     function blob(pt,rx,ry,rot){
@@ -4712,13 +4713,13 @@ var FIG3 = (function(){
     if(t==='chest'){ s+=blob(q(0.26,7.6),9.4,6.6,md)+blob(q(0.26,-7.6),9.4,6.6,md); }
     else if(t==='back'){ s+=blob(q(0.36,9.6),7.2,11.5,md)+blob(q(0.36,-9.6),7.2,11.5,md); }
     else if(t==='shoulder'){
-      s+=blob(pz.armN[0],7.4,7.4,0);
-      if(pz.armF) s+=blob(pz.armF[0],6.6,6.6,0);
+      s+=blob(pt(pz.armN[0]),7.4,7.4,0);
+      if(pz.armF) s+=blob(pt(pz.armF[0]),6.6,6.6,0);
     }
-    else if(t==='arms'){ s+=seg(pz.armN[0],pz.armN[1],5.4); if(pz.armF) s+=seg(pz.armF[0],pz.armF[1],4.6); }
+    else if(t==='arms'){ s+=seg(pt(pz.armN[0]),pt(pz.armN[1]),5.4); if(pz.armF) s+=seg(pt(pz.armF[0]),pt(pz.armF[1]),4.6); }
     else if(t==='legs'){
-      s+=seg(pz.legN[0],pz.legN[1],7.4);
-      if(pz.legF) s+=seg(pz.legF[0],pz.legF[1],6.6);
+      s+=seg(pt(pz.legN[0]),pt(pz.legN[1]),7.4);
+      if(pz.legF) s+=seg(pt(pz.legF[0]),pt(pz.legF[1]),6.6);
     }
     else if(t==='core'){ s+=blob(q(0.62,0),9.6,11.5,md); }
     return s;
@@ -4726,18 +4727,22 @@ var FIG3 = (function(){
 
   function build(pz){
     var s='<svg class="f3" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">';
+    var Q=function(a){ return a.map(pt); };
+    var armN=pz.armN&&Q(pz.armN), armF=pz.armF&&Q(pz.armF), legN=pz.legN&&Q(pz.legN), legF=pz.legF&&Q(pz.legF);
+    var chest=pt(pz.chest), pelvis=pt(pz.pelvis), headP=pt(pz.head), neckP=pz.neck?pt(pz.neck):null;
     var sh=pz.sh||[160,169,74,5];
     s+='<ellipse cx="'+sh[0]+'" cy="'+sh[1]+'" rx="'+sh[2]+'" ry="'+sh[3]+'" fill="url(#f3Shad)"/>';
     s+=pz.gb||'';
-    if(pz.armF) s+=limbs(pz.armF,[7.0,5.4,3.6],FAR);
-    if(pz.legF) s+=limbs(pz.legF,[9.6,7.0,4.4,3.4],FAR);
+    if(armF) s+=limbs(armF,[7.0,5.4,3.6],FAR);
+    if(legF) s+=limbs(legF,[9.6,7.0,4.4,3.4],FAR);
     var sw=pz.sw||16.5, ww=pz.ww||10, hw=pz.hw||12.4;
-    s+=torso(P(pz.chest[0],pz.chest[1]),P(pz.pelvis[0],pz.pelvis[1]),sw,ww,hw,BODY);
-    s+=cap(P(pz.pelvis[0],pz.pelvis[1]),hw*0.98,add(P(pz.pelvis[0],pz.pelvis[1]),mul(un(sub(P(pz.pelvis[0],pz.pelvis[1]),P(pz.chest[0],pz.chest[1]))),2)),hw*0.9,BODY);
-    if(pz.armN) s+=limbs(pz.armN,[7.8,6.0,4.0],BODY)+circle(P(pz.armN[2][0],pz.armN[2][1]),4.6,BODY);
-    if(pz.legN) s+=limbs(pz.legN,[11,7.4,4.8,3.8],BODY);
-    var nk=pz.neck?P(pz.neck[0],pz.neck[1]):add(P(pz.chest[0],pz.chest[1]),mul(un(sub(P(pz.chest[0],pz.chest[1]),P(pz.pelvis[0],pz.pelvis[1]))),7));
-    s+=head(nk,P(pz.head[0],pz.head[1]),(pz.hr&&pz.hr[0])||9.6,(pz.hr&&pz.hr[1])||10.8,pz.hrot||0,BODY);
+    s+=torso(chest,pelvis,sw,ww,hw,BODY);
+    var u=un(sub(pelvis,chest));
+    s+=cap(pelvis,hw*0.98,add(pelvis,mul(u,3)),hw*0.9,BODY);
+    if(armN) s+=limbs(armN,[7.8,6.0,4.0],BODY)+circle(armN[2],4.6,BODY);
+    if(legN) s+=limbs(legN,[11,7.4,4.8,3.8],BODY);
+    var nk=neckP||add(chest,mul(u,-7));
+    s+=head(nk,headP,(pz.hr&&pz.hr[0])||9.6,(pz.hr&&pz.hr[1])||10.8,pz.hrot||0,BODY);
     s+=muscle(pz);
     s+=pz.gf||'';
     s+='</svg>';
