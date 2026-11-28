@@ -599,7 +599,7 @@ svg{display:block}
   backdrop-filter:blur(22px) saturate(1.25);-webkit-backdrop-filter:blur(22px) saturate(1.25);
   transform:translateY(0);transition:transform .28s cubic-bezier(.2,.9,.2,1);
 }
-.dock.off{transform:translateY(calc(100% + 44px));opacity:0;visibility:hidden;pointer-events:none}
+.dock.off{display:none !important}
 .dock:empty{display:none}
 .dock-top{display:grid;grid-template-columns:1fr 46px 46px 38px;gap:5px;align-items:stretch}
 .dock-timer{position:relative;border-radius:18px;padding:7px 12px 9px;background:var(--surface-3);overflow:hidden;border:1px solid var(--line)}
@@ -678,8 +678,14 @@ svg{display:block}
   box-shadow:var(--shadow-sm);transition:transform .1s ease,border-color .15s ease;
 }
 .lib-card:active{transform:scale(.985)}
-.lib-card .pic{height:82px;background:radial-gradient(130% 110% at 30% 0%,var(--surface-2),var(--surface-3));display:grid;place-items:center;border-bottom:1px solid var(--line)}
+.lib-card .pic{height:104px;background:#fff;display:block;border-bottom:1px solid var(--line);padding:7px 8px}
 .lib-card .pic svg{width:100%;height:100%}
+/* ── 종목 3D 일러스트 (assets/{id}.png) ──────────────── */
+.exfig{display:block;width:100%;height:100%;background:#fff;overflow:hidden}
+.exfig .eximg{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
+.exfig svg{display:none}
+.exfig.nofig{background:radial-gradient(130% 110% at 30% 0%,var(--surface-2),var(--surface-3))}
+.exfig.nofig svg{display:block;width:100%;height:100%}
 .lib-card .lt{padding:9px 10px 0}
 .lib-card b{display:block;font-size:12px;font-weight:850;letter-spacing:-.3px;line-height:1.3}
 .lib-card span{display:block;font-size:10px;color:var(--dim);margin-top:3px}
@@ -790,14 +796,14 @@ svg{display:block}
 .pick-search:focus{outline:none;border-color:var(--accent-line)}
 .pick-row{display:flex;align-items:center;gap:11px;padding:8px 0;border-bottom:1px solid var(--line);width:100%;text-align:left}
 .pick-row:last-child{border-bottom:0}
-.pick-thumb{flex:none;width:58px;height:39px;border-radius:9px;overflow:hidden;background:var(--surface-3);border:1px solid var(--line)}
+.pick-thumb{flex:none;width:62px;height:46px;border-radius:10px;overflow:hidden;background:#fff;border:1px solid var(--line);padding:2px}
 .pick-thumb svg{width:100%;height:100%}
 .pick-t{flex:1;min-width:0}
 .pick-t b{display:block;font-size:12.5px;font-weight:800;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pick-t span{display:block;font-size:10px;color:var(--dim);margin-top:2px}
 .pick-plus{flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-weight:900;font-size:15px}
-.det-pic{border-radius:16px;background:radial-gradient(120% 120% at 30% 0%,var(--surface-2),var(--surface-3));border:1px solid var(--line);overflow:hidden;margin-bottom:12px}
-.det-pic svg{width:100%;height:auto}
+.det-pic{border-radius:16px;background:#fff;border:1px solid var(--line);overflow:hidden;margin-bottom:12px;height:216px;padding:10px}
+.det-pic svg{width:100%;height:100%}
 .det-meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
 .det-sec{margin-top:14px}
 .det-sec h4{font-size:10.5px;font-weight:850;letter-spacing:.08em;color:var(--muted);margin-bottom:7px}
@@ -916,7 +922,7 @@ svg{display:block}
 .xcard:last-child{border-bottom:0}
 .xc-hit{flex:1;display:flex;align-items:center;gap:12px;min-width:0;text-align:left;padding:2px 0}
 .xc-hit:active{opacity:.72}
-.xthumb{flex:none;width:56px;height:56px;border-radius:17px;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center}
+.xthumb{flex:none;width:56px;height:56px;border-radius:17px;background:#fff;border:1px solid var(--line);display:block;overflow:hidden;padding:2px}
 .xmain{flex:1;min-width:0}
 .xmain b{display:block;font-size:13.5px;font-weight:800;letter-spacing:-.35px;color:var(--txt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .xmeta{display:block;margin-top:3px;font-size:10.5px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -935,7 +941,7 @@ svg{display:block}
 .mmap .hs{stroke:var(--accent-fill);stroke-width:4;stroke-linecap:round;fill:none}
 
 /* 하단 플로팅 · 미니 바 */
-.fab{position:absolute;right:16px;bottom:calc(var(--tab-h) + 86px + env(safe-area-inset-bottom));z-index:60;
+.fab{position:absolute;right:16px;bottom:calc(var(--tab-h) + 98px + env(safe-area-inset-bottom));z-index:60;
   display:inline-flex;align-items:center;gap:8px;padding:15px 21px 15px 16px;border-radius:999px;
   background:#12181b;color:#f2fff8;font-size:13.5px;font-weight:850;letter-spacing:-.2px;
   box-shadow:0 20px 38px -18px rgba(0,0,0,.6)}
@@ -2979,6 +2985,14 @@ function muscleMap(part){
     (hi[part] || '') + '</svg>';
 }
 
+/* 종목 3D 일러스트 — assets/{id}.png, 로딩 실패 시 기존 도식 SVG로 폴백 */
+function exFig(ex){
+  var fb = ex.svg || muscleMap(ex.part);
+  return '<span class="exfig">' +
+    '<img class="eximg" src="./assets/' + ex.id + '.png" alt="' + esc(ex.name) + '" loading="lazy" decoding="async" onerror="this.parentNode.classList.add(\'nofig\');this.remove()">' +
+    fb + '</span>';
+}
+
 /* ── 오늘의 운동: 종목 카드 ───────────────────────────── */
 function exCardHTML(en, i){
   var ex = exOf(en.exId);
@@ -2988,7 +3002,7 @@ function exCardHTML(en, i){
   var rm = entry1RM(en), vol = entryAllVolume(en), u = unitName(en.unit);
   return '<div class="xcard">' +
     '<div class="xc-hit" data-act="ex-open" data-i="' + i + '">' +
-      '<span class="xthumb">' + muscleMap(ex.part) + '</span>' +
+      '<span class="xthumb">' + exFig(ex) + '</span>' +
       '<span class="xmain">' +
         '<b>' + esc(ex.name) + '</b>' +
         '<span class="xmeta">1RM ' + (rm ? fmtW(rm) + u : '–') + ' · 볼륨 ' + fmtNum(vol) + u + '</span>' +
@@ -3426,7 +3440,7 @@ function exSetCount(exId, from, to){
 function libCardHTML(ex){
   var n = exSetCount(ex.id, 0, 7);
   return '<button class="lib-card" data-act="detail" data-id="' + ex.id + '">' +
-    '<div class="pic">' + ex.svg + '</div>' +
+    '<div class="pic">' + exFig(ex) + '</div>' +
     '<div class="lt"><b>' + ex.name + '</b><span>' + ex.short + ' · ' + partName(ex.part) + '</span></div>' +
     '<span class="badge2">' + (n ? '이번 주 ' + n + '세트' : '이번 주 0세트') + '</span>' +
   '</button>';
@@ -3816,7 +3830,7 @@ function openDetail(id){
   var prevTxt = sg.first ? '–' : fmtW(sg.prev.kg) + unitName(sg.prevUnit) + ' × ' + sg.prev.reps + (sg.prev.rpe ? ' @' + sg.prev.rpe : '');
   var h = sheetHead(ex.name, partName(ex.part) + ' · ' + ex.muscle);
   h += '<div class="sheet-body" style="flex:1;min-height:0">';
-  h += '<div class="det-pic">' + ex.svg + '</div>';
+  h += '<div class="det-pic">' + exFig(ex) + '</div>';
   h += '<div class="det-meta"><span class="tag">' + ex.short + '</span><span class="tag">휴식 ' + fmtRest(ex.rest) + '</span>' +
     (ex.perSide ? '<span class="tag">한 쪽 횟수</span>' : '') + (ex.platesOnly ? '<span class="tag">원판 무게만</span>' : '') +
     (ex.bw ? '<span class="tag">맨몸</span>' : '') + '<span class="tag">' + unitName(unit) + '</span></div>';
@@ -3847,7 +3861,7 @@ function pickerListHTML(){
   if (!list.length) return '<div class="note" style="text-align:center;padding:26px 0">찾는 종목이 없어요.</div>';
   return list.map(function(e){
     return '<button class="pick-row" data-act="pick-ex" data-id="' + e.id + '">' +
-      '<span class="pick-thumb">' + e.svg + '</span>' +
+      '<span class="pick-thumb">' + exFig(e) + '</span>' +
       '<span class="pick-t"><b>' + e.name + '</b><span>' + partName(e.part) + ' · ' + e.short + '</span></span>' +
       '<span class="pick-plus">+</span>' +
     '</button>';
