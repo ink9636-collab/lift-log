@@ -3368,7 +3368,6 @@ function dietSheetHTML(date){
   return h;
 }
 function openDietSheet(date){
-  dietDraftSync();
   openSheet(dietSheetHTML(date || todayISO()));
 }
 function addDietFromForm(){
@@ -3380,7 +3379,7 @@ function addDietFromForm(){
   if (!kcal && !prot) { toast('칼로리나 단백질을 넣어 주세요'); if (k) k.focus(); return; }
   addDietLog(dietMeal, name, kcal, prot);
   dietDraft = { name:'', kcal:'', protein:'' };
-  save(); buzz(20); openDietSheet();
+  save(); buzz(20); openDietSheet(); renderKeep();
   toast(mealName(dietMeal) + '에 ' + name + ' 기록 · ' + fmtNum(kcal) + 'kcal');
 }
 function saveTodayWeight(){
@@ -3389,7 +3388,7 @@ function saveTodayWeight(){
   var kg = parseFloat(String(el.value).replace(',', '.').replace(/[^0-9.]/g, ''));
   if (!(kg > 20 && kg < 250)) { toast('체중을 다시 적어 주세요'); return; }
   setWeight(todayISO(), kg);
-  save(); buzz(20); openDietSheet();
+  save(); buzz(20); openDietSheet(); renderKeep();
   var goal = dietGoal().weight;
   toast('오늘 체중 ' + fmtW(kg) + 'kg 저장' + (kg > goal ? ' · 목표까지 ' + fmtW(kg - goal) + 'kg' : ' · 목표 도달!'));
 }
@@ -4343,7 +4342,10 @@ function statsHTML(){
   /* ③ 주요 종목 1RM 성장 추이 */
   var choices = liftChoices();
   var lift = S.prefs.lift || 'bench';
-  if (!choices.some(function(c){ return c.id === lift; })) lift = choices.length ? choices[0].id : 'bench';
+  /* 그래프가 그려지는(2회 이상) 종목을 우선 선택 */
+  var chartable = choices.filter(function(c){ return liftTrend(c.id).length >= 2; });
+  var hasLift = choices.some(function(c){ return c.id === lift; }) && liftTrend(lift).length >= 2;
+  if (!hasLift) lift = chartable.length ? chartable[0].id : (choices.length ? choices[0].id : 'bench');
   var pts = liftTrend(lift);
   h += '<div class="sec"><h2>1RM 성장 추이</h2><span class="hint">' + (choices.length ? '기록 ' + choices.length + '종목 · Epley' : '기록 대기') + '</span></div>';
   h += '<div class="card">';
@@ -4351,7 +4353,7 @@ function statsHTML(){
     h += '<div class="pill-scroll">' + choices.slice(0, 12).map(function(c){
       return '<button class="' + (c.id === lift ? 'on' : '') + '" data-act="lift" data-v="' + c.id + '">' + esc(exOf(c.id).name) + '</button>';
     }).join('') + '</div>';
-    h += '<div class="ch-legend"><span><i></i>추정 1RM</span><span><i class="t"></i>최고 중량</span></div>';
+    if (pts.length >= 2) h += '<div class="ch-legend"><span><i></i>추정 1RM</span><span><i class="t"></i>최고 중량</span></div>';
     h += '<div class="chart-wrap">' + trendChartHTML(pts) + '</div>';
     if (pts.length >= 2) {
       var gain = Math.round((pts[pts.length - 1].e1 - pts[0].e1) * 10) / 10;
@@ -4365,7 +4367,10 @@ function statsHTML(){
 
   /* ④ 주간 볼륨 & 식단 추이 */
   h += '<div class="sec"><h2>주간 볼륨 · 식단</h2><span class="hint">최근 6주 · 7일</span></div>';
-  h += '<div class="card">' + weekBarsHTML() + '</div>';
+  var wkCount = 0;
+  for (var wi = 0; wi < 6; wi++) if (totalVolumeIn(wi * 7, (wi + 1) * 7) > 0) wkCount++;
+  h += '<div class="card">' + weekBarsHTML() +
+    (wkCount < 2 ? '<div class="note">기록이 이번 주부터라 아직 비교할 주가 없어요. 다음 주부터 볼륨 추이가 이어집니다.</div>' : '') + '</div>';
   h += '<div class="card" style="margin-top:9px"><h4 style="font-size:13px;font-weight:900;color:var(--muted)">식단 달성 추이</h4>' + dietTrendHTML() + '</div>';
 
   /* 부위별 회복도 */
@@ -5055,14 +5060,14 @@ function onAction(el){
       if (!pr) return;
       dietDraftSync();
       addDietLog(dietMeal, pr.name, pr.kcal, pr.protein);
-      save(); buzz(20); openDietSheet(todayISO());
+      save(); buzz(20); openDietSheet(todayISO()); renderKeep();
       toast(mealName(dietMeal) + '에 ' + pr.name + ' · ' + pr.kcal + 'kcal');
     })(); break;
 
     case 'diet-del':
       dietDraftSync();
       if (delDietLog(el.getAttribute('data-id'))) {
-        save(); openDietSheet(todayISO());
+        save(); openDietSheet(todayISO()); renderKeep();
         toast('식단 기록을 지웠어요');
       }
       break;
@@ -5072,6 +5077,7 @@ function onAction(el){
       break;
 
     case 'creatine':
+      dietDraftSync();
       v = toggleCreatine(todayISO());
       save(); buzz(15);
       if (document.getElementById('dName')) openDietSheet(todayISO());
