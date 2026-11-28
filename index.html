@@ -2195,11 +2195,11 @@ function normW(kg, unit){
 
 /* ── 헤더 ──────────────────────────────────────────────── */
 function normalHeaderHTML(){
-  var live = S.active;
+  var live = S.active && curTab !== 'today';
   var badge = live
-    ? '<div class="hdr-badge live"><span class="pulse"></span><span id="hdrTimer">' + fmtClock(Date.now() - new Date(live.startedAt).getTime()) + '</span></div>'
+    ? '<div class="hdr-badge live"><span class="pulse"></span><span id="hdrTimer">' + fmtClock(sessionElapsed(S.active)) + '</span></div>'
     : '<div class="hdr-badge">이번 주 ' + weeklyFreq() + '회</div>';
-  var sub = live ? (routineName(live.routine) + ' 진행 중') : fmtDateLong(todayISO()) + ' · 오늘의 루틴';
+  var sub = live ? (routineName(S.active.routine) + ' 진행 중') : fmtDateLong(todayISO()) + ' · 오늘의 루틴';
   return '<div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 12h16M7 8v8M17 8v8M2.5 10v4M21.5 10v4"/></svg></div>' +
     '<div class="brand"><h1>리프트 로그</h1><p>' + esc(sub) + '</p></div>' +
     badge +
