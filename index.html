@@ -54,7 +54,7 @@
   --rest-grad:linear-gradient(135deg,rgba(168,224,88,.26) 0%,rgba(30,170,150,.12) 100%);
   --dock-bg:rgba(255,255,255,.9);
   --dock-border:rgba(14,32,26,.1);
-  --scrim:rgba(10,22,18,.34);
+  --scrim:rgba(10,22,18,.42);
   --fig-body:#1c2a25;
   --fig-eq:#b6c4be;
   --fig-eq2:#cbd6d1;
@@ -200,7 +200,7 @@ html[data-theme="light"]{
   --rest-grad:linear-gradient(135deg,rgba(168,224,88,.26) 0%,rgba(30,170,150,.12) 100%);
   --dock-bg:rgba(255,255,255,.9);
   --dock-border:rgba(14,32,26,.1);
-  --scrim:rgba(10,22,18,.34);
+  --scrim:rgba(10,22,18,.42);
   --fig-body:#1c2a25;
   --fig-eq:#b6c4be;
   --fig-eq2:#cbd6d1;
@@ -454,8 +454,8 @@ svg{display:block}
 
 .memo-row{display:flex;align-items:center;gap:8px;margin-top:8px}
 .memo-row input{
-  flex:1;min-width:0;background:transparent;border:1px solid transparent;border-radius:12px;
-  padding:9px 10px;font-size:12px;color:var(--txt-2);
+  flex:1;min-width:0;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;
+  padding:9px 11px;font-size:12px;color:var(--txt-2);
 }
 .memo-row input::placeholder{color:var(--dim)}
 .memo-row input:focus{outline:none;border-color:var(--line-2);background:var(--surface-2)}
@@ -782,7 +782,12 @@ svg{display:block}
 /* ── 아이콘 크기 보정 ─────────────────────────────────── */
 .log-ic svg{width:17px;height:17px}
 .dock-timer .lbl svg{width:11px;height:11px}
-.wo-title h1{flex:1;min-width:0}
+.wo-title h1{flex:1;min-width:0;word-break:keep-all;line-break:strict}
+.chips-scroll .chip{flex:none;white-space:nowrap}
+.chip-row .chip{white-space:nowrap}
+.cal-d span{line-height:1}
+.memo-k{flex:none;font-size:10px;font-weight:850;color:var(--dim);letter-spacing:.04em}
+.dir h2{word-break:keep-all;line-break:strict}
 .cal-d span{line-height:1}
 .sheet-head h2{min-width:0}
 /* ── figure ───────────────────────────────────────────── */
@@ -1406,6 +1411,15 @@ function esc(s){
   });
 }
 function clamp(n,a,b){ return n < a ? a : (n > b ? b : n); }
+/* 받침에 따라 '로 / 으로' */
+function withRo(word){
+  var w = String(word || '');
+  if (!w) return w + '로';
+  var code = w.charCodeAt(w.length - 1) - 0xAC00;
+  if (code < 0 || code > 11171) return w + '로';
+  var jong = code % 28;
+  return w + ((jong === 0 || jong === 8) ? '로' : '으로');
+}
 function uid(p){ return p + Date.now().toString(36) + Math.random().toString(36).slice(2,5); }
 
 /* 단위 ─────────────────────────────────────────────────── */
@@ -1891,7 +1905,7 @@ function buildAdvice(){
       if (d == null || d >= 5) fresh.push(p.name + (d == null ? '' : '(' + d + '일)'));
       else if (d <= 1) recent.push(p.name);
     });
-    if (fresh.length) bullets.push('가장 오래 쉰 부위는 <b>' + fresh.join(' · ') + '</b> — 오늘은 <b>' + (ROUTINE_NAME[routine] || '자유 기록') + '</b>로 채우면 균형이 맞아요.');
+    if (fresh.length) bullets.push('가장 오래 쉰 부위는 <b>' + fresh.join(' · ') + '</b> — 오늘은 <b>' + withRo(ROUTINE_NAME[routine] || '자유 기록') + '</b> 채우면 균형이 맞아요.');
     if (recent.length) bullets.push(recent.join(' · ') + '은 최근에 했으니 오늘은 <b>무게를 조금 낮춰</b> 자극만 가져가세요.');
     if (!bullets.length) bullets.push('특별한 피로 신호가 없으니 <b>메인 종목 3~4세트</b>로 평소 루틴을 진행하세요.');
     if (bullets.length < 2) bullets.push('마지막 세트에서 <b>RPE 8~9</b>면 충분히 자극이 들어간 상태예요.');
@@ -2361,7 +2375,7 @@ function workoutHTML(){
       '<button class="act-chip hot" data-act="rest-set">' + ICON.timer + fmtRest(en.rest) + ' 휴식</button>' +
     '</div>';
 
-  h += '<div class="memo-row"><input type="text" id="memoInput" data-memo="1" placeholder="메모... (기구 세팅)" value="' + esc(en.memo) + '"></div>';
+  h += '<div class="memo-row"><span class="memo-k">메모</span><input type="text" id="memoInput" data-memo="1" placeholder="기구 세팅 · 컨디션" value="' + esc(en.memo) + '"></div>';
   h += '<div class="opt-row">' +
       '<button class="opt ' + (en.opts.perSide ? 'on' : '') + '" data-act="opt" data-v="perSide">한 쪽 횟수</button>' +
       '<button class="opt ' + (en.opts.platesOnly ? 'on' : '') + '" data-act="opt" data-v="platesOnly">원판 무게만</button>' +
@@ -2516,7 +2530,10 @@ function libCardHTML(ex){
   '</button>';
 }
 function libraryHTML(){
-  var list = EX.filter(function(e){ return pickPart === 'all' || e.part === pickPart; });
+  var order = {};
+  PARTS.forEach(function(p, i){ order[p.id] = i; });
+  var list = EX.filter(function(e){ return pickPart === 'all' || e.part === pickPart; })
+    .slice().sort(function(a, b){ return (order[a.part] - order[b.part]) || 0; });
   var h = '<div class="sec"><h2>운동 도감</h2><span class="hint">' + EX.length + '종목 · 동작 그림</span></div>';
   h += '<div class="chips-scroll">';
   h += '<button class="chip ' + (pickPart === 'all' ? 'on' : '') + '" data-act="lib-filter" data-v="all">전체</button>';
@@ -2576,6 +2593,8 @@ function weekBarsHTML(){
     var v = totalVolumeIn(w * 7, (w + 1) * 7);
     rows.push({ label: w === 0 ? '이번' : w + '주전', v: v });
   }
+  rows = rows.filter(function(r){ return r.v > 0; });
+  if (!rows.length) return '<div class="note" style="margin:0;text-align:center;padding:14px 0">아직 볼륨 기록이 없어요.</div>';
   var mx = 1;
   rows.forEach(function(r){ mx = Math.max(mx, r.v); });
   var h = '<div class="bars">';
@@ -2636,6 +2655,18 @@ function statsHTML(){
   var found = LIFTS.filter(function(l){ return l.id === lift; })[0];
   if (!found) { lift = 'bench'; found = LIFTS[0]; }
   var pts = liftSeries(lift);
+  if (pts.length < 2) {
+    var bestId = lift, bestN = pts.length;
+    LIFTS.forEach(function(l){
+      var n = liftSeries(l.id).length;
+      if (n > bestN) { bestN = n; bestId = l.id; }
+    });
+    if (bestN >= 2) {
+      lift = bestId;
+      found = LIFTS.filter(function(l){ return l.id === lift; })[0] || LIFTS[0];
+      pts = liftSeries(lift);
+    }
+  }
   h += '<div class="sec"><h2>추정 1RM 추이</h2><span class="hint">' + found.long + ' · Epley</span></div>';
   h += '<div class="card">';
   h += '<div class="tabs-mini">' + LIFTS.map(function(l){
@@ -3263,7 +3294,7 @@ function onAction(el){
       if (!en || !en.sets[typeT.si]) break;
       en.sets[typeT.si].type = el.getAttribute('data-t');
       save(); closeSheet(); render();
-      toast('세트 유형을 ' + TYPE_OF[en.sets[typeT.si].type].label + '(으)로 바꿨어요');
+      toast('세트 유형을 ' + withRo(TYPE_OF[en.sets[typeT.si].type].label) + ' 바꿨어요');
       break;
 
     case 'ed-type':
