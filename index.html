@@ -940,10 +940,12 @@ svg{display:block}
   position:relative;z-index:30;
   box-shadow:0 -10px 24px -22px rgba(10,26,20,.55);
 }
-.tab{display:flex;flex-direction:column;align-items:center;gap:4px;padding:5px 0 2px;color:var(--dim);position:relative;overflow:visible}
+.tab{display:flex;flex-direction:column;align-items:center;gap:4px;padding:5px 0 2px;color:var(--dim);position:relative;overflow:visible;
+  transition:transform .18s cubic-bezier(.2,.7,.3,1),color .18s ease}
 .tab svg{width:21px;height:21px;flex:none}
 .tab span{font-size:13px;font-weight:800;letter-spacing:.01em;line-height:1.25;white-space:nowrap}
-.tab.on{color:var(--accent)}
+/* v3.7 · 선택한 탭은 아이콘·라벨을 같이 살짝 확대 */
+.tab.on{color:var(--accent);transform:scale(1.13) translateY(-1px);transform-origin:50% 92%}
 .tab.on svg,.tab.on svg path,.tab.on svg circle,.tab.on svg rect,.tab.on svg line{stroke-width:2.3}
 .tab.on span{font-weight:900}
 .tab .nd{position:absolute;top:3px;right:calc(50% - 17px);width:5px;height:5px;border-radius:50%;background:var(--accent-fill)}
