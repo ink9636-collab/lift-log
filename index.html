@@ -267,12 +267,14 @@ svg{display:block}
 
 /* ── app frame ────────────────────────────────────────── */
 /* iOS PWA: 100dvh + viewport-fit=cover 조합에서 .app 높이가 홈 인디케이터 위까지만
-   잡혀 탭바 아래로 틈새가 생기던 문제 → 모바일은 fixed inset:0 으로 화면 끝까지 채운다 */
+   잡혀 탭바 아래로 틈새가 생기던 문제 → 모바일은 fixed inset:0 으로 화면 끝까지 채운다.
+   v3.9.1 · height:100% 를 같이 두면 inset:0(top/bottom) 보다 height 가 이겨서
+   iOS 홈 화면 앱에서만 아래 60pt 가 비었다(과다 제약: top+height+bottom 이면 bottom 무시).
+   → height 를 빼서 top:0·bottom:0 이 높이를 정하게 한다. */
 .app{
   position:fixed;
   inset:0;
   width:100%;
-  height:100%;
   max-width:430px;
   display:flex;flex-direction:column;
   background:var(--bg);
@@ -963,15 +965,17 @@ svg{display:block}
 
 /* ── tab bar ──────────────────────────────────────────── */
 .tabbar{
-  flex:0 0 auto;flex-shrink:0;min-height:max(56px, max-content);display:grid;grid-template-columns:repeat(4,1fr);
-  padding:6px 8px max(8px, calc(env(safe-area-inset-bottom) - 14px));
+  flex:0 0 auto;flex-shrink:0;min-height:56px;display:grid;grid-template-columns:repeat(4,1fr);
+  padding:6px 8px max(12px, env(safe-area-inset-bottom));
   background:var(--tabbar-solid);
   border-top:1px solid var(--line);
   backdrop-filter:none;-webkit-backdrop-filter:none;
-  position:relative;z-index:30;
+  position:relative;z-index:50;
+  touch-action:manipulation;
   box-shadow:0 -10px 24px -22px rgba(10,26,20,.55);
 }
-.tab{display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 0 1px;color:var(--dim);position:relative;overflow:visible;
+.tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:4px 0 3px;color:var(--dim);position:relative;overflow:visible;
+  width:100%;min-height:48px;touch-action:manipulation;-webkit-user-select:none;user-select:none;
   transition:transform .18s cubic-bezier(.2,.7,.3,1),color .18s ease}
 .tab svg{width:21px;height:21px;flex:none}
 .tab span{font-size:13px;font-weight:800;letter-spacing:.01em;line-height:1.25;white-space:nowrap}
@@ -2256,7 +2260,7 @@ function blankState(){
     futsal: [],
     active: null,
     setup: {},
-    prefs: { rest: 120, lift: 'bench', theme: 'auto' },
+    prefs: { rest: 120, lift: 'bench', theme: 'auto', themeAt: 0 },
     today: newToday(),
     seeded: false,
     seededReal: null,
@@ -2625,7 +2629,11 @@ function normalizeEntry(e, forActive){
 function normalize(st){
   if (!st || typeof st !== 'object') return blankState();
   var b = blankState();
-  st.sessions = Array.isArray(st.sessions) ? st.sessions : [];
+  st.sessions = Array.isArray(st.sessions) ? st.sessions.filter(function(s){
+    /* v3.9.1 · v1~v2 시절 가짜 테스트 세션(seed13·seed11·seedfutsal 등)은 읽는 즉시 버린다.
+       (로컬·클라우드 어느 쪽에서 와도 다시 살아나지 않게) */
+    return s && typeof s === 'object' && !/^seed/i.test(String(s.id || ''));
+  }) : [];
   st.sessions.forEach(function(s){
     if (!s.kind) s.kind = 'weights';
     if (!Array.isArray(s.entries)) s.entries = [];
@@ -2645,6 +2653,10 @@ function normalize(st){
   if (!st.prefs.rest) st.prefs.rest = 120;
   if (!st.prefs.lift) st.prefs.lift = 'bench';
   if (['auto','light','dark'].indexOf(st.prefs.theme) < 0) st.prefs.theme = 'auto';
+  /* v3.9.1 · 화면 밝기 변경 시각 — 클라우드/이 기기 중 더 최근에 고른 값을 쓰기 위한 기준.
+     예전 저장분(themeAt 없음)은 마지막 기록 변경 시각으로 올려 두어 고른 테마가 살아남게 한다 */
+  st.prefs.themeAt = +st.prefs.themeAt || 0;
+  if (!st.prefs.themeAt && st.prefs.theme !== 'auto') st.prefs.themeAt = +(st.sync && st.sync.at) || 1;
   st.today = st.today && typeof st.today === 'object' ? st.today : newToday();
   // 예전 '오늘/내일 풋살' 토글 → 날짜·시간 일정으로 이전
   if (st.today.futsalToday) {
@@ -2808,68 +2820,8 @@ function applyRealHistory(){
   toast('실제 기록 5일치를 넣었어요 · 11/23~11/28');
 }
 
-/* ── 예시 기록: 최근 2주 (상체 분할 + 풋살) ──────────────── */
-function seedHistory(){
-  var out = [];
-  function add(ago, routine, list, note){
-    var date = agoISO(ago);
-    var entries = list.map(function(it){
-      var ex = exOf(it[0]);
-      return {
-        exId: it[0], unit: it[2] || ex.unit || 'kg',
-        opts: { perSide: !!ex.perSide, platesOnly: !!ex.platesOnly },
-        rest: ex.rest || 120, memo: '',
-        sets: it[1].map(function(x){
-          return { kg: x[0], reps: x[1], rpe: x[2] || null, type: x[3] || 'normal', done: true };
-        })
-      };
-    });
-    out.push({ id:'seed' + ago, kind:'weights', date:date, routine:routine, startedAt: date + 'T06:20:00', note: note || '', entries: entries });
-  }
-  add(13, 'chest', [
-    ['smith-incline', [[60,10,8],[60,9,9]]],
-    ['cable-fly', [[15,15,8],[15,12,9]]],
-    ['chest-press', [[85,12,8],[100,10,9]], 'lbs']
-  ]);
-  add(11, 'back', [
-    ['lat-pulldown', [[55,10,8],[55,8,9]]],
-    ['barbell-row', [[50,10,8],[50,9,9]]],
-    ['seated-row', [[45,12,8],[45,12,9]]]
-  ]);
-  add(9, 'shoulder-arms', [
-    ['ohp', [[35,8,8],[35,7,9]]],
-    ['lateral-raise', [[8,15,8],[8,14,9]]],
-    ['pushdown', [[25,12,8],[25,11,9]]],
-    ['db-curl', [[12,12,8],[12,10,9]]]
-  ]);
-  add(7, 'chest', [
-    ['smith-incline', [[65,10,8],[65,8,9],[65,8,10]]],
-    ['cable-fly', [[20.4,15,8],[22.6,12,9]]],
-    ['pec-deck', [[45,12,8],[45,11,9]]]
-  ]);
-  add(6, 'back', [
-    ['lat-pulldown', [[57.5,10,8],[57.5,9,9]]],
-    ['barbell-row', [[52.5,9,9],[50,10,8]]],
-    ['hammer-curl', [[12,12,8],[12,12,9]]]
-  ]);
-  add(4, 'shoulder-arms', [
-    ['ohp', [[35,8,8],[35,7,9]]],
-    ['lateral-raise', [[8,15,8],[8,15,9]]],
-    ['rear-delt', [[5,15,8],[5,15,9]]],
-    ['pushdown', [[27.5,12,8],[27.5,10,9]]]
-  ]);
-  add(2, 'back', [
-    ['barbell-row', [[55,9,8],[55,8,9]]],
-    ['lat-pulldown', [[60,8,8],[60,8,9]]],
-    ['seated-row', [[50,12,8],[50,11,9]]],
-    ['db-curl', [[12.5,10,8],[12.5,9,9]]]
-  ]);
-  var fd = agoISO(1);
-  out.push({ id:'seedfutsal', kind:'futsal', date: fd, startedAt: fd + 'T20:00:00', minutes:90, note:'풋살', entries:[] });
-
-  out.sort(function(a,b){ return a.date < b.date ? -1 : (a.date > b.date ? 1 : 0); });
-  return out;
-}
+/* v3.9.1 · 가짜 예시 기록(seed*) 생성 함수 삭제 — 11/15·17·19·21·20시 풋살이 클라우드에
+   섞여 들어오던 원인이라 다시는 만들 수 없게 했다. */
 
 /* ── 2026-11-28 짐워크 실제 기록 (가슴 3종목) ──────────── */
 const GW_DATE = '2026-11-28';
@@ -3302,9 +3254,11 @@ function applyTheme(){
 }
 function setTheme(t){
   S.prefs.theme = t;
-  /* v3.9 · 화면 밝기도 동기화 대상 — 저장 리비전을 지금으로 찍어 클라우드가 덮어쓰지 않게 */
-  if (!cloud.applying) S.sync = { at: Date.now(), by: cloudClientId() };
+  /* v3.9.1 · 화면 밝기도 동기화 대상 — '마지막으로 바꾼 시각(themeAt)'을 찍고 바로 클라우드로 올린다 */
+  S.prefs.themeAt = Date.now();
+  if (!cloud.applying) S.sync = { at: S.prefs.themeAt, by: cloudClientId() };
   save(); applyTheme();
+  if (!cloud.applying) cloudPush(true);
   if (sheetOpen) openSettings();
   toast(t === 'auto' ? '아이폰 설정을 따라갑니다' : (t === 'light' ? '라이트 모드로 고정' : '다크 모드로 고정'));
 }
@@ -4145,7 +4099,7 @@ function todayHomeHTML(){
         (last.kind === 'futsal' ? (last.minutes || 90) + '분' : fmtNum(sessionVolume(last)) + 'kg') + '</span>'
       : '<span>아직 기록이 없어요 · 첫 운동을 시작해 보세요</span>') +
     '<span class="go">기록</span></button>';
-  h += '<div class="note" style="text-align:center;margin-top:24px;opacity:.75">핏로그 v3.9 · 아이폰 홈 화면에 추가해 쓰세요</div>';
+  h += '<div class="note" style="text-align:center;margin-top:24px;opacity:.75">핏로그 v3.9.1 · 아이폰 홈 화면에 추가해 쓰세요</div>';
   return h;
 }
 
@@ -4900,7 +4854,7 @@ function statsHTML(){
     return '<div class="hist-row"><span class="d">' + fmtDate(s.date) + '</span><span class="n">' + esc(s.kind === 'futsal' ? '풋살' : routineName(s.routine)) + '</span><span class="v">' + (s.kind === 'futsal' ? (s.minutes || 90) + '분' : fmtNum(sessionVolume(s)) + 'kg') + '</span></div>';
   }).join('') : '<div class="note" style="margin:0">기록이 없습니다.</div>') + '</div>';
 
-  h += '<div class="note" style="text-align:center;margin-top:16px;opacity:.8">핏로그 v3.9 · 단일 HTML · 기기 저장 + 클라우드 동기화</div>';
+  h += '<div class="note" style="text-align:center;margin-top:16px;opacity:.8">핏로그 v3.9.1 · 단일 HTML · 기기 저장 + 클라우드 동기화</div>';
   return h;
 }
 
@@ -4954,7 +4908,7 @@ function openSettings(){
     '<button class="tool wide" data-act="reset" style="color:var(--fail)">모든 기록 초기화</button>' +
   '</div>' +
     '<div class="note" style="margin-top:8px">내보낸 파일은 다른 기기에서 그대로 불러올 수 있어요. <b>모든 기록 초기화</b>는 되돌릴 수 없습니다.</div></div>';
-  h += '<div class="det-sec"><h4>정보</h4><div class="note">핏로그 v3.9 · 종목 ' + allExList().length + '개(내 종목 ' + customExList().length + ') · 식단 ' + (S.dietLogs || []).length + '건 · 기록은 이 기기에 저장되고 로그인 시 클라우드에 백업</div></div>';
+  h += '<div class="det-sec"><h4>정보</h4><div class="note">핏로그 v3.9.1 · 종목 ' + allExList().length + '개(내 종목 ' + customExList().length + ') · 식단 ' + (S.dietLogs || []).length + '건 · 기록은 이 기기에 저장되고 로그인 시 클라우드에 백업</div></div>';
   h += '</div>';
   openSheet(h);
 }
@@ -5707,7 +5661,10 @@ function cloudClean(st){
 function cloudMerge(base, other, keepOtherActive){
   var out = JSON.parse(JSON.stringify(base || {}));
   var o = other || {};
-  out.sessions = cloudUnion(out.sessions, o.sessions, bySort);
+  var basePrefs = out.prefs || {};
+  out.sessions = cloudUnion(out.sessions, o.sessions, bySort).filter(function(s){
+    return s && !/^seed/i.test(String(s.id || ''));   /* v3.9.1 · 예전 가짜 기록(seed*) 차단 */
+  });
   out.futsal = cloudUnion(out.futsal, o.futsal, futSort);
   out.dietLogs = cloudUnion(out.dietLogs, o.dietLogs, function(a, b){
     return String(a.date || '') < String(b.date || '') ? -1 : (String(a.date || '') > String(b.date || '') ? 1 : 0);
@@ -5716,9 +5673,18 @@ function cloudMerge(base, other, keepOtherActive){
   out.weights = cloudWeights(out.weights, o.weights);
   out.customExercises = cloudUnion(out.customExercises, o.customExercises, function(a, b){ return String(a.id) < String(b.id) ? -1 : 1; });
   out.setup = Object.assign({}, o.setup || {}, out.setup || {});
-  /* v3.9 · prefs(특히 화면 밝기)는 지금 이 기기 설정을 우선 — 클라우드가 덮어쓰지 않게 */
-  out.prefs = Object.assign({}, o.prefs || {}, out.prefs || {}, (S && S.prefs) || {});
-  if (['auto','light','dark'].indexOf(out.prefs.theme) < 0) out.prefs.theme = 'auto';
+  /* v3.9.1 · 화면 밝기는 '마지막으로 바꾼 시각(themeAt)'이 가장 최근인 쪽을 채택.
+     이 기기가 기본값(themeAt 0)이면 클라우드에서 고른 밝기를 그대로 쓰고,
+     이 기기에서 방금 바꿦으면 그 값이 이긴다(새로고침·재로그인에도 유지) */
+  var lp = (S && S.prefs) || {};
+  out.prefs = Object.assign({}, o.prefs || {}, basePrefs, lp);
+  var pickTheme = lp.theme, pickAt = +lp.themeAt || 0;
+  [basePrefs, o.prefs || {}].forEach(function(pp){
+    var at = +pp.themeAt || 0;
+    if (at > pickAt && ['auto','light','dark'].indexOf(pp.theme) >= 0) { pickTheme = pp.theme; pickAt = at; }
+  });
+  out.prefs.theme = ['auto','light','dark'].indexOf(pickTheme) >= 0 ? pickTheme : 'auto';
+  out.prefs.themeAt = pickAt;
   if (!out.prefs.rest) out.prefs.rest = 120;
   out.active = keepOtherActive ? (o.active || out.active) : (out.active || o.active);
   return out;
@@ -6404,12 +6370,8 @@ function onAction(el){
       break;
 
     case 'seed':
-      if (confirm('최근 2주 예시 데이터로 바꿀까요? 지금 기록은 사라집니다.')) {
-        S.sessions = seedHistory();
-        S.sessions.sort(bySort);
-        save(); closeSheet(); render();
-        toast('예시 데이터를 복원했어요');
-      }
+      /* v3.9.1 · 가짜 예시 기록 복원 경로 제거 (seedHistory 삭제) */
+      toast('예시 데이터는 더 이상 넣지 않아요');
       break;
 
     case 'reset':
@@ -6522,8 +6484,12 @@ document.addEventListener('visibilitychange', function(){
     fi.value = '';
   });
 
+  /* v3.9.1 · 이 기기에 예전 가짜 기록(seed*)이 남아 있으면 지운 결과를 클라우드에도 올린다 */
+  var hadLegacySeed = false;
+  try { var _rawLs = localStorage.getItem(LS_KEY); hadLegacySeed = !!_rawLs && /"id":"seed/i.test(_rawLs); } catch(e){}
   S = loadState();
   applyTheme();
+  if (hadLegacySeed) { S.sync = { at: Date.now(), by: cloudClientId() }; saveLocal(); }
   saveLocal();
   bootReady = true;
   render();
