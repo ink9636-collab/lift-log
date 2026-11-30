@@ -6880,6 +6880,7 @@ function bySort(a, b){
   return (a.startedAt || '') < (b.startedAt || '') ? -1 : 1;
 }
 function startSession(r){
+  homeSel = todayISO();          /* v5 · 다른 날짜를 보다가 시작해도 오늘 세션으로 */
   if (S.active) {
     workoutMode = false; todayShowHome = false; curTab = 'today'; miniHidden = false;
     render(); scrollTop0();
@@ -7883,6 +7884,7 @@ function onAction(el){
 
     case 'resume':
       if (!S.active) break;
+      homeSel = todayISO();
       workoutMode = false; todayShowHome = false; curTab = 'today'; miniHidden = false;
       render(); scrollTop0(); toast('오늘의 운동으로 돌아왔어요');
       break;
