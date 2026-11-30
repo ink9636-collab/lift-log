@@ -1,10 +1,22 @@
-# 핏로그 (fitlog) — 운동 기록 웹앱 (v4.3)
+# 핏로그 (fitlog) — 운동 기록 웹앱 (v4.4)
 
 성원 님 개인용 운동 기록 앱 **핏로그**입니다. 빌드도 서버도 필요 없이 **`index.html` + `assets/*.png`** 만으로 동작합니다.
 (순수 HTML + CSS + Vanilla JS · `localStorage` 저장 · 종목 그림은 3D 일러스트 PNG · 앱 아이콘은 흰 바탕 `fitlog` 워드마크)
 
-- 파일: `work/weight-log-prototype/` · `work/lift-log-repo/` (동일 — `index.html` + `assets/` 52장 = 종목 43 + 부위 5 + 앱 아이콘 2 + 로고·워드마크 2)
+- 파일: `work/weight-log-prototype/` · `work/lift-log-repo/` (동일 — `index.html` + `assets/` 54장 = 종목 45 + 부위 5 + 앱 아이콘 2 + 로고·워드마크 2)
 - 배포: https://ink9636-collab.github.io/lift-log/
+
+---
+
+## 0-4. v4.4 — 어깨 정식 종목 2개에 실제 동작 3D 일러스트 (2026-11-30 오전)
+
+v4.3에서 정식 종목으로 올린 어깨 2종목이 어깨 부위 해부학 아이콘(`part-shoulder`)을 쓰고 있어, 다른 정식 종목처럼 **그 동작을 그린 3D 일러스트**로 바꿨습니다. 부위 아이콘은 `내 종목`(커스텀) 전용으로 남깁니다.
+
+| 항목 | 내용 |
+|---|---|
+| 새 일러스트 2장 | `assets/smith-ohp.png` — 스미스 머신 레일 앞 시트에 앉아 로드 바를 머리 위로 미는 동작(전면·측면 삼각근 초록 하이라이트) · `assets/cs-rear-delt.png` — 인클라인 벤치에 가슴을 대고 엎드려 덤벨 두 개를 옆으로 벌리는 동작(후면 삼각근 하이라이트). 기존 43장과 같은 화풍(회색 근육 마네킹 · 검정 반바지 · 흰 배경 · 연두 하이라이트), 360×270 · 256색 PNG |
+| 그림 연결 | `EX`의 두 종목 `art`를 `'part-shoulder'` → `'smith-ohp'` / `'cs-rear-delt'`로. 커스텀 종목은 그대로 `PART_IMG` 부위 아이콘(`exArtName()`) |
+| 배포/캐시 | `sw.js` 캐시 `fitlog-v4.4.0`, 자산 쿼리 `?v=43` → `?v=44`, 화면·푸터 버전 표기 v4.4 |
 
 ---
 
