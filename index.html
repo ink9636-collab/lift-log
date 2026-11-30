@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Fitlog v5.0.0 · 운동 기록</title>
+<title>Fitlog v5.0.1 · 운동 기록</title>
 <meta name="description" content="성원 님 개인용 운동 기록 앱 Fitlog — 웨이트·풋살 기록 · 세트 유형 · 휴식 타이머 · 종목 도감 · 주간 분석">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
@@ -12,17 +12,17 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <!-- PWA / 홈 화면 추가용 -->
-<link rel="manifest" href="./manifest.webmanifest?v=50">
+<link rel="manifest" href="./manifest.webmanifest?v=51">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Fitlog">
 <meta name="application-name" content="Fitlog">
-<link rel="apple-touch-icon" sizes="180x180" href="./assets/app-icon-180.png?v=50">
-<link rel="apple-touch-icon" sizes="512x512" href="./assets/app-icon.png?v=50">
-<link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png?v=50">
-<link rel="icon" type="image/png" sizes="512x512" href="./assets/fitlog-logo.png?v=50">
-<link rel="shortcut icon" href="./assets/fitlog-logo.png?v=50">
+<link rel="apple-touch-icon" sizes="180x180" href="./assets/app-icon-180.png?v=51">
+<link rel="apple-touch-icon" sizes="512x512" href="./assets/app-icon.png?v=51">
+<link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png?v=51">
+<link rel="icon" type="image/png" sizes="512x512" href="./assets/fitlog-logo.png?v=51">
+<link rel="shortcut icon" href="./assets/fitlog-logo.png?v=51">
 <style>
 /* ── tokens · light (기본) ─────────────────────────────── */
 :root{
@@ -1762,7 +1762,7 @@ button, [data-act]{ cursor:pointer; }
 }
 
 /* ══════════════════════════════════════════════════════════════════
-   v5.0.0 · PLAB 디자인 시스템 (plabfootball.com 참고)
+   v5.0.0~5.0.1 · PLAB 디자인 시스템 (plabfootball.com 참고)
    순백 서피스 · 1px #EAEBE5 보더 · 16px 라운딩 · Pretendard
    브랜드 블랙 #060714 / 라임 #A6F56F / 소프트 그린 #EDF9E5
    ══════════════════════════════════════════════════════════════════ */
@@ -2299,6 +2299,125 @@ html[data-theme="dark"] .wo-chip.dark{ color:#060714; }
   :root:not([data-theme="light"]) .wo-chip.dark{ color:#060714; }
 }
 .cal-wd.sat{ color:#1D6FE8; }
+
+/* ══════════════════════════════════════════════════════════════════
+   v5.0.1 · 여백 · 가독성 — "카드들이 너무 촘촘하고 빼곡해서 가독성이
+   좋지 않아요" 피드백 반영. 구조는 그대로 두고 섹션 간격 → 카드 패딩 →
+   항목 간 gap → 줄간격 순서로 숨 쉴 공간을 넓힌다(플랩풋볼의 여백감).
+   ══════════════════════════════════════════════════════════════════ */
+
+/* 화면 여백 */
+.view{ padding:12px 16px calc(var(--pill-bottom) + 96px); }
+.view.tl{ padding:0 16px calc(196px + env(safe-area-inset-bottom)); }
+
+/* ── 홈: 날짜 스트립 ───────────────────────────────────────────── */
+.v5-strip{ gap:8px; padding:6px 16px 12px; }
+.v5-day{ width:48px; height:65px; gap:7px; }
+.v5-day .wd{ font-size:11px; }
+.v5-day .dd{ font-size:17px; }
+
+/* ── 홈: 오늘의 요약 히어로 (밀도 정리) ───────────────────────── */
+.v5-hero{ margin-top:14px; padding:21px 19px 19px; border-radius:20px; }
+.vh-top{ gap:10px; }
+.vh-k{ font-size:12.5px; }
+.vh-badge{ padding:6px 10px; }
+.vh-main{ margin-top:17px; gap:12px; }
+.vh-vol b{ font-size:34px; letter-spacing:-1.7px; }
+.vh-vol span{ font-size:13.5px; }
+.vh-side{ font-size:12.5px; line-height:1.5; }
+.vh-meta{ margin-top:11px; font-size:12.5px; font-weight:700; letter-spacing:-.1px;
+  color:rgba(255,255,255,.55); position:relative; z-index:1; }
+.vh-bars{ gap:14px; margin-top:18px; padding-top:16px; border-top:1px solid rgba(255,255,255,.10); }
+.vh-bar{ gap:10px; }
+.vh-bar > span{ flex:0 0 40px; font-size:12px; }
+.vh-track{ height:7px; }
+.vh-bar > b{ min-width:90px; font-size:12.5px; }
+.vh-week{ display:none; }
+.v5-hero .vh-cap{ display:none; }
+
+/* ── 섹션 헤더 ────────────────────────────────────────────────── */
+.sec{ margin:32px 2px 12px; gap:10px; }
+.sec h2{ font-size:15.5px; line-height:1.3; }
+.sec .hint{ font-size:12.5px; line-height:1.3; }
+.sec .sec-link{ flex:none; display:inline-flex; align-items:center; padding:8px 2px 8px 10px; margin:-8px 0;
+  font-size:13px; font-weight:850; letter-spacing:-.2px; color:var(--lime-text);
+  touch-action:manipulation; cursor:pointer; }
+.sec .sec-link:active{ opacity:.55; }
+
+/* ── 홈: 빠른 시작 칩 ────────────────────────────────────────── */
+.v5-chips{ gap:8px; padding:3px 16px 5px; }
+.v5-chip{ height:41px; padding:0 16px; }
+
+/* ── 홈: 그날 운동 리스트 ─────────────────────────────────────── */
+.v5-list{ gap:10px; }
+.v5-row{ padding:14px 13px; gap:13px; border-radius:18px; }
+.v5-thumb{ width:54px; height:54px; }
+.v5-row-main .top b{ font-size:15px; line-height:1.3; }
+.v5-row-main .meta{ margin-top:5px; font-size:12.5px; line-height:1.5; }
+.v5-empty{ padding:19px 18px; gap:13px; }
+.v5-empty b{ line-height:1.4; }
+.v5-empty span{ margin-top:4px; line-height:1.5; }
+
+/* ── 공통 카드 · 식단 · 체중 ──────────────────────────────────── */
+.card{ padding:18px; border-radius:18px; }
+.diet-card{ padding:17px; border-radius:18px; margin-bottom:16px; }
+.dt-top{ gap:10px; }
+.dt-top .k{ line-height:1.35; }
+.dt-bars{ gap:11px; margin-top:13px; }
+.dt-line{ grid-template-columns:44px 1fr 62px; gap:10px; line-height:1.4; }
+.dt-track{ height:7px; }
+.dt-foot{ gap:8px; margin-top:14px; }
+.dt-add, .dt-crea{ padding:11px 12px; line-height:1.3; }
+.wt-quick{ padding:17px 16px 15px; margin-bottom:16px; border-radius:18px; }
+.wq-top{ gap:10px; line-height:1.4; }
+.wq-row{ gap:7px; margin-top:13px; }
+.wq-field{ height:46px; }
+.wq-foot{ margin-top:11px; line-height:1.45; }
+
+/* ── 풋살 · 완료 카드 ─────────────────────────────────────────── */
+.fut-card{ padding:15px 15px; gap:12px; border-radius:18px; margin-top:10px; }
+.fut-card .ft b{ line-height:1.35; }
+.fut-card .ft small{ margin-top:4px; line-height:1.45; display:block; }
+.done-card{ padding:16px; border-radius:18px; }
+.home-link{ padding:14px 15px; line-height:1.45; }
+.home-link span{ line-height:1.45; }
+
+/* ── 기록 · 분석 · 달력 카드 ──────────────────────────────────── */
+.sess{ padding:16px; margin-top:12px; border-radius:18px; line-height:1.45; }
+.kpi{ padding:16px 15px; border-radius:18px; }
+.lib-card{ border-radius:18px; }
+.day-diet{ padding:17px; border-radius:18px; }
+.dd-bars{ gap:11px; margin-top:12px; }
+.dd-meals{ margin-top:12px; padding-top:10px; gap:8px; }
+.dd-meal{ line-height:1.5; }
+.dd-foot{ gap:8px; margin-top:14px; }
+.dd-tag{ padding:6px 10px; }
+.dd-empty{ margin-top:10px; line-height:1.5; }
+.xcard{ padding:14px; margin-bottom:11px; border-radius:18px; }
+.xmain .xmeta{ margin-top:5px; line-height:1.45; }
+.srow{ padding:13px 12px; border-radius:18px; }
+
+/* ── 시트(모달) ───────────────────────────────────────────────── */
+.sheet-head{ padding:8px 20px 14px; gap:12px; }
+.sheet-head h2{ font-size:18px; line-height:1.35; }
+.sheet-head p{ margin-top:5px; font-size:13.5px; line-height:1.5; }
+.sheet-body{ padding:16px 20px calc(28px + env(safe-area-inset-bottom)); }
+.pick-row{ padding:11px 0; gap:12px; }
+.pick-t b{ line-height:1.35; }
+.pick-t span{ margin-top:3px; line-height:1.45; }
+.det-sec{ margin-top:18px; }
+.det-sec h4{ margin-bottom:10px; line-height:1.35; }
+.fut-row{ padding:13px 0; gap:12px; }
+.fut-row .ft b{ line-height:1.35; }
+.fut-row .ft span{ margin-top:3px; line-height:1.45; }
+.fut-form{ gap:12px; }
+.fut-save{ margin-top:14px; padding:14px; line-height:1.3; }
+.preset{ padding:11px 12px; gap:3px; }
+.note{ line-height:1.6; }
+
+/* 터치 반응 — 아이폰에서 300ms 지연 없이 바로 눌리게 */
+.fut-card, .v5-row, .diet-card, .home-link, .done-card, .wt-quick, .day-diet, .xcard, .sess,
+.v5-empty, .sec .sec-link, .dt-add, .dt-crea, .wq-step, .wq-save{ touch-action:manipulation; }
 </style>
 </head>
 <body>
@@ -2330,7 +2449,7 @@ html[data-theme="dark"] .wo-chip.dark{ color:#060714; }
 </defs></svg>
 <div class="app" id="app">
   <header class="topbar" id="topbar">
-    <img class="logo" src="./assets/fitlog-mark.png?v=50" alt="Fitlog">
+    <img class="logo" src="./assets/fitlog-mark.png?v=51" alt="Fitlog">
     <div class="brand">
       <p class="hd-date" id="hdrSub">운동 기록</p>
     </div>
@@ -4509,7 +4628,7 @@ function normalHeaderHTML(){
     ? '<div class="hdr-badge live"><span class="pulse"></span><span id="hdrTimer">' + fmtClock(sessionElapsed(S.active)) + '</span></div>'
     : '<div class="hdr-badge">이번 주 ' + weeklyFreq() + '회</div>';
   var sub = live ? (routineName(S.active.routine) + ' 진행 중') : fmtDateLong(todayISO());
-  return '<img class="logo" src="./assets/fitlog-mark.png?v=50" alt="Fitlog">' +
+  return '<img class="logo" src="./assets/fitlog-mark.png?v=51" alt="Fitlog">' +
     '<div class="brand"><p class="hd-name">Fitlog</p></div>' +
     badge +
     '<button class="ico-btn" data-act="settings" aria-label="설정">' +
@@ -5558,34 +5677,19 @@ function homeSummaryHTML(){
   var kp = ds.n ? clamp(kcalPct(ds.kcal, g.kcal), 0, 100) : 0;
   var pp = clamp(dietPct(ds.protein, g.protein), 0, 100);
   var over = ds.n > 0 && kcalOver(ds.kcal, g.kcal);
-  /* 이번 주 볼륨 막대 (월~일) */
-  var start = weekStartISO(), bars = '', wsum = 0, mx = 0, arr = [];
-  for (var i = 0; i < 7; i++) {
-    var iso = shiftISO(start, i), v = dayVolume(iso);
-    arr.push({ iso: iso, v: v }); wsum += v; if (v > mx) mx = v;
-  }
-  arr.forEach(function(d){
-    var pct = mx > 0 && d.v > 0 ? Math.max(8, d.v / mx * 100) : 3;
-    bars += '<span class="wb' + (d.v > 0 ? ' has' : '') + (d.iso === tISO ? ' today' : '') +
-      '"><i style="height:' + pct.toFixed(1) + '%"></i></span>';
-  });
+  /* v5.0.1 · 히어로 정보 밀도 정리 — 핵심(볼륨·운동 횟수·칼로리/단백질 게이지)만 남기고
+     세트·종목은 한 줄 메타로, 주간 막대·중복 캡션은 뺐습니다(헤더의 ‘이번 주 N회’와 중복). */
   var h = '<div class="v5-hero rise">' +
     '<div class="vh-top"><span class="vh-k">' + (isT ? '오늘의 요약' : fmtDateLong(date) + ' 요약') + '</span>' +
       '<span class="vh-badge">' + goalModeInfo(g.mode).label + ' ' + fmtNum(g.kcal) + ' · ' + g.protein + 'g</span></div>' +
     '<div class="vh-main"><div class="vh-vol"><b>' + fmtNum(vol) + '</b><span>kg</span></div>' +
       '<div class="vh-side">' + (ws ? ws + '회 운동' : (isT && S.active ? '운동 중' : '운동 전')) + '</div></div>' +
-    '<div class="vh-nums">' +
-      '<div><span>완료 세트</span><b>' + sets + '<small>세트</small></b></div>' +
-      '<div><span>종목</span><b>' + exN + '<small>종목</small></b></div>' +
-      '<div><span>이번 주</span><b>' + weekN + '<small>회</small></b></div>' +
-    '</div>' +
+    '<div class="vh-meta">' + (ws ? '완료 ' + sets + '세트 · ' + exN + '종목' : '아직 기록한 운동이 없어요') + '</div>' +
     '<div class="vh-bars">' +
       '<div class="vh-bar"><span>칼로리</span><div class="vh-track"><i style="width:' + kp.toFixed(1) + '%' +
         (over ? ';background:#FF7A5C' : '') + '"></i></div><b>' + fmtNum(ds.kcal) + '<small> / ' + fmtNum(g.kcal) + '</small></b></div>' +
       '<div class="vh-bar"><span>단백질</span><div class="vh-track"><i style="width:' + pp.toFixed(1) + '%"></i></div><b>' + Math.round(ds.protein) + '<small> / ' + g.protein + 'g</small></b></div>' +
     '</div>' +
-    '<div class="vh-week">' + bars + '</div>' +
-    '<div class="vh-cap">이번 주 ' + fmtNum(wsum) + 'kg · 월~일 볼륨</div>' +
   '</div>';
   return h;
 }
@@ -5627,7 +5731,7 @@ function dayWorkoutListHTML(date){
     var isF = s.kind === 'futsal';
     var part = isF ? null : s.routine;
     var thumb = (!isF && part && PART_IMG[part])
-      ? '<img src="./assets/' + PART_IMG[part] + '.png?v=50" alt="" decoding="async">'
+      ? '<img src="./assets/' + PART_IMG[part] + '.png?v=51" alt="" decoding="async">'
       : '<span class="ball-ic">⚽</span>';
     var title = isF ? '풋살' : routineName(s.routine);
     var meta = isF
@@ -5657,8 +5761,9 @@ function todayHomeHTML(){
   h += dietCardHTML(homeSel);
   h += '<div class="sec"><h2>체중</h2><span class="hint">목표 ' + fmtW(dietGoal().weight) + 'kg</span></div>';
   h += quickWeightHTML(homeSel);
-  h += '<div class="sec"><h2>풋살 일정</h2><span class="hint">' +
-    (futUpcoming().length ? '예정 ' + futUpcoming().length + '건' : '등록하기') + '</span></div>';
+  h += '<div class="sec"><h2>풋살 일정</h2>' +
+    '<button class="sec-link" data-act="futsal">' +
+    (futUpcoming().length ? '예정 ' + futUpcoming().length + '건 · 변경' : '등록하기') + '</button></div>';
   h += futsalCardHTML();
   var last = S.sessions.slice(-1)[0];
   h += '<button class="home-link" data-act="tab" data-tab="record">' + ICON.lift +
@@ -5667,7 +5772,7 @@ function todayHomeHTML(){
         (last.kind === 'futsal' ? (last.minutes || 90) + '분' : fmtNum(sessionVolume(last)) + 'kg') + '</span>'
       : '<span>아직 기록이 없어요 · 첫 운동을 시작해 보세요</span>') +
     '<span class="go">기록</span></button>';
-  h += '<div class="note" style="text-align:center;margin-top:22px;opacity:.7">Fitlog v5.0.0 · 아이폰 홈 화면에 추가해 쓰세요</div>';
+  h += '<div class="note" style="text-align:center;margin-top:22px;opacity:.7">Fitlog v5.0.1 · 아이폰 홈 화면에 추가해 쓰세요</div>';
   return h;
 }
 
@@ -6536,7 +6641,7 @@ function statsHTML(){
     return '<div class="hist-row"><span class="d">' + fmtDate(s.date) + '</span><span class="n">' + esc(s.kind === 'futsal' ? '풋살' : routineName(s.routine)) + '</span><span class="v">' + (s.kind === 'futsal' ? (s.minutes || 90) + '분' : fmtNum(sessionVolume(s)) + 'kg') + '</span></div>';
   }).join('') : '<div class="note" style="margin:0">기록이 없습니다.</div>') + '</div>';
 
-  h += '<div class="note" style="text-align:center;margin-top:16px;opacity:.8">Fitlog v5.0.0 · 단일 HTML · 기기 저장 + 클라우드 동기화</div>';
+  h += '<div class="note" style="text-align:center;margin-top:16px;opacity:.8">Fitlog v5.0.1 · 단일 HTML · 기기 저장 + 클라우드 동기화</div>';
   return h;
 }
 
@@ -6549,12 +6654,15 @@ function openSheet(html){
   c.innerHTML = html;
   document.getElementById('sheetRoot').classList.add('on');
   sheetOpen = true;
+  _sheetOpenedAt = Date.now();
 }
 function closeSheet(){
   if (!sheetOpen) return;
   document.getElementById('sheetRoot').classList.remove('on');
   sheetOpen = false;
 }
+/* v5.0.1 · 시트를 연 탭이 배경(닫기)까지 함께 눌러 시트가 바로 닫히는 경우 방지 */
+var _sheetOpenedAt = 0;
 function sheetHead(title, sub){
   return '<div class="sheet-head"><div style="flex:1"><h2>' + title + '</h2>' + (sub ? '<p>' + sub + '</p>' : '') + '</div>' +
     '<button class="sheet-close" data-act="close-sheet" aria-label="닫기">✕</button></div>';
@@ -6597,7 +6705,7 @@ function openSettings(){
     '<button class="tool wide" data-act="reset" style="color:var(--fail)">모든 기록 초기화</button>' +
   '</div>' +
     '<div class="note" style="margin-top:8px">내보낸 파일은 다른 기기에서 그대로 불러올 수 있어요. <b>모든 기록 초기화</b>는 되돌릴 수 없습니다.</div></div>';
-  h += '<div class="det-sec"><h4>정보</h4><div class="note">Fitlog v5.0.0 · 종목 ' + allExList().length + '개(내 종목 ' + customExList().length + ') · 식단 ' + (S.dietLogs || []).length + '건 · 기록은 이 기기에 저장되고 로그인 시 클라우드에 백업</div></div>';
+  h += '<div class="det-sec"><h4>정보</h4><div class="note">Fitlog v5.0.1 · 종목 ' + allExList().length + '개(내 종목 ' + customExList().length + ') · 식단 ' + (S.dietLogs || []).length + '건 · 기록은 이 기기에 저장되고 로그인 시 클라우드에 백업</div></div>';
   h += '</div>';
   openSheet(h);
 }
@@ -7672,7 +7780,8 @@ function onAction(el){
       break;
 
     case 'close-sheet':
-      closeSheet();
+      /* v5.0.1 · 시트가 열린 직후의 탭은 무시(연 탭이 배경까지 닿아 바로 닫히는 것 방지) */
+      if (Date.now() - _sheetOpenedAt > 260) closeSheet();
       break;
 
     case 'theme':
@@ -8216,24 +8325,35 @@ function onAction(el){
   } catch(err){ try{ toast("동작 오류: " + (err && err.message ? err.message : err)); }catch(e){} }
 }
 
-var _lastTouchActAt = 0, _tx = 0, _ty = 0;
+var _lastTouchActAt = 0, _touchActEl = null, _tx = 0, _ty = 0;
 document.addEventListener('touchstart', function(ev){
   if (ev.touches && ev.touches[0]) { _tx = ev.touches[0].clientX; _ty = ev.touches[0].clientY; }
 }, { passive: true });
+/* v5.0.1 · 아이폰에서 버튼이 "안 먹히는" 문제 —
+   아이폰 사파리는 탭 뒤에 만들어지는 합성 click을 상황에 따라 흘리기도 한다
+   (가로 스크롤 칩 줄 안쪽 버튼, 시트가 열리며 화면이 바뀌는 순간 등).
+   그래서 탭·날짜만이 아니라 모든 [data-act] 버튼을 touchend에서 바로 처리하고,
+   바로 그 버튼에서 뒤따라오는 합성 click만 무시한다(다른 버튼 탭은 그대로 동작).
+   입력칸(input·textarea·select·label)을 누른 경우는 건드리지 않는다. */
 document.addEventListener('touchend', function(ev){
   var t = ev.changedTouches && ev.changedTouches[0];
   if (!t) return;
   if (Math.abs(t.clientX - _tx) > 12 || Math.abs(t.clientY - _ty) > 12) return;
-  var el = ev.target && ev.target.closest ? ev.target.closest('[data-act]') : null;
-  if (!el || !el.classList || (!el.classList.contains('tab') && !el.classList.contains('v4-day'))) return;
+  var tg = ev.target;
+  if (tg && tg.closest && tg.closest('input,textarea,select,label')) return;
+  var el = tg && tg.closest ? tg.closest('[data-act]') : null;
+  if (!el) return;
   _lastTouchActAt = Date.now();
+  _touchActEl = el;
   ev.preventDefault();
   onAction(el);
 }, { passive: false });
 document.addEventListener('click', function(ev){
-  if (Date.now() - _lastTouchActAt < 400) return;
   var el = ev.target && ev.target.closest ? ev.target.closest('[data-act]') : null;
   if (!el) return;
+  /* 방금 touchend에서 이미 처리한 같은 버튼의 합성 click만 무시 */
+  if (_touchActEl && Date.now() - _lastTouchActAt < 700 &&
+      (_touchActEl === el || _touchActEl.contains(ev.target))) return;
   ev.preventDefault();
   onAction(el);
 });
