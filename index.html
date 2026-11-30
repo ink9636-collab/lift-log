@@ -3241,9 +3241,18 @@ function normalize(st){
   st.dietGoal.kcal = +st.dietGoal.kcal > 0 ? +st.dietGoal.kcal : 2350;
   st.dietGoal.protein = +st.dietGoal.protein > 0 ? +st.dietGoal.protein : 140;
   st.dietGoal.weight = +st.dietGoal.weight > 0 ? +st.dietGoal.weight : 66.5;
-  /* v4.3 · 지금은 린매스업 구간(1월 말까지) — 2월부터 다이어트로 다시 바꾼다 */
+  /* v4.3 · 지금은 린매스업 구간(1월 말까지) — 2월부터 다이어트로 다시 바꾼다.
+     모드가 없는 예전 저장분이 다이어트 기본값(2,000/135) 그대로면 린매스업 목표로 전환한다. */
   if (GOAL_MODES.indexOf(String(st.dietGoal.mode || '')) < 0) {
-    st.dietGoal.mode = (+st.dietGoal.kcal >= 2200) ? 'lean' : 'diet';
+    if (+st.dietGoal.kcal >= 2200) {
+      st.dietGoal.mode = 'lean';
+    } else if (+st.dietGoal.kcal === 2000 && +st.dietGoal.protein === 135) {
+      st.dietGoal.kcal = 2350;
+      st.dietGoal.protein = 140;
+      st.dietGoal.mode = 'lean';
+    } else {
+      st.dietGoal.mode = 'diet';
+    }
   }
   dietSeedOnce(st);
   /* v3.7 동기화 리비전 (이 기기 기록이 마지막으로 바뀐 시각) */
