@@ -1757,6 +1757,71 @@ button, [data-act]{ cursor:pointer; }
 @media (prefers-reduced-motion:reduce){
   *{animation-duration:.001ms!important;transition-duration:.001ms!important}
 }
+
+/* Home · workout-first layout */
+.v4-week {
+  gap: 4px;
+  padding: 8px 4px;
+  background: var(--surface-2);
+  border-radius: 16px;
+}
+.workout-hero {
+  padding: clamp(16px, 4vw, 28px);
+  margin: 16px 0 22px;
+  color: #fff;
+  background: #123da4;
+  border-radius: 20px;
+}
+.workout-hero .v4-lead {
+  margin: 0 0 16px;
+  flex-wrap: wrap;
+}
+.workout-hero .v4-lead h2 {
+  color: inherit;
+  font-size: clamp(22px, 5.4vw, 34px);
+  letter-spacing: -.04em;
+}
+.workout-hero .v4-lead h2 em {
+  color: #d5e7ff;
+}
+.workout-hero .v4-lead-r > button,
+.workout-hero .v4-lead-r > [role="button"] {
+  color: #fff;
+  background: #204db6;
+  border: 1px solid #86a8f3;
+}
+.workout-start {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 16px;
+  color: #123da4;
+  background: #fff;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 850;
+  text-align: center;
+}
+.workout-start:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+.workout-section {
+  margin-bottom: 24px;
+}
+.workout-section .sec h2,
+.workout-overview .sec h2 {
+  color: var(--txt);
+  font-size: 19px;
+  letter-spacing: -.03em;
+}
+.workout-section .rbtn {
+  border-radius: 14px;
+  box-shadow: none;
+}
+.workout-section .rbtn b {
+  padding-top: 10px;
+}
+
 </style>
 </head>
 <body>
@@ -5023,15 +5088,20 @@ function todayHomeHTML(){
   var h = '';
   if (S.active) h += liveBannerHTML();
   h += weekStripHTML();
-  h += '<div class="v4-lead"><h2>오늘은 <em>' + esc(adv.recName) + '</em> 어때요?</h2>' +
+  h += '<section class="workout-hero"><div class="v4-lead"><h2>오늘은 <em>' + esc(adv.recName) + '</em> 어때요?</h2>' +
     '<div class="v4-lead-r">' + cloudChipHTML() +
     '<button class="v4-cond" data-act="cond">컨디션</button></div></div>';
-  h += '<div class="v4-dash">' + weekVolHTML() + recoveryDashHTML() + '</div>';
+  if (!S.active) {
+    h += '<button class="workout-start" data-act="start" data-r="' + esc(adv.routine) + '">추천 운동 시작</button>';
+  }
+  h += '</section>';
   h += todayDoneCardHTML();
+  h += '<section class="workout-section"><div class="sec"><h2>빠른 시작</h2></div>' +
+    routineGridHTML(adv.routine) + '</section>';
+  h += '<section class="workout-overview"><div class="sec"><h2>운동 현황</h2></div>' +
+    '<div class="v4-dash">' + weekVolHTML() + recoveryDashHTML() + '</div></section>';
   h += dietCardHTML();
   h += quickWeightHTML(todayISO());
-  h += '<div class="sec"><h2>빠른 시작</h2><span class="hint">가슴 · 등 · 어깨 · 팔</span></div>';
-  h += routineGridHTML(adv.routine);
   h += '<div class="sec"><h2>풋살 일정</h2><span class="hint">' +
     (futUpcoming().length ? '예정 ' + futUpcoming().length + '건' : '등록하기') + '</span></div>';
   h += futsalCardHTML();
