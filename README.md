@@ -1,10 +1,25 @@
-# 핏로그 (fitlog) — 운동 기록 웹앱 (v4.4)
+# Fitlog — 운동 기록 웹앱 (v4.5)
 
-성원 님 개인용 운동 기록 앱 **핏로그**입니다. 빌드도 서버도 필요 없이 **`index.html` + `assets/*.png`** 만으로 동작합니다.
-(순수 HTML + CSS + Vanilla JS · `localStorage` 저장 · 종목 그림은 3D 일러스트 PNG · 앱 아이콘은 흰 바탕 `fitlog` 워드마크)
+성원 님 개인용 운동 기록 앱 **Fitlog**입니다. 빌드도 서버도 필요 없이 **`index.html` + `assets/*.png`** 만으로 동작합니다.
+(순수 HTML + CSS + Vanilla JS · `localStorage` 저장 · 종목 그림은 3D 일러스트 PNG · 앱 아이콘은 흰 바탕 + 검정 물결 심볼)
 
-- 파일: `work/weight-log-prototype/` · `work/lift-log-repo/` (동일 — `index.html` + `assets/` 54장 = 종목 45 + 부위 5 + 앱 아이콘 2 + 로고·워드마크 2)
+- 파일: `work/weight-log-prototype/` · `work/lift-log-repo/` (동일 — `index.html` + `manifest.webmanifest` + `assets/` 58장 = 종목 45 + 부위 5 + 앱 아이콘·로고 8(앱 아이콘 512·180·192·1024·maskable · 파비콘 · 헤더 마크 · 예전 워드마크))
 - 배포: https://ink9636-collab.github.io/lift-log/
+
+---
+
+## 0-5. v4.5 — 로고 흑백 반전(흰 바탕 · 검정 심볼) · 앱 이름 Fitlog (2026-11-30 오후)
+
+성원 님이 보내온 로고 이미지(검정 바탕 + 흰 물결 심볼)를 그대로 반전해 앱 아이콘·파비콘·홈 화면 아이콘·헤더 로고로 쓰고, 앱 이름을 `핏로그`에서 `Fitlog`로 바꿨습니다.
+
+| 항목 | 내용 |
+|---|---|
+| 로고 원본 | `attachments/2026-11-30/f800945c17fc57e649faa013e1c7be26-...jpg` (951×1081 · 캡처 테두리 1px 흰 실선 제거 후 사용) |
+| 반전 처리 | 밝기를 알파로 쓰고 레벨 커브(60→200, smoothstep)로 이진화 — JPEG 잡음 제거 + 가장자리 안티앨리어싱 유지. 순수 `#FFFFFF` 배경 + 순수 `#000000` 심볼, 심볼 폭 66%로 1:1 캔버스 중앙 배치 |
+| 아이콘 파일 | `assets/app-icon.png`(512) · `app-icon-180.png` · `app-icon-192.png` · `app-icon-1024.png` · `app-icon-maskable.png`(여백 54%, 안전영역) · `fitlog-logo.png`(파비콘 512) · `fitlog-mark.png`(헤더용 투명 PNG, 다크에서 CSS `invert(1)`로 흰 심볼) |
+| PWA | 인라인 data URI 매니페스트 → `manifest.webmanifest` 파일로 분리(`name`/`short_name` = Fitlog, icons 192/512/maskable, background·theme `#ffffff`) · `apple-touch-icon` 180·512 교체 · `rel="icon"` 192·512 + `shortcut icon` |
+| 앱 이름 | `<title>` · `apple-mobile-web-app-title` · manifest · 홈/설정/정보 푸터 문구까지 `Fitlog` |
+| 배포/캐시 | `sw.js` 캐시 `fitlog-v4.5.0`, 아이콘·매니페스트 쿼리 `?v=45`, 화면·푸터 버전 표기 v4.5 |
 
 ---
 

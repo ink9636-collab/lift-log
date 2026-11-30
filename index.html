@@ -3,20 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>핏로그 v4.4 · 운동 기록</title>
-<meta name="description" content="성원 님 개인용 운동 기록 앱 핏로그 — 웨이트·풋살 기록 · 세트 유형 · 휴식 타이머 · 종목 도감 · 주간 분석">
+<title>Fitlog v4.5 · 운동 기록</title>
+<meta name="description" content="성원 님 개인용 운동 기록 앱 Fitlog — 웨이트·풋살 기록 · 세트 유형 · 휴식 타이머 · 종목 도감 · 주간 분석">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b0d10" media="(prefers-color-scheme: dark)">
 <!-- PWA / 홈 화면 추가용 -->
-<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22%ED%95%8F%EB%A1%9C%EA%B7%B8%22%2C%22short_name%22%3A%22%ED%95%8F%EB%A1%9C%EA%B7%B8%22%2C%22display%22%3A%22standalone%22%2C%22orientation%22%3A%22portrait%22%2C%22start_url%22%3A%22.%2F%22%2C%22background_color%22%3A%22%23080b0c%22%2C%22theme_color%22%3A%22%23080b0c%22%7D">
+<link rel="manifest" href="./manifest.webmanifest?v=45">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="핏로그">
-<link rel="apple-touch-icon" sizes="180x180" href="./assets/app-icon-180.png?v=44">
-<link rel="apple-touch-icon" sizes="512x512" href="./assets/app-icon.png?v=44">
-<link rel="icon" type="image/png" href="./assets/fitlog-logo.png?v=44">
+<meta name="apple-mobile-web-app-title" content="Fitlog">
+<meta name="application-name" content="Fitlog">
+<link rel="apple-touch-icon" sizes="180x180" href="./assets/app-icon-180.png?v=45">
+<link rel="apple-touch-icon" sizes="512x512" href="./assets/app-icon.png?v=45">
+<link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png?v=45">
+<link rel="icon" type="image/png" sizes="512x512" href="./assets/fitlog-logo.png?v=45">
+<link rel="shortcut icon" href="./assets/fitlog-logo.png?v=45">
 <style>
 /* ── tokens · light (기본) ─────────────────────────────── */
 :root{
@@ -1348,7 +1351,7 @@ body{ background-image:none; background-color:var(--bg); }
   position:relative; z-index:70;
 }
 .logo{
-  width:auto; height:22px; border-radius:0; border:0; box-shadow:none;
+  width:auto; height:26px; border-radius:0; border:0; box-shadow:none;
   background:transparent; padding:0; object-fit:contain; flex:none;
 }
 @media (prefers-color-scheme: dark){ .logo{ filter:invert(1); } }
@@ -1785,7 +1788,7 @@ button, [data-act]{ cursor:pointer; }
 </defs></svg>
 <div class="app" id="app">
   <header class="topbar" id="topbar">
-    <img class="logo" src="./assets/fitlog-word.png?v=44" alt="fitlog">
+    <img class="logo" src="./assets/fitlog-mark.png?v=45" alt="Fitlog">
     <div class="brand">
       <p class="hd-date" id="hdrSub">운동 기록</p>
     </div>
@@ -1842,7 +1845,7 @@ button, [data-act]{ cursor:pointer; }
 </div>
 <script>
 /* ============================================================
-   핏로그 v3 — 오늘의 운동 리스트 중심 화면 + 라이트/다크 자동 테마
+   Fitlog v3 — 오늘의 운동 리스트 중심 화면 + 라이트/다크 자동 테마
    단일 파일 · localStorage · 인라인 SVG · 외부 의존성 없음
    ============================================================ */
 
@@ -3962,7 +3965,7 @@ function normalHeaderHTML(){
     ? '<div class="hdr-badge live"><span class="pulse"></span><span id="hdrTimer">' + fmtClock(sessionElapsed(S.active)) + '</span></div>'
     : '<div class="hdr-badge">이번 주 ' + weeklyFreq() + '회</div>';
   var sub = live ? (routineName(S.active.routine) + ' 진행 중') : fmtDateLong(todayISO());
-  return '<img class="logo" src="./assets/fitlog-word.png?v=44" alt="fitlog">' +
+  return '<img class="logo" src="./assets/fitlog-mark.png?v=45" alt="Fitlog">' +
     '<div class="brand"><p class="hd-date">' + esc(sub) + '</p></div>' +
     badge +
     '<button class="ico-btn" data-act="settings" aria-label="설정">' +
@@ -5039,7 +5042,7 @@ function todayHomeHTML(){
         (last.kind === 'futsal' ? (last.minutes || 90) + '분' : fmtNum(sessionVolume(last)) + 'kg') + '</span>'
       : '<span>아직 기록이 없어요 · 첫 운동을 시작해 보세요</span>') +
     '<span class="go">기록</span></button>';
-  h += '<div class="note" style="text-align:center;margin-top:24px;opacity:.75">핏로그 v4.4 · 아이폰 홈 화면에 추가해 쓰세요</div>';
+  h += '<div class="note" style="text-align:center;margin-top:24px;opacity:.75">Fitlog v4.5 · 아이폰 홈 화면에 추가해 쓰세요</div>';
   return h;
 }
 
@@ -5904,7 +5907,7 @@ function statsHTML(){
     return '<div class="hist-row"><span class="d">' + fmtDate(s.date) + '</span><span class="n">' + esc(s.kind === 'futsal' ? '풋살' : routineName(s.routine)) + '</span><span class="v">' + (s.kind === 'futsal' ? (s.minutes || 90) + '분' : fmtNum(sessionVolume(s)) + 'kg') + '</span></div>';
   }).join('') : '<div class="note" style="margin:0">기록이 없습니다.</div>') + '</div>';
 
-  h += '<div class="note" style="text-align:center;margin-top:16px;opacity:.8">핏로그 v4.4 · 단일 HTML · 기기 저장 + 클라우드 동기화</div>';
+  h += '<div class="note" style="text-align:center;margin-top:16px;opacity:.8">Fitlog v4.5 · 단일 HTML · 기기 저장 + 클라우드 동기화</div>';
   return h;
 }
 
@@ -5965,7 +5968,7 @@ function openSettings(){
     '<button class="tool wide" data-act="reset" style="color:var(--fail)">모든 기록 초기화</button>' +
   '</div>' +
     '<div class="note" style="margin-top:8px">내보낸 파일은 다른 기기에서 그대로 불러올 수 있어요. <b>모든 기록 초기화</b>는 되돌릴 수 없습니다.</div></div>';
-  h += '<div class="det-sec"><h4>정보</h4><div class="note">핏로그 v4.4 · 종목 ' + allExList().length + '개(내 종목 ' + customExList().length + ') · 식단 ' + (S.dietLogs || []).length + '건 · 기록은 이 기기에 저장되고 로그인 시 클라우드에 백업</div></div>';
+  h += '<div class="det-sec"><h4>정보</h4><div class="note">Fitlog v4.5 · 종목 ' + allExList().length + '개(내 종목 ' + customExList().length + ') · 식단 ' + (S.dietLogs || []).length + '건 · 기록은 이 기기에 저장되고 로그인 시 클라우드에 백업</div></div>';
   h += '</div>';
   openSheet(h);
 }
