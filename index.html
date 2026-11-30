@@ -4538,7 +4538,7 @@ function renderHeader(){
   syncThemeColor(list);
 }
 function syncThemeColor(darkHead){
-  var color = darkHead ? '#111827' : (isDarkNow() ? '#0b0d10' : '#ffffff');
+  var color = darkHead ? '#060714' : (isDarkNow() ? '#060714' : '#FFFFFF');
   var metas = document.querySelectorAll('meta[name="theme-color"]');
   for (var i = 0; i < metas.length; i++) {
     metas[i].setAttribute('content', color);
