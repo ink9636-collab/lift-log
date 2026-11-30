@@ -1,10 +1,23 @@
-# Fitlog — 운동 기록 웹앱 (v4.5.1)
+# Fitlog — 운동 기록 웹앱 (v4.5.2)
 
 성원 님 개인용 운동 기록 앱 **Fitlog**입니다. 빌드도 서버도 필요 없이 **`index.html` + `assets/*.png`** 만으로 동작합니다.
 (순수 HTML + CSS + Vanilla JS · `localStorage` 저장 · 종목 그림은 3D 일러스트 PNG · 앱 아이콘은 흰 바탕 + 검정 통통한 F 심볼)
 
 - 파일: `work/weight-log-prototype/` · `work/lift-log-repo/` (동일 — `index.html` + `manifest.webmanifest` + `assets/` 58장 = 종목 45 + 부위 5 + 앱 아이콘·로고 8(앱 아이콘 512·180·192·1024·maskable · 파비콘 · 헤더 마크 · 예전 워드마크))
 - 배포: https://ink9636-collab.github.io/lift-log/
+
+---
+
+## 0-6. v4.5.2 — 아이폰 상단 로고 흐림(블러) 해결 (2026-11-30 오후)
+
+아이폰 실제 화면에서 상단 `F` 로고 윗부분이 iOS 상단 스크롤 엣지 블러 경계에 걸려 번져 보이던 문제를 고쳤습니다. (원본 이미지와 데스크톱에서는 선명 — 상태바 바로 아래 경계에 로고 상단이 걸린 것이 원인)
+
+| 항목 | 내용 |
+|---|---|
+| 상단 여백 | `.topbar` 오버라이드 `padding:14px 18px 8px` → `padding:max(28px, calc(14px + env(safe-area-inset-top))) 18px 10px` — 로고가 블러 영역 아래에서 시작 |
+| 로고 높이 | `.logo` `height:26px` → `22px` — 옆의 `11월 30일 (월)`(15px) 텍스트와 높이를 맞춰 전체 헤더도 단정하게 |
+| 상태바 띠 | `@media (display-mode: standalone) .app::before` 의 `background:#0b0d10` → `var(--bg)` — `status-bar-style=default`(흰 상태바)에서 상단이 어둡게 보이지 않게 |
+| 배포/캐시 | `sw.js` 캐시 `fitlog-v4.5.2`, 아이콘·매니페스트 쿼리 `?v=47`, 화면·푸터 버전 표기 v4.5.2 |
 
 ---
 

@@ -1,9 +1,9 @@
-/* Fitlog v4.5.1 · 서비스워커
+/* Fitlog v4.5.2 · 서비스워커
    - 화면(index.html)은 항상 네트워크에서 새로 받아 새 버전이 바로 뜨게 한다 (network-first)
    - 이미지·아이콘 같은 자산은 캐시 우선, 뒤에서 조용히 갱신한다 (stale-while-revalidate)
    - 새 버전이 설치되면 기다리지 않고 바로 활성화하고, 예전 캐시는 지운다
 */
-const CACHE = 'fitlog-v4.5.1';   /* v4.5.1 · 최종 F 로고·앱 이름 Fitlog — 예전 캐시는 activate에서 삭제 */
+const CACHE = 'fitlog-v4.5.2';   /* v4.5.2 · 상단 로고 여백·높이 조정(iOS 상단 블러 회피) — 예전 캐시는 activate에서 삭제 */
 
 self.addEventListener('install', function(e){
   self.skipWaiting();
