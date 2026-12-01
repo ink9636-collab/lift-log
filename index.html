@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Fitlog v5.0.2 · 운동 기록</title>
+<title>Fitlog v5.0.3 · 운동 기록</title>
 <meta name="description" content="성원 님 개인용 운동 기록 앱 Fitlog — 웨이트·풋살 기록 · 세트 유형 · 휴식 타이머 · 종목 도감 · 주간 분석">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
@@ -12,17 +12,17 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <!-- PWA / 홈 화면 추가용 -->
-<link rel="manifest" href="./manifest.webmanifest?v=51">
+<link rel="manifest" href="./manifest.webmanifest?v=52">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Fitlog">
 <meta name="application-name" content="Fitlog">
-<link rel="apple-touch-icon" sizes="180x180" href="./assets/app-icon-180.png?v=51">
-<link rel="apple-touch-icon" sizes="512x512" href="./assets/app-icon.png?v=51">
-<link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png?v=51">
-<link rel="icon" type="image/png" sizes="512x512" href="./assets/fitlog-logo.png?v=51">
-<link rel="shortcut icon" href="./assets/fitlog-logo.png?v=51">
+<link rel="apple-touch-icon" sizes="180x180" href="./assets/app-icon-180.png?v=52">
+<link rel="apple-touch-icon" sizes="512x512" href="./assets/app-icon.png?v=52">
+<link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png?v=52">
+<link rel="icon" type="image/png" sizes="512x512" href="./assets/fitlog-logo.png?v=52">
+<link rel="shortcut icon" href="./assets/fitlog-logo.png?v=52">
 <style>
 /* ── tokens · light (기본) ─────────────────────────────── */
 :root{
@@ -2466,7 +2466,7 @@ html[data-theme="dark"] .wo-chip.dark{ color:#060714; }
 </defs></svg>
 <div class="app" id="app">
   <header class="topbar" id="topbar">
-    <img class="logo" src="./assets/fitlog-mark.png?v=51" alt="Fitlog">
+    <img class="logo" src="./assets/fitlog-mark.png?v=52" alt="Fitlog">
     <div class="brand">
       <p class="hd-date" id="hdrSub">운동 기록</p>
     </div>
@@ -3705,6 +3705,21 @@ function weightOn(date){
   return found ? +found.kg : null;
 }
 function latestWeight(){ var list = weightList(); return list.length ? +list[list.length - 1].kg : 73; }
+/* v5.0.3 · 어시스트 종목(어시스트 풀업·딥스) 볼륨 기준 체중
+   그 날짜 이하의 가장 최근 체중 → 없으면 전체에서 가장 최근 체중 → 그것도 없으면 72.7kg */
+var ASSIST_FALLBACK_KG = 72.7;
+function bodyWeightFor(dateISO){
+  var list = weightList(), best = null, latest = null;
+  list.forEach(function(w){
+    var kg = +w.kg;
+    if (!isFinite(kg) || kg <= 0) return;
+    latest = kg;
+    if (!dateISO || w.date <= dateISO) best = kg;
+  });
+  if (best != null) return best;
+  if (latest != null) return latest;
+  return ASSIST_FALLBACK_KG;
+}
 function setWeight(date, kg){
   if (!Array.isArray(S.weights)) S.weights = [];
   kg = Math.round((+kg || 0) * 10) / 10;
@@ -4157,13 +4172,24 @@ function sessionsIn(fromAgo, toAgo){
 function wSessionsIn(fromAgo, toAgo){
   return sessionsIn(fromAgo, toAgo).filter(function(s){ return s.kind !== 'futsal'; });
 }
-function entryVolume(e){
+/* v5.0.3 · 어시스트 종목은 입력한 머신 보조 핀 무게를 그대로 저장·표시하고,
+   볼륨에서만 실제로 당기거나 민 무게 (체중 − 보조 무게)로 환산한다. */
+var ASSIST_EX = { 'assist-pullup': 1, 'assist-dips': 1 };
+function isAssistEx(exId){ return !!ASSIST_EX[exId]; }
+function setVolumeKg(x, unit, exId, dateISO, mult){
+  if (isAssistEx(exId)) {
+    return Math.max(0, bodyWeightFor(dateISO) - kgOf(x.kg, unit)) * (+x.reps || 0) * mult;
+  }
+  return kgOf(x.kg, unit) * (+x.reps || 0) * mult;
+}
+function entryVolume(e, dateISO){
   var unit = e.unit || 'kg';
   var mult = (e.opts && e.opts.perSide) ? 2 : 1;
+  var date = dateISO || todayISO();
   var v = 0;
   (e.sets || []).forEach(function(x){
     if (x.done === false) return;
-    v += kgOf(x.kg, unit) * (+x.reps || 0) * mult;
+    v += setVolumeKg(x, unit, e.exId, date, mult);
   });
   return v;
 }
@@ -4175,7 +4201,7 @@ function entryReps(e){
 }
 function sessionVolume(s){
   var v = 0;
-  (s.entries || []).forEach(function(e){ v += entryVolume(e); });
+  (s.entries || []).forEach(function(e){ v += entryVolume(e, s.date); });
   return v;
 }
 function sessionSetCount(s){
@@ -4201,7 +4227,7 @@ function volumeByPart(fromAgo, toAgo){
     s.entries.forEach(function(e){
       var ex = exOf(e.exId);
       if (!ex || o[ex.part] == null) return;
-      o[ex.part] += entryVolume(e);
+      o[ex.part] += entryVolume(e, s.date);
     });
   });
   return o;
@@ -4636,9 +4662,10 @@ function findEntry(exId){
 }
 function sessionTotals(a){
   var vol=0, reps=0, done=0, total=0;
+  var date = a.editDate || todayISO();   /* v5.0.3 · 어시스트 볼륨 기준 체중을 세션 날짜로 */
   (a.entries || []).forEach(function(e){
     total += e.sets.length;
-    e.sets.forEach(function(x){ if (x.done) { done++; reps += entryReps({sets:[x], opts:e.opts}); vol += entryVolume({sets:[x], unit:e.unit, opts:e.opts}); } });
+    e.sets.forEach(function(x){ if (x.done) { done++; reps += entryReps({sets:[x], opts:e.opts}); vol += entryVolume({exId:e.exId, sets:[x], unit:e.unit, opts:e.opts}, date); } });
   });
   return { vol:vol, reps:reps, done:done, total:total };
 }
@@ -4660,7 +4687,7 @@ function normalHeaderHTML(){
     ? '<div class="hdr-badge live"><span class="pulse"></span><span id="hdrTimer">' + fmtClock(sessionElapsed(S.active)) + '</span></div>'
     : '<div class="hdr-badge">이번 주 ' + weeklyFreq() + '회</div>';
   var sub = live ? (routineName(S.active.routine) + ' 진행 중') : fmtDateLong(todayISO());
-  return '<img class="logo" src="./assets/fitlog-mark.png?v=51" alt="Fitlog">' +
+  return '<img class="logo" src="./assets/fitlog-mark.png?v=52" alt="Fitlog">' +
     '<div class="brand"><p class="hd-name">Fitlog</p></div>' +
     badge +
     '<button class="ico-btn" data-act="settings" aria-label="설정">' +
@@ -5529,9 +5556,10 @@ function togglePause(){
   }
   save(); renderKeep();
 }
-function entryAllVolume(en){
+function entryAllVolume(en, dateISO){
   var mult = (en.opts && en.opts.perSide) ? 2 : 1, v = 0;
-  (en.sets || []).forEach(function(x){ v += kgOf(x.kg, en.unit) * (+x.reps || 0) * mult; });
+  var date = dateISO || (S.active && (S.active.editDate || S.active.date)) || todayISO();
+  (en.sets || []).forEach(function(x){ v += setVolumeKg(x, en.unit, en.exId, date, mult); });
   return v;
 }
 function entry1RM(en){
@@ -5584,7 +5612,7 @@ function exCardHTML(en, i){
   var n = en.sets.length, done = 0;
   en.sets.forEach(function(s){ if (s.done) done++; });
   var pct = n ? (done / n * 100) : 0;
-  var rm = entry1RM(en), vol = entryAllVolume(en), u = unitName(en.unit);
+  var rm = entry1RM(en), vol = entryAllVolume(en, S.active && (S.active.editDate || S.active.date)), u = unitName(en.unit);
   return '<div class="xcard">' +
     '<div class="xc-hit" data-act="ex-open" data-i="' + i + '">' +
       '<span class="xthumb">' + exFig(ex) + '</span>' +
@@ -5768,7 +5796,7 @@ function dayWorkoutListHTML(date){
     var isF = s.kind === 'futsal';
     var part = isF ? null : s.routine;
     var thumb = (!isF && part && PART_IMG[part])
-      ? '<img src="./assets/' + PART_IMG[part] + '.png?v=51" alt="" decoding="async">'
+      ? '<img src="./assets/' + PART_IMG[part] + '.png?v=52" alt="" decoding="async">'
       : '<span class="ball-ic">⚽</span>';
     var title = isF ? '풋살' : routineName(s.routine);
     var meta = isF
@@ -5817,7 +5845,7 @@ function todayHomeHTML(){
   }
   h += '<button class="home-link" data-act="tab" data-tab="record">' + ICON.lift + recentTxt +
     '<span class="go">기록</span></button>';
-  h += '<div class="note" style="text-align:center;margin-top:22px;opacity:.7">Fitlog v5.0.2 · 아이폰 홈 화면에 추가해 쓰세요</div>';
+  h += '<div class="note" style="text-align:center;margin-top:22px;opacity:.7">Fitlog v5.0.3 · 아이폰 홈 화면에 추가해 쓰세요</div>';
   return h;
 }
 
@@ -6068,6 +6096,11 @@ function workoutHTML(){
     '<div class="sum"><span>총 횟수</span><b>' + fmtNum(tot.reps) + '<small>회</small></b></div>' +
     '<div class="sum"><span>완료 세트</span><b>' + tot.done + '<small>/' + tot.total + '</small></b></div>' +
   '</div>';
+  /* v5.0.3 · 어시스트 종목은 핀 보조 무게 그대로 기록되고, 볼륨만 (체중 − 보조)로 계산된다는 안내 */
+  if (isAssistEx(ex.id)) {
+    h += '<div class="note" style="text-align:center;margin-top:8px">보조 무게는 입력한 그대로 기록돼요 · 볼륨은 ' +
+      '<b>(체중 ' + fmtW(bodyWeightFor(a.editDate || null)) + ' − 보조 무게) × 횟수</b>로 계산해요</div>';
+  }
 
   h += '<div class="wo-foot">' +
     '<button class="finish" data-act="wo-finish">운동 완료하고 저장</button>' +
@@ -6686,7 +6719,7 @@ function statsHTML(){
     return '<div class="hist-row"><span class="d">' + fmtDate(s.date) + '</span><span class="n">' + esc(s.kind === 'futsal' ? '풋살' : routineName(s.routine)) + '</span><span class="v">' + (s.kind === 'futsal' ? (s.minutes || 90) + '분' : fmtNum(sessionVolume(s)) + 'kg') + '</span></div>';
   }).join('') : '<div class="note" style="margin:0">기록이 없습니다.</div>') + '</div>';
 
-  h += '<div class="note" style="text-align:center;margin-top:16px;opacity:.8">Fitlog v5.0.2 · 단일 HTML · 기기 저장 + 클라우드 동기화</div>';
+  h += '<div class="note" style="text-align:center;margin-top:16px;opacity:.8">Fitlog v5.0.3 · 단일 HTML · 기기 저장 + 클라우드 동기화</div>';
   return h;
 }
 
@@ -6750,7 +6783,7 @@ function openSettings(){
     '<button class="tool wide" data-act="reset" style="color:var(--fail)">모든 기록 초기화</button>' +
   '</div>' +
     '<div class="note" style="margin-top:8px">내보낸 파일은 다른 기기에서 그대로 불러올 수 있어요. <b>모든 기록 초기화</b>는 되돌릴 수 없습니다.</div></div>';
-  h += '<div class="det-sec"><h4>정보</h4><div class="note">Fitlog v5.0.2 · 종목 ' + allExList().length + '개(내 종목 ' + customExList().length + ') · 식단 ' + (S.dietLogs || []).length + '건 · 기록은 이 기기에 저장되고 로그인 시 클라우드에 백업</div></div>';
+  h += '<div class="det-sec"><h4>정보</h4><div class="note">Fitlog v5.0.3 · 종목 ' + allExList().length + '개(내 종목 ' + customExList().length + ') · 식단 ' + (S.dietLogs || []).length + '건 · 기록은 이 기기에 저장되고 로그인 시 클라우드에 백업</div></div>';
   h += '</div>';
   openSheet(h);
 }
@@ -6816,6 +6849,11 @@ function editorHTML(){
   var d = edDisplay(en, s);
   var steps = en.unit === 'lbs' ? [-10, -5, 5, 10] : [-5, -2.5, 2.5, 5];
   var h = '<div class="sheet-head"><div style="flex:1"><h2>세트 ' + (edit.si + 1) + ' 편집</h2><p>' + esc(exOf(en.exId).name) + '</p></div>' +
+    /* v5.0.3 · 세트 편집 시트 안에서도 kg↔lbs 전환 (이 종목의 모든 세트가 함께 바뀐다) */
+    '<div class="unit-seg" style="margin-left:0">' +
+      '<button class="' + (en.unit === 'kg' ? 'on' : '') + '" data-act="ed-unit" data-u="kg">kg</button>' +
+      '<button class="' + (en.unit === 'lbs' ? 'on' : '') + '" data-act="ed-unit" data-u="lbs">lbs</button>' +
+    '</div>' +
     '<button class="sheet-close" data-act="close-sheet" aria-label="닫기">✕</button></div>';
   h += '<div class="ed-body" style="flex:1;min-height:0;overflow-y:auto">';
   h += '<div class="ed-types">' + SET_TYPES.map(function(t){
@@ -7232,12 +7270,12 @@ function finishSession(){
   }
   var undone = a.entries.some(function(e){ return !entryDone(e); });
   if (undone && !confirm('완료하지 않은 세트가 있어요. 완료한 세트만 저장할까요?')) return;
-  var vol = 0;
-  entries.forEach(function(e){ vol += entryVolume(e); });
-  var sets = 0, reps = 0;
-  entries.forEach(function(e){ sets += e.sets.length; reps += entryReps(e); });
   var editing = !!a.editId;
   var date = editing ? (a.editDate || todayISO()) : todayISO();
+  var vol = 0;
+  entries.forEach(function(e){ vol += entryVolume(e, date); });
+  var sets = 0, reps = 0;
+  entries.forEach(function(e){ sets += e.sets.length; reps += entryReps(e); });
   var rec = {
     id: editing ? a.editId : uid('s'),
     kind:'weights', date:date, routine:a.routine,
@@ -8169,6 +8207,22 @@ function onAction(el){
         edit.buf = edit.field === 'reps' ? String(+en.sets[edit.si].reps || 0) : fmtW(en.sets[edit.si].kg);
       }
       paintEditor();
+      break;
+
+    /* v5.0.3 · 세트 편집 시트의 kg↔lbs 전환 — 종목 단위를 바꾸고 저장 중인 세트 무게도 같이 환산 */
+    case 'ed-unit':
+      en = entryAt(edit.ei);
+      var nu = el.getAttribute('data-u') === 'lbs' ? 'lbs' : 'kg';
+      if (!en || en.unit === nu) break;
+      en.sets.forEach(function(st){ st.kg = normW(kgOf(st.kg, en.unit), nu); });
+      en.unit = nu;
+      if (en.sets[edit.si]) {
+        edit.buf = edit.field === 'reps' ? String(+en.sets[edit.si].reps || 0) : fmtW(en.sets[edit.si].kg);
+        edit.fresh = false;
+      }
+      save(); renderKeep();
+      openSheet(editorHTML());
+      toast('단위를 ' + unitName(nu) + '로 바꿨어요');
       break;
 
     case 'ed-key':
