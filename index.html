@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Fitlog v5.0.1 · 운동 기록</title>
+<title>Fitlog v5.0.2 · 운동 기록</title>
 <meta name="description" content="성원 님 개인용 운동 기록 앱 Fitlog — 웨이트·풋살 기록 · 세트 유형 · 휴식 타이머 · 종목 도감 · 주간 분석">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
@@ -2301,7 +2301,7 @@ html[data-theme="dark"] .wo-chip.dark{ color:#060714; }
 .cal-wd.sat{ color:#1D6FE8; }
 
 /* ══════════════════════════════════════════════════════════════════
-   v5.0.1 · 여백 · 가독성 — "카드들이 너무 촘촘하고 빼곡해서 가독성이
+   v5.0.2 · 여백 · 가독성 — "카드들이 너무 촘촘하고 빼곡해서 가독성이
    좋지 않아요" 피드백 반영. 구조는 그대로 두고 섹션 간격 → 카드 패딩 →
    항목 간 gap → 줄간격 순서로 숨 쉴 공간을 넓힌다(플랩풋볼의 여백감).
    ══════════════════════════════════════════════════════════════════ */
@@ -3763,6 +3763,18 @@ function futUpcoming(){ return futPlans().filter(function(p){ return !futDone(p)
 function futCompleted(){ return futPlans().filter(function(p){ return futDone(p); }).reverse(); }
 function nextFut(){ return futUpcoming()[0] || null; }
 function lastFut(){ return futCompleted()[0] || null; }
+/* v5.0.2 · 그날 완료된 풋살 1건 — 지난 일정 우선, 없으면 풋살 기록. 같은 날짜는 1회로 본다 */
+function futDoneOn(iso){
+  var p = futPlanOn(iso);
+  if (p && futDone(p)) return { time: futTime(p), minutes: 90 };
+  var s = null;
+  S.sessions.forEach(function(x){ if (!s && x.kind === 'futsal' && x.date === iso) s = x; });
+  return s ? { time: '', minutes: s.minutes || 90 } : null;
+}
+function futDoneLabel(f){
+  if (!f) return '';
+  return f.time ? (f.time + ' 풋살 완료') : ('풋살 완료 · ' + (f.minutes || 90) + '분');
+}
 /* 완료된 풋살 날짜 집합 — 풋살 기록과 지난 일정을 같은 날 중복 없이 */
 function futDoneDates(){
   var set = {};
@@ -4206,7 +4218,10 @@ function avgRpeIn(fromAgo, toAgo){
   });
   return n ? sum / n : 0;
 }
-function weeklyFreq(){ return wSessionsIn(0, 7).length; }
+/* v5.0.2 · 이번 주(최근 7일) 운동 횟수 — 웨이트 + 완료한 풋살(날짜당 1회)
+   호출부는 헤더 '이번 주 N회' 배지(normalHeaderHTML)와 weeklyFeedback의 '주 N회 운동' 두 곳뿐이고,
+   summaryCardHTML·balanceTipHTML은 wSessionsIn/futsalIn을 따로 쓰므로 영향 없음. */
+function weeklyFreq(){ return wSessionsIn(0, 7).length + futsalIn(0, 7); }
 function weeklySetCount(){
   var n = 0;
   wSessionsIn(0, 7).forEach(function(s){ n += sessionSetCount(s); });
@@ -5689,19 +5704,24 @@ function homeSummaryHTML(){
     var at = sessionTotals(S.active);
     vol += at.vol; sets += at.done; exN += S.active.entries.length;
   }
-  var weekN = weeklyFreq();
+  /* v5.0.2 · 그날 완료한 풋살(기록 또는 지난 일정, 같은 날 1회)도 히어로에 반영 */
+  var fut = futDoneOn(date), hasFut = !!fut, doneN = ws + (hasFut ? 1 : 0);
+  var sideTxt = ws ? (doneN + '회 운동')
+    : (hasFut ? '풋살 완료' : (isT && S.active ? '운동 중' : '운동 전'));
+  var metaTxt = ws ? ('완료 ' + sets + '세트 · ' + exN + '종목' + (hasFut ? ' · 풋살' : ''))
+    : (hasFut ? futDoneLabel(fut) : '아직 기록한 운동이 없어요');
   var g = dietGoal(), ds = dietSum(date);
   var kp = ds.n ? clamp(kcalPct(ds.kcal, g.kcal), 0, 100) : 0;
   var pp = clamp(dietPct(ds.protein, g.protein), 0, 100);
   var over = ds.n > 0 && kcalOver(ds.kcal, g.kcal);
-  /* v5.0.1 · 히어로 정보 밀도 정리 — 핵심(볼륨·운동 횟수·칼로리/단백질 게이지)만 남기고
+  /* v5.0.2 · 히어로 정보 밀도 정리 — 핵심(볼륨·운동 횟수·칼로리/단백질 게이지)만 남기고
      세트·종목은 한 줄 메타로, 주간 막대·중복 캡션은 뺐습니다(헤더의 ‘이번 주 N회’와 중복). */
   var h = '<div class="v5-hero rise">' +
     '<div class="vh-top"><span class="vh-k">' + (isT ? '오늘의 요약' : fmtDateLong(date) + ' 요약') + '</span>' +
       '<span class="vh-badge">' + goalModeInfo(g.mode).label + ' ' + fmtNum(g.kcal) + ' · ' + g.protein + 'g</span></div>' +
     '<div class="vh-main"><div class="vh-vol"><b>' + fmtNum(vol) + '</b><span>kg</span></div>' +
-      '<div class="vh-side">' + (ws ? ws + '회 운동' : (isT && S.active ? '운동 중' : '운동 전')) + '</div></div>' +
-    '<div class="vh-meta">' + (ws ? '완료 ' + sets + '세트 · ' + exN + '종목' : '아직 기록한 운동이 없어요') + '</div>' +
+      '<div class="vh-side">' + sideTxt + '</div></div>' +
+    '<div class="vh-meta">' + metaTxt + '</div>' +
     '<div class="vh-bars">' +
       '<div class="vh-bar"><span>칼로리</span><div class="vh-track"><i style="width:' + kp.toFixed(1) + '%' +
         (over ? ';background:#FF7A5C' : '') + '"></i></div><b>' + fmtNum(ds.kcal) + '<small> / ' + fmtNum(g.kcal) + '</small></b></div>' +
@@ -5782,14 +5802,22 @@ function todayHomeHTML(){
     '<button class="sec-link" data-act="futsal">' +
     (futUpcoming().length ? '예정 ' + futUpcoming().length + '건 · 변경' : '등록하기') + '</button></div>';
   h += futsalCardHTML();
-  var last = S.sessions.slice(-1)[0];
-  h += '<button class="home-link" data-act="tab" data-tab="record">' + ICON.lift +
-    (last
-      ? '<span>최근 · <b>' + esc(last.kind === 'futsal' ? '풋살' : routineName(last.routine)) + '</b> ' + fmtDate(last.date) + ' · ' +
-        (last.kind === 'futsal' ? (last.minutes || 90) + '분' : fmtNum(sessionVolume(last)) + 'kg') + '</span>'
-      : '<span>아직 기록이 없어요 · 첫 운동을 시작해 보세요</span>') +
+  /* v5.0.2 · 하단 '최근' — 웨이트 기록과 완료한 풋살 일정 중 더 최근 것을 보여 준다 */
+  var lastS = null, lastF = null;
+  S.sessions.forEach(function(s){ if (s && s.date && (!lastS || s.date >= lastS.date)) lastS = s; });
+  (S.futsal || []).forEach(function(p){ if (p && p.date && futDone(p) && (!lastF || p.date >= lastF.date)) lastF = p; });
+  var recentTxt;
+  if (lastF && (!lastS || lastF.date > lastS.date)) {
+    recentTxt = '<span>최근 · <b>풋살</b> ' + fmtDate(lastF.date) + ' · ' + futTime(lastF) + '</span>';
+  } else if (lastS) {
+    recentTxt = '<span>최근 · <b>' + esc(lastS.kind === 'futsal' ? '풋살' : routineName(lastS.routine)) + '</b> ' + fmtDate(lastS.date) + ' · ' +
+      (lastS.kind === 'futsal' ? (lastS.minutes || 90) + '분' : fmtNum(sessionVolume(lastS)) + 'kg') + '</span>';
+  } else {
+    recentTxt = '<span>아직 기록이 없어요 · 첫 운동을 시작해 보세요</span>';
+  }
+  h += '<button class="home-link" data-act="tab" data-tab="record">' + ICON.lift + recentTxt +
     '<span class="go">기록</span></button>';
-  h += '<div class="note" style="text-align:center;margin-top:22px;opacity:.7">Fitlog v5.0.1 · 아이폰 홈 화면에 추가해 쓰세요</div>';
+  h += '<div class="note" style="text-align:center;margin-top:22px;opacity:.7">Fitlog v5.0.2 · 아이폰 홈 화면에 추가해 쓰세요</div>';
   return h;
 }
 
@@ -6658,7 +6686,7 @@ function statsHTML(){
     return '<div class="hist-row"><span class="d">' + fmtDate(s.date) + '</span><span class="n">' + esc(s.kind === 'futsal' ? '풋살' : routineName(s.routine)) + '</span><span class="v">' + (s.kind === 'futsal' ? (s.minutes || 90) + '분' : fmtNum(sessionVolume(s)) + 'kg') + '</span></div>';
   }).join('') : '<div class="note" style="margin:0">기록이 없습니다.</div>') + '</div>';
 
-  h += '<div class="note" style="text-align:center;margin-top:16px;opacity:.8">Fitlog v5.0.1 · 단일 HTML · 기기 저장 + 클라우드 동기화</div>';
+  h += '<div class="note" style="text-align:center;margin-top:16px;opacity:.8">Fitlog v5.0.2 · 단일 HTML · 기기 저장 + 클라우드 동기화</div>';
   return h;
 }
 
@@ -6678,7 +6706,7 @@ function closeSheet(){
   document.getElementById('sheetRoot').classList.remove('on');
   sheetOpen = false;
 }
-/* v5.0.1 · 시트를 연 탭이 배경(닫기)까지 함께 눌러 시트가 바로 닫히는 경우 방지 */
+/* v5.0.2 · 시트를 연 탭이 배경(닫기)까지 함께 눌러 시트가 바로 닫히는 경우 방지 */
 var _sheetOpenedAt = 0;
 function sheetHead(title, sub){
   return '<div class="sheet-head"><div style="flex:1"><h2>' + title + '</h2>' + (sub ? '<p>' + sub + '</p>' : '') + '</div>' +
@@ -6722,7 +6750,7 @@ function openSettings(){
     '<button class="tool wide" data-act="reset" style="color:var(--fail)">모든 기록 초기화</button>' +
   '</div>' +
     '<div class="note" style="margin-top:8px">내보낸 파일은 다른 기기에서 그대로 불러올 수 있어요. <b>모든 기록 초기화</b>는 되돌릴 수 없습니다.</div></div>';
-  h += '<div class="det-sec"><h4>정보</h4><div class="note">Fitlog v5.0.1 · 종목 ' + allExList().length + '개(내 종목 ' + customExList().length + ') · 식단 ' + (S.dietLogs || []).length + '건 · 기록은 이 기기에 저장되고 로그인 시 클라우드에 백업</div></div>';
+  h += '<div class="det-sec"><h4>정보</h4><div class="note">Fitlog v5.0.2 · 종목 ' + allExList().length + '개(내 종목 ' + customExList().length + ') · 식단 ' + (S.dietLogs || []).length + '건 · 기록은 이 기기에 저장되고 로그인 시 클라우드에 백업</div></div>';
   h += '</div>';
   openSheet(h);
 }
@@ -8346,7 +8374,7 @@ var _lastTouchActAt = 0, _touchActEl = null, _tx = 0, _ty = 0;
 document.addEventListener('touchstart', function(ev){
   if (ev.touches && ev.touches[0]) { _tx = ev.touches[0].clientX; _ty = ev.touches[0].clientY; }
 }, { passive: true });
-/* v5.0.1 · 아이폰에서 버튼이 "안 먹히는" 문제 —
+/* v5.0.2 · 아이폰에서 버튼이 "안 먹히는" 문제 —
    아이폰 사파리는 탭 뒤에 만들어지는 합성 click을 상황에 따라 흘리기도 한다
    (가로 스크롤 칩 줄 안쪽 버튼, 시트가 열리며 화면이 바뀌는 순간 등).
    그래서 탭·날짜만이 아니라 모든 [data-act] 버튼을 touchend에서 바로 처리하고,
