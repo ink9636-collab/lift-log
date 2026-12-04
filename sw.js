@@ -1,9 +1,9 @@
-/* Fitlog v5.0.4 · 서비스워커
+/* Fitlog v5.1.0 · 서비스워커
    - 화면(index.html)은 항상 네트워크에서 새로 받아 새 버전이 바로 뜨게 한다 (network-first)
    - 이미지·아이콘 같은 자산은 캐시 우선, 뒤에서 조용히 갱신한다 (stale-while-revalidate)
    - 새 버전이 설치되면 기다리지 않고 바로 활성화하고, 예전 캐시는 지운다
 */
-const CACHE = 'fitlog-v5.0.4';   /* v5.0.4 · 체스트 프레스 머신 일러스트를 가로 그립으로 교체 — 예전 캐시는 activate에서 삭제 */
+const CACHE = 'fitlog-v5.1.0';   /* v5.1.0 · 기본 휴식 우선 · 부위별 종목 순서 선택 · 지난 세트 자동 세팅 — 예전 캐시는 activate에서 삭제 */
 
 self.addEventListener('install', function(e){
   self.skipWaiting();
