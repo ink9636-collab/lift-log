@@ -1,10 +1,32 @@
-# Fitlog — 운동 기록 웹앱 (v5.1.3)
+# Fitlog — 운동 기록 웹앱 (v5.2.0)
 
 성원 님 개인용 운동 기록 앱 **Fitlog**입니다. 빌드도 서버도 필요 없이 **`index.html` + `assets/*.png`** 만으로 동작합니다.
 (순수 HTML + CSS + Vanilla JS · `localStorage` 저장 · 종목 그림은 3D 일러스트 PNG · 앱 아이콘은 흰 바탕 + 검정 통통한 F 심볼)
 
 - 파일: `work/weight-log-prototype/` · `work/lift-log-repo/` (동일 — `index.html` + `manifest.webmanifest` + `assets/` 58장 = 종목 45 + 부위 5 + 앱 아이콘·로고 8(앱 아이콘 512·180·192·1024·maskable · 파비콘 · 헤더 마크 · 예전 워드마크))
 - 배포: https://ink9636-collab.github.io/lift-log/
+
+---
+
+## 0-14. v5.2.0 — 금주 카운터 · 술 기록 (2026-12-06)
+
+성원 님이 12/6 `"금주 0일차, 술을 끊어보려 해요"`라며 **마신 날만 기록**하는 방식으로 정했고, 12/6을 시작일로 잡았습니다. 홈 식단 카드의 크레아틴 줄 바로 아래에 `🍺 금주 N일차` 줄과 `기록` 버튼을 두고, 분석 탭에 현재·최장 기록과 최근 음주 목록을 모았습니다. 음주를 권하거나 재촉하는 문구 없이 상태만 담백하게 보여 줍니다.
+
+| 항목 | 내용 |
+|---|---|
+| 데이터 | `data.alcohol = { since:'YYYY-MM-DD', events:[{ date:'YYYY-MM-DD', memo:'' }] }`. `since`는 마지막으로 마신 날이고 **오늘 − since = 금주 N일차**(오늘 마시면 0일차). `events`는 날짜 오름차순. 기존 문서에 필드가 없으면 `{ since:'2026-12-06', events:[] }` 기본값으로 읽고, `normalize`가 날짜 형식·중복(같은 날짜는 1건)·정렬을 정리한다 |
+| 홈 | 오늘을 볼 때 식단 카드 아래(`크레아틴` 줄 바로 밑)에 `🍺 금주 N일차` + `기록` 버튼. 아래 작은 줄은 최근 음주일(없으면 `12/6 시작`). 지난 날짜를 볼 때는 숨김 |
+| 기록 시트 | `술 마신 날 기록` — 날짜 기본 오늘(오늘 이후 선택 불가), 메모 선택(placeholder `무슨 술, 몇 잔 등`, 80자), `취소`/`기록`. 저장하면 `events`에 추가하고 `since`를 그 날짜로 옮겨 카운터를 0일차로 리셋. 같은 날짜를 다시 기록하면 메모만 갱신 |
+| 카운터 규칙 | 첫 기록은 그 날짜가 곧 마지막 음주일(과거 날짜를 처음 남기면 그날부터 계산). 이후 기록은 `since`를 뒤로만 옮긴다(과거 날짜 보충은 카운터를 되돌리지 않음) |
+| 분석 탭 | `금주` 카드 — `현재 금주 N일차`, `최장 기록 N일`, 최근 음주 10건(날짜 · 메모 · `삭제`). `최장 기록`은 `2026-12-06`(또는 더 이른 첫 기록)부터 첫 음주까지, 음주일 사이, 마지막 음주부터 오늘까지의 간격 중 가장 큰 값 |
+| 삭제 | 기록을 지우면 `events`에서 빼고, 지운 날이 현재 `since`와 같으면 **그 이전 음주일 다음 날**(없으면 시작일 `2026-12-06`)로 다시 계산. 마지막 남은 기록까지 지우면 시작일로 돌아간다 |
+| 클라우드 | `cloudAlcohol`이 두 상태의 `events`를 날짜로 합집합(같은 날짜는 메모가 있는 쪽 유지)하고, 최신 기준(base)의 `since`를 쓴다. 합친 기록 중 더 늦은 날짜가 있으면 그날로 맞춘다 |
+| 밤 결산 | `work/read_fitlog.py`의 `--json`에 `alcohol: { since, days, events_recent }`를 덧붙이고, 텍스트 출력에 `[금주] 0일차 · 최근 음주 2026-12-06` 줄을 크레아틴 아래에 추가. 기존 키·형식은 그대로 |
+| 버전 | `Fitlog v5.2.0`, 서비스워커 캐시 `fitlog-v5.2.0`, 자산 쿼리 `?v=58` |
+
+검증(Playwright 390×844 · `https://ink9636-collab.github.io/lift-log/?v=58`): 콘솔 에러 0건 · 4xx/5xx 0건. 타이틀·푸터 `Fitlog v5.2.0`. **필드가 없는 문서**에서 홈 `🍺 금주 0일차 · 12/6 시작`, `since`를 12/1로 둔 픽스처에서 `금주 5일차`, 기록 시트 제목·부제·날짜 기본값(2026-12-06)·placeholder `무슨 술, 몇 잔 등`·버튼 `취소/기록`, `취소`로 닫힘, `소주 1병` 기록 후 `0일차`·`since 2026-12-06`·`events 1건` 확인. 분석 카드 `현재 금주 0일차 · 최장 기록 0일`, 최근 기록 `12/6 소주 1병 삭제`, 삭제 후 `{since:'2026-12-06', events:[]}` 복귀. 과거 보충(12/4 첫 기록 → 2일차), 2건(12/4·12/6)일 때 `최장 기록 2일`, 12/6 삭제 시 `since 12/5`(이전 음주 다음 날) → 1일차, 남은 기록까지 삭제 시 시작일 복귀, 11/30→12/3→12/6 픽스처 `최장 3일`까지 확인. 스크린샷 `downloads/fitlog-v520-live-home.png` · `fitlog-v520-live-strip.png` · `fitlog-v520-live-sheet.png` · `fitlog-v520-live-card.png` · `fitlog-v520-card.png` · `fitlog-v520-card-empty.png`.
+
+Firestore `users/eIlXLz83kkfFTSn8C1qnZ0nIuI53/app/state`에는 `data.alcohol = {since:'2026-12-06', events:[]}`만 기록했습니다(`updateMask: data.alcohol, updatedAt`, `currentDocument.updateTime` 선조건). PATCH 전후 `data` 필드는 `alcohol` 하나만 늘었고(18→19) 다른 운동·식단·체중 필드는 그대로입니다. 백업 `work/fitlog-state-backup-1206-alcohol.json`, 반영 스크립트 `work/fitlog_1206_alcohol_baseline.py`. `python3 work/read_fitlog.py`로 `[금주] 0일차` 확인.
 
 ---
 
