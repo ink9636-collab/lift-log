@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Fitlog v5.1.3 · 운동 기록</title>
+<title>Fitlog v5.2.0 · 운동 기록</title>
 <meta name="description" content="성원 님 개인용 운동 기록 앱 Fitlog — 웨이트·풋살 기록 · 세트 유형 · 휴식 타이머 · 종목 도감 · 주간 분석">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
@@ -12,17 +12,17 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <!-- PWA / 홈 화면 추가용 -->
-<link rel="manifest" href="./manifest.webmanifest?v=57">
+<link rel="manifest" href="./manifest.webmanifest?v=58">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Fitlog">
 <meta name="application-name" content="Fitlog">
-<link rel="apple-touch-icon" sizes="180x180" href="./assets/app-icon-180.png?v=57">
-<link rel="apple-touch-icon" sizes="512x512" href="./assets/app-icon.png?v=57">
-<link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png?v=57">
-<link rel="icon" type="image/png" sizes="512x512" href="./assets/fitlog-logo.png?v=57">
-<link rel="shortcut icon" href="./assets/fitlog-logo.png?v=57">
+<link rel="apple-touch-icon" sizes="180x180" href="./assets/app-icon-180.png?v=58">
+<link rel="apple-touch-icon" sizes="512x512" href="./assets/app-icon.png?v=58">
+<link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png?v=58">
+<link rel="icon" type="image/png" sizes="512x512" href="./assets/fitlog-logo.png?v=58">
+<link rel="shortcut icon" href="./assets/fitlog-logo.png?v=58">
 <style>
 /* ── tokens · light (기본) ─────────────────────────────── */
 :root{
@@ -2482,6 +2482,56 @@ html[data-theme="dark"] .wo-chip.dark{ color:#060714; }
 }
 .pp-go:disabled{ background:var(--surface-3); color:var(--dim); cursor:default; }
 .pp-go:active:not(:disabled){ filter:brightness(.96); }
+
+/* ── v5.2 · 금주 카운터 ─────────────────────────────────── */
+.alc-strip{
+  display:flex; align-items:center; gap:12px; width:100%;
+  margin:0 0 16px; padding:14px 15px; border-radius:18px;
+  background:var(--surface-2); border:1px solid var(--line);
+}
+.alc-ico{ flex:none; width:40px; height:40px; border-radius:13px; display:grid; place-items:center;
+  font-size:20px; background:var(--surface); }
+.alc-txt{ flex:1; min-width:0; }
+.alc-txt b{ display:block; font-size:16.5px; font-weight:900; letter-spacing:-.35px; color:var(--txt); line-height:1.35; }
+.alc-txt small{ display:block; margin-top:3px; font-size:13px; color:var(--dim); line-height:1.4; }
+.alc-rec{
+  flex:none; padding:11px 16px; border-radius:12px; background:var(--surface);
+  border:1px solid var(--line-2); color:var(--txt-2);
+  font-family:inherit; font-size:13.5px; font-weight:850; letter-spacing:-.2px;
+  touch-action:manipulation; cursor:pointer;
+}
+.alc-rec:active{ background:var(--surface-3); }
+.alc-card .ib-grid{ margin-top:0; }
+.alc-hist{ margin-top:16px; padding-top:14px; border-top:1px solid var(--line); }
+.alc-hist h5{ font-size:13px; font-weight:850; letter-spacing:.06em; color:var(--muted); margin-bottom:4px; }
+.alc-row{ display:flex; align-items:center; gap:10px; padding:10px 0; border-bottom:1px solid var(--line); }
+.alc-row:last-child{ border-bottom:0; padding-bottom:2px; }
+.alc-row .d{ flex:none; font-size:13.5px; font-weight:850; color:var(--txt); white-space:nowrap; font-variant-numeric:tabular-nums; }
+.alc-row .m{ flex:1; min-width:0; font-size:13.5px; color:var(--muted); line-height:1.4;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.alc-del{ flex:none; padding:7px 10px; border-radius:9px; background:var(--fail-soft); color:var(--fail);
+  font-family:inherit; font-size:12.5px; font-weight:850; touch-action:manipulation; cursor:pointer; }
+.alc-field{
+  display:flex; align-items:center; height:50px; padding:0 14px;
+  border-radius:14px; background:var(--surface-2); border:1px solid var(--line-2);
+}
+.alc-field:focus-within{ border-color:var(--accent-line); box-shadow:0 0 0 3px var(--accent-soft); }
+.alc-field input{
+  flex:1; min-width:0; width:100%; height:100%; border:0; background:transparent; padding:0;
+  font-family:inherit; font-size:15.5px; font-weight:750; color:var(--txt);
+  -webkit-appearance:none; appearance:none;
+}
+.alc-field input:focus{ outline:none; }
+.alc-field input::placeholder{ color:var(--dim); font-weight:600; }
+.alc-acts{ display:flex; gap:9px; margin-top:22px; }
+.alc-cancel{
+  flex:none; min-height:50px; padding:0 22px; border-radius:14px;
+  background:var(--surface-2); border:1px solid var(--line-2); color:var(--txt-2);
+  font-family:inherit; font-size:15px; font-weight:850; letter-spacing:-.2px;
+  touch-action:manipulation; cursor:pointer;
+}
+.alc-cancel:active{ background:var(--surface-3); }
+.alc-save{ flex:1; margin-top:0; }
 </style>
 </head>
 <body>
@@ -2513,7 +2563,7 @@ html[data-theme="dark"] .wo-chip.dark{ color:#060714; }
 </defs></svg>
 <div class="app" id="app">
   <header class="topbar" id="topbar">
-    <img class="logo" src="./assets/fitlog-mark.png?v=57" alt="Fitlog">
+    <img class="logo" src="./assets/fitlog-mark.png?v=58" alt="Fitlog">
     <div class="brand">
       <p class="hd-date" id="hdrSub">운동 기록</p>
     </div>
@@ -3501,6 +3551,8 @@ function roundStep(w, unit){
 }
 function unitName(unit){ return unit === 'lbs' ? 'lbs' : 'kg'; }
 
+/* v5.2 · 금주 카운터 — 처음 시작일 (마신 날만 events에 남긴다) */
+const ALCOHOL_START = '2026-12-06';
 function newToday(){
   return { date: todayISO(), energy:'good', fatigue:[] };
 }
@@ -3525,7 +3577,9 @@ function blankState(){
     /* v3.9 내가 추가한 종목 */
     customExercises: [],
     /* v4.0 · 인바디 (월 1회 체성분 기록) */
-    inbodyLogs: []
+    inbodyLogs: [],
+    /* v5.2 · 금주 카운터 — since(마지막 음주일)부터 오늘까지 일수, events는 마신 날 */
+    alcohol: { since: ALCOHOL_START, events: [] }
   };
 }
 
@@ -3783,6 +3837,58 @@ function toggleCreatine(date){
   var i = S.creatine.indexOf(date);
   if (i >= 0) S.creatine.splice(i, 1); else S.creatine.push(date);
   return i < 0;
+}
+/* ── v5.2 · 금주 카운터 (마신 날만 기록) ─────────────────────
+   alcohol = { since: 'YYYY-MM-DD', events: [{ date:'YYYY-MM-DD', memo:'' }] }
+   since = 마지막으로 마신 날. 오늘 − since 가 금주 N일차(오늘 마시면 0일차). */
+function alcoholData(){
+  if (!S.alcohol || typeof S.alcohol !== 'object') S.alcohol = { since: ALCOHOL_START, events: [] };
+  if (!Array.isArray(S.alcohol.events)) S.alcohol.events = [];
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(S.alcohol.since || ''))) S.alcohol.since = ALCOHOL_START;
+  return S.alcohol;
+}
+function alcoholDiff(a, b){
+  var pa = String(a || '').split('-'), pb = String(b || '').split('-');
+  if (pa.length !== 3 || pb.length !== 3) return 0;
+  return Math.round((Date.UTC(+pb[0], +pb[1] - 1, +pb[2]) - Date.UTC(+pa[0], +pa[1] - 1, +pa[2])) / 86400000);
+}
+function alcoholDays(){ return Math.max(0, alcoholDiff(alcoholData().since, todayISO())); }
+function alcoholEvents(){
+  return alcoholData().events.slice().sort(function(a, b){ return a.date < b.date ? -1 : (a.date > b.date ? 1 : 0); });
+}
+function alcoholLast(){ var l = alcoholEvents(); return l.length ? l[l.length - 1] : null; }
+function alcoholLongest(){
+  var ev = alcoholEvents();
+  var start = ev.length && ev[0].date < ALCOHOL_START ? ev[0].date : ALCOHOL_START;
+  var prev = start, best = 0;
+  ev.forEach(function(e){ best = Math.max(best, alcoholDiff(prev, e.date)); prev = e.date; });
+  best = Math.max(best, alcoholDiff(prev, todayISO()));
+  return Math.max(0, best);
+}
+function alcoholAdd(date, memo){
+  var a = alcoholData(), hadEvents = a.events.length > 0, hit = null;
+  memo = String(memo || '').trim().slice(0, 80);
+  a.events.forEach(function(e){ if (e.date === date) hit = e; });
+  if (hit) { if (memo) hit.memo = memo; }
+  else a.events.push({ date: date, memo: memo });
+  a.events.sort(function(x, y){ return x.date < y.date ? -1 : (x.date > y.date ? 1 : 0); });
+  /* 첫 기록은 그 날짜가 곧 마지막 음주일. 이후에는 카운터를 뒤로만 리셋한다(과거 날짜 보충은 유지) */
+  if (!hadEvents || date >= a.since) a.since = date;
+  return a;
+}
+function alcoholDelete(i){
+  var a = alcoholData(), ev = alcoholEvents()[i];
+  if (!ev) return false;
+  var date = ev.date;
+  a.events = a.events.filter(function(e){ return e.date !== date; });
+  if (date === a.since) {
+    var prev = null;
+    a.events.forEach(function(e){ if (e.date < date && (!prev || e.date > prev)) prev = e.date; });
+    a.since = prev ? shiftISO(prev, 1) : ALCOHOL_START;
+  }
+  /* 마지막 남은 기록까지 지우면 처음 시작일로 돌아간다 */
+  if (!a.events.length) a.since = ALCOHOL_START;
+  return true;
 }
 /* 오늘(2026-11-28) 실제 식단 — dietLogs가 비어 있을 때 단 1회만 병합 */
 function dietSeedOnce(st){
@@ -4045,6 +4151,22 @@ function normalize(st){
     r.score = +r.score > 0 ? Math.round(+r.score) : null;
   });
   st.inbodyLogs.sort(function(a, b){ return a.date < b.date ? -1 : (a.date > b.date ? 1 : 0); });
+  /* ── v5.2 · 금주 카운터 — 필드가 없던 예전 문서도 기본값으로 자연스럽게 읽는다 ── */
+  var alc = st.alcohol && typeof st.alcohol === 'object' ? st.alcohol : {};
+  var alcSeen = {}, alcEvents = [];
+  (Array.isArray(alc.events) ? alc.events : []).forEach(function(e){
+    if (!e || !/^\d{4}-\d{2}-\d{2}$/.test(String(e.date || ''))) return;
+    var d = String(e.date);
+    if (alcSeen[d]) { if (!alcSeen[d].memo && e.memo) alcSeen[d].memo = String(e.memo).slice(0, 80); return; }
+    var it = { date: d, memo: String(e.memo || '').slice(0, 80) };
+    alcSeen[d] = it;
+    alcEvents.push(it);
+  });
+  alcEvents.sort(function(a, b){ return a.date < b.date ? -1 : (a.date > b.date ? 1 : 0); });
+  var alcSince = /^\d{4}-\d{2}-\d{2}$/.test(String(alc.since || '')) ? String(alc.since) : ALCOHOL_START;
+  if (!alcEvents.length) alcSince = ALCOHOL_START;
+  if (alcEvents.length && alcEvents[alcEvents.length - 1].date > alcSince) alcSince = alcEvents[alcEvents.length - 1].date;
+  st.alcohol = { since: alcSince, events: alcEvents };
   st.v = 3;
   /* v4.3 · 예전 '내 종목' 두 개(cm...)를 정식 어깨 종목으로 승격 — 기록의 exId도 바꿔 둔다 */
   if (Array.isArray(st.customExercises) && st.customExercises.length) {
@@ -4780,7 +4902,7 @@ function normalHeaderHTML(){
     ? '<div class="hdr-badge live"><span class="pulse"></span><span id="hdrTimer">' + fmtClock(sessionElapsed(S.active)) + '</span></div>'
     : '<div class="hdr-badge">이번 주 ' + weeklyFreq() + '회</div>';
   var sub = live ? (routineName(S.active.routine) + ' 진행 중') : fmtDateLong(todayISO());
-  return '<img class="logo" src="./assets/fitlog-mark.png?v=57" alt="Fitlog">' +
+  return '<img class="logo" src="./assets/fitlog-mark.png?v=58" alt="Fitlog">' +
     '<div class="brand"><p class="hd-name">Fitlog</p></div>' +
     badge +
     '<button class="ico-btn" data-act="settings" aria-label="설정">' +
@@ -5173,6 +5295,16 @@ function dietCardHTML(date){
       '<button class="dt-add" data-act="diet-open">＋ 식사 기록</button>' +
       '<button class="dt-crea' + (crea ? ' on' : '') + '" data-act="creatine" data-d="' + date + '">' + (crea ? '✓ ' : '') + '크레아틴 5g</button>' +
     '</div>' +
+  '</div>';
+}
+/* v5.2 · 홈 오늘 카드 아래 금주 줄 — 크레아틴 줄 바로 밑에 붙는다 */
+function alcoholStripHTML(){
+  var n = alcoholDays(), a = alcoholData(), last = alcoholLast();
+  var sub = (last && last.date === a.since) ? '최근 음주 ' + fmtDate(last.date) : fmtDate(a.since) + ' 시작';
+  return '<div class="alc-strip rise">' +
+    '<span class="alc-ico" aria-hidden="true">🍺</span>' +
+    '<span class="alc-txt"><b>금주 ' + n + '일차</b><small>' + sub + '</small></span>' +
+    '<button class="alc-rec" data-act="alcohol">기록</button>' +
   '</div>';
 }
 /* v3.9 · 기록 탭 — 고른 날짜의 식단·체중·크레아틴 요약 (없어도 항상 보이고, 누르면 그 날짜 시트) */
@@ -5695,7 +5827,7 @@ function exFig(ex){
   var fb = ex.svg || muscleMap(ex.part);
   var art = exArtName(ex);
   return '<span class="exfig' + (art.indexOf('part-') === 0 ? ' art' : '') + '">' +
-    '<img class="eximg" src="./assets/' + art + '.png?v=57" alt="' + esc(ex.name) + '" loading="lazy" decoding="async" onerror="this.parentNode.classList.add(\'nofig\');this.remove()">' +
+    '<img class="eximg" src="./assets/' + art + '.png?v=58" alt="' + esc(ex.name) + '" loading="lazy" decoding="async" onerror="this.parentNode.classList.add(\'nofig\');this.remove()">' +
     fb + '</span>';
 }
 
@@ -5889,7 +6021,7 @@ function dayWorkoutListHTML(date){
     var isF = s.kind === 'futsal';
     var part = isF ? null : s.routine;
     var thumb = (!isF && part && PART_IMG[part])
-      ? '<img src="./assets/' + PART_IMG[part] + '.png?v=57" alt="" decoding="async">'
+      ? '<img src="./assets/' + PART_IMG[part] + '.png?v=58" alt="" decoding="async">'
       : '<span class="ball-ic">⚽</span>';
     var title = isF ? '풋살' : routineName(s.routine);
     var meta = isF
@@ -5917,6 +6049,7 @@ function todayHomeHTML(){
   h += dayWorkoutListHTML(homeSel);
   h += '<div class="sec"><h2>식단</h2><span class="hint">' + esc(dayName) + ' ' + fmtNum(dietSum(homeSel).kcal) + 'kcal</span></div>';
   h += dietCardHTML(homeSel);
+  if (isT) h += alcoholStripHTML();
   h += '<div class="sec"><h2>체중</h2><span class="hint">목표 ' + fmtW(dietGoal().weight) + 'kg</span></div>';
   h += quickWeightHTML(homeSel);
   h += '<div class="sec"><h2>풋살 일정</h2>' +
@@ -5938,7 +6071,7 @@ function todayHomeHTML(){
   }
   h += '<button class="home-link" data-act="tab" data-tab="record">' + ICON.lift + recentTxt +
     '<span class="go">기록</span></button>';
-  h += '<div class="note" style="text-align:center;margin-top:22px;opacity:.7">Fitlog v5.1.3 · 아이폰 홈 화면에 추가해 쓰세요</div>';
+  h += '<div class="note" style="text-align:center;margin-top:22px;opacity:.7">Fitlog v5.2.0 · 아이폰 홈 화면에 추가해 쓰세요</div>';
   return h;
 }
 
@@ -6006,6 +6139,30 @@ function openConditionSheet(){
     '<button class="chip" style="margin-top:8px" data-act="futsal">⚽ 풋살 일정 등록 · 변경</button></div>';
   h += '</div>';
   openSheet(h);
+}
+/* v5.2 · 술 마신 날 기록 시트 — 날짜 기본 오늘, 메모 선택, 취소/기록 */
+function openAlcoholSheet(){
+  var d = todayISO();
+  var h = sheetHead('술 마신 날 기록', '마신 날만 남겨요. 기록하면 금주 카운터가 그날부터 다시 시작합니다');
+  h += '<div class="sheet-body" style="flex:1;min-height:0">';
+  h += '<div class="det-sec" style="margin-top:4px"><h4>날짜</h4>' +
+    '<div class="alc-field"><input type="date" id="alcDate" value="' + d + '" max="' + d + '"></div></div>';
+  h += '<div class="det-sec"><h4>메모 (선택)</h4>' +
+    '<div class="alc-field"><input type="text" id="alcMemo" maxlength="80" autocomplete="off" placeholder="무슨 술, 몇 잔 등"></div></div>';
+  h += '<div class="alc-acts"><button class="alc-cancel" data-act="close-sheet">취소</button>' +
+    '<button class="fut-save alc-save" data-act="alcohol-save">기록</button></div>';
+  h += '</div>';
+  openSheet(h);
+}
+function saveAlcoholFromForm(){
+  var dEl = document.getElementById('alcDate'), mEl = document.getElementById('alcMemo');
+  var date = dEl ? String(dEl.value || '') : todayISO();
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) { toast('날짜를 골라 주세요'); if (dEl) dEl.focus(); return; }
+  if (date > todayISO()) { toast('오늘 이후 날짜는 기록할 수 없어요'); return; }
+  var memo = mEl ? String(mEl.value || '').trim() : '';
+  alcoholAdd(date, memo);
+  save(); render(); closeSheet(); buzz(20);
+  toast('기록했어요 · 금주 ' + alcoholDays() + '일차');
 }
 function futsalMiniHTML(){
   var nx = nextFut(), up = futUpcoming(), lf = lastFut();
@@ -6752,12 +6909,37 @@ function weightTrendHTML(){
       : '최근 14일 기록이 없어 요약만 보여 드려요. 홈의 <b>오늘 체중</b>에서 기록하면 추이가 그려집니다.')) + '</div>';
   return h + '</div>';
 }
+/* v5.2 · 분석 탭 금주 카드 — 현재 금주 일수 · 최장 기록 · 최근 음주 10건 */
+function alcoholCardHTML(){
+  var n = alcoholDays(), best = alcoholLongest(), all = alcoholEvents(), recent = all.slice(-10).reverse();
+  var h = '<div class="card alc-card">';
+  h += '<div class="ib-grid" style="grid-template-columns:1fr 1fr">' +
+    '<div class="ib-cell"><span>현재 금주</span><b>' + n + '<small>일차</small></b><span class="ib-d">' + fmtDate(alcoholData().since) + ' 시작</span></div>' +
+    '<div class="ib-cell"><span>최장 기록</span><b>' + best + '<small>일</small></b><span class="ib-d">' + (recent.length ? '최근 음주 ' + fmtDate(recent[0].date) : '음주 기록 없음') + '</span></div>' +
+  '</div>';
+  h += '<div class="alc-hist"><h5>최근 음주 기록</h5>';
+  if (!recent.length) {
+    h += '<div class="note" style="margin:0">마신 날을 기록하면 여기에 쌓입니다.</div>';
+  } else {
+    recent.forEach(function(e){
+      h += '<div class="alc-row"><span class="d">' + fmtDate(e.date) + '</span>' +
+        '<span class="m">' + (e.memo ? esc(e.memo) : '메모 없음') + '</span>' +
+        '<button class="alc-del" data-act="alcohol-del" data-i="' + all.indexOf(e) + '">삭제</button></div>';
+    });
+  }
+  h += '</div></div>';
+  return h;
+}
 function statsHTML(){
   var h = '';
 
   /* ① 종합 요약 & 운동 × 식단 밸런스 */
   h += '<div class="sec"><h2>종합 요약</h2><span class="hint">이번 주 · ' + fmtDate(agoISO(6)) + '~오늘</span></div>';
   h += summaryCardHTML();
+
+  /* ①-a v5.2 · 금주 카운터 */
+  h += '<div class="sec"><h2>금주</h2><span class="hint">마신 날만 기록</span></div>';
+  h += alcoholCardHTML();
 
   /* ①-b v4.0 · 인바디 (월 1회 체성분) */
   h += '<div class="sec"><h2>인바디</h2><span class="hint">월 1회 체성분</span></div>';
@@ -6812,7 +6994,7 @@ function statsHTML(){
     return '<div class="hist-row"><span class="d">' + fmtDate(s.date) + '</span><span class="n">' + esc(s.kind === 'futsal' ? '풋살' : routineName(s.routine)) + '</span><span class="v">' + (s.kind === 'futsal' ? (s.minutes || 90) + '분' : fmtNum(sessionVolume(s)) + 'kg') + '</span></div>';
   }).join('') : '<div class="note" style="margin:0">기록이 없습니다.</div>') + '</div>';
 
-  h += '<div class="note" style="text-align:center;margin-top:16px;opacity:.8">Fitlog v5.1.3 · 단일 HTML · 기기 저장 + 클라우드 동기화</div>';
+  h += '<div class="note" style="text-align:center;margin-top:16px;opacity:.8">Fitlog v5.2.0 · 단일 HTML · 기기 저장 + 클라우드 동기화</div>';
   return h;
 }
 
@@ -6876,7 +7058,7 @@ function openSettings(){
     '<button class="tool wide" data-act="reset" style="color:var(--fail)">모든 기록 초기화</button>' +
   '</div>' +
     '<div class="note" style="margin-top:8px">내보낸 파일은 다른 기기에서 그대로 불러올 수 있어요. <b>모든 기록 초기화</b>는 되돌릴 수 없습니다.</div></div>';
-  h += '<div class="det-sec"><h4>정보</h4><div class="note">Fitlog v5.1.3 · 종목 ' + allExList().length + '개(내 종목 ' + customExList().length + ') · 식단 ' + (S.dietLogs || []).length + '건 · 기록은 이 기기에 저장되고 로그인 시 클라우드에 백업</div></div>';
+  h += '<div class="det-sec"><h4>정보</h4><div class="note">Fitlog v5.2.0 · 종목 ' + allExList().length + '개(내 종목 ' + customExList().length + ') · 식단 ' + (S.dietLogs || []).length + '건 · 기록은 이 기기에 저장되고 로그인 시 클라우드에 백업</div></div>';
   h += '</div>';
   openSheet(h);
 }
@@ -7786,6 +7968,7 @@ function cloudMerge(base, other, keepOtherActive){
     return String(a.date || '') < String(b.date || '') ? -1 : (String(a.date || '') > String(b.date || '') ? 1 : 0);
   });
   out.creatine = cloudUniq((out.creatine || []).concat(o.creatine || [])).sort();
+  out.alcohol = cloudAlcohol(out.alcohol, o.alcohol);
   out.weights = cloudWeights(out.weights, o.weights);
   out.customExercises = cloudUnion(out.customExercises, o.customExercises, function(a, b){ return String(a.id) < String(b.id) ? -1 : 1; });
   out.inbodyLogs = cloudUnion(out.inbodyLogs, o.inbodyLogs, function(a, b){
@@ -7859,6 +8042,26 @@ function cloudUniq(list){
   var seen = {}, out = [];
   (list || []).forEach(function(v){ if (seen[v]) return; seen[v] = 1; out.push(v); });
   return out;
+}
+/* v5.2 · 금주 기록은 날짜로 합집합 — base(더 최신 상태)의 since를 쓰고,
+   합친 events에 더 늦은 날짜가 있으면 그날로 맞춘다 */
+function cloudAlcohol(a, b){
+  var A = a && typeof a === 'object' ? a : {};
+  var B = b && typeof b === 'object' ? b : {};
+  var map = {};
+  [A.events, B.events].forEach(function(list){
+    (Array.isArray(list) ? list : []).forEach(function(e){
+      if (!e || !/^\d{4}-\d{2}-\d{2}$/.test(String(e.date || ''))) return;
+      var d = String(e.date), memo = String(e.memo || '').slice(0, 80);
+      if (!map[d]) map[d] = { date: d, memo: memo };
+      else if (!map[d].memo && memo) map[d].memo = memo;
+    });
+  });
+  var events = Object.keys(map).sort().map(function(k){ return map[k]; });
+  var since = /^\d{4}-\d{2}-\d{2}$/.test(String(A.since || '')) ? String(A.since)
+    : (/^\d{4}-\d{2}-\d{2}$/.test(String(B.since || '')) ? String(B.since) : ALCOHOL_START);
+  if (events.length && events[events.length - 1].date > since) since = events[events.length - 1].date;
+  return { since: since, events: events };
 }
 function cloudWeights(a, b){
   var map = {};
@@ -8211,6 +8414,24 @@ function onAction(el){
       renderKeep();
       toast(v ? '크레아틴 5g 체크 완료' : '크레아틴 체크를 풀었어요');
       break;
+
+    case 'alcohol':
+      openAlcoholSheet();
+      break;
+
+    case 'alcohol-save':
+      saveAlcoholFromForm();
+      break;
+
+    case 'alcohol-del': (function(){
+      var i = +el.getAttribute('data-i');
+      var ev = alcoholEvents()[i];
+      if (!ev) return;
+      if (!confirm(fmtDate(ev.date) + ' 음주 기록을 지울까요?')) return;
+      alcoholDelete(i);
+      save(); renderKeep(); buzz(15);
+      toast('음주 기록을 지웠어요 · 금주 ' + alcoholDays() + '일차');
+    })(); break;
 
     case 'inbody':
       openInbodySheet();
