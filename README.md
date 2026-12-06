@@ -1,10 +1,26 @@
-# Fitlog — 운동 기록 웹앱 (v5.1.0)
+# Fitlog — 운동 기록 웹앱 (v5.1.2)
 
 성원 님 개인용 운동 기록 앱 **Fitlog**입니다. 빌드도 서버도 필요 없이 **`index.html` + `assets/*.png`** 만으로 동작합니다.
 (순수 HTML + CSS + Vanilla JS · `localStorage` 저장 · 종목 그림은 3D 일러스트 PNG · 앱 아이콘은 흰 바탕 + 검정 통통한 F 심볼)
 
 - 파일: `work/weight-log-prototype/` · `work/lift-log-repo/` (동일 — `index.html` + `manifest.webmanifest` + `assets/` 58장 = 종목 45 + 부위 5 + 앱 아이콘·로고 8(앱 아이콘 512·180·192·1024·maskable · 파비콘 · 헤더 마크 · 예전 워드마크))
 - 배포: https://ink9636-collab.github.io/lift-log/
+
+---
+
+## 0-13. v5.1.2 — 덤벨 종목 '한쪽 무게 (×2)' 보완·표기 통일 (2026-12-06)
+
+성원 님이 12/6 가슴 운동 중에 남긴 제보입니다. "인클라인 덤벨 프레스 할 때는 덤벨 두 개 합친 무게로 입력했는데, 앱은 한쪽 무게에 ×2 하는 걸로 되어 있더라" — 즉 `perSide`(한쪽 무게 ×2) 표시가 빠진 덤벨 종목이 있어 같은 무게를 넣어도 볼륨이 절반으로 잡혔습니다. 같은 날 표기 문구도 `한쪽 무게 (×2)`로 통일해 달라고 했습니다.
+
+| 항목 | 내용 |
+|---|---|
+| 종목 정의 보완 (v5.1.1) | `EX` 45종목 전수 확인. 양손 덤벨 종목인데 `perSide`가 없던 **5종목**에 `perSide:true` 추가 — `incline-db`(인클라인 덤벨 프레스), `lateral-raise`(사이드 레터럴 레이즈), `rear-delt`(리어 델트 플라이), `db-curl`(덤벨 컬), `hammer-curl`(해머 컬). 새 엔트리는 `makeEntry`에서 `EX.perSide`를 그대로 물려받으므로 이후 기록은 처음부터 한쪽 무게 기준. 바벨·머신·케이블 양손·맨몸 종목(28종목)은 기존처럼 `perSide` 없음 |
+| 표기 통일 (v5.1.2) | 세트 옵션 토글 `한 쪽 횟수` → **`한쪽 무게 (×2)`**, 세트 표 머리글은 `perSide`와 무관하게 **`횟수`**, 세트 편집 시트 안내 `한 쪽 횟수 기준` → `한쪽 무게 (×2) 기준`, 종목 상세 태그 `한 쪽 횟수` → `한쪽 무게 (×2)`, 내 종목 추가 칩 `한 쪽씩 기록` → `한쪽 무게 (×2)`(아래 설명 문구도 함께) |
+| 계산 | 그대로. `perSide`면 세트 볼륨 = 무게 × 횟수 × 2, `lbs`는 kg 환산. 무게 숫자는 건드리지 않음 |
+| 버전 | `Fitlog v5.1.2`, 서비스워커 캐시 `fitlog-v5.1.2`, 자산 쿼리 `?v=56` |
+
+검증(Playwright 390×844 · `https://ink9636-collab.github.io/lift-log/?v=56`): 콘솔 에러 0건 · 4xx/5xx 0건. `EX_BY_ID`에서 5종목 모두 `perSide:true`, `makeEntry('incline-db')` → `perSide:true`, 세트 화면 토글 `한쪽 무게 (×2)` 켜짐·머리글 `세트 / 무게 (kg) / 횟수 / 완료`, 카드 볼륨 미리보기 `20kg×10×3세트 = 1,200kg`(2배 반영), 종목 상세 태그(`hammer-curl`) `한쪽 무게 (×2)`, 세트 편집 시트 안내 `한쪽 무게 (×2) 기준`, 내 종목 시트 칩 `한쪽 무게 (×2)`. 화면 캡처 `downloads/fitlog-v512-home.png` · `fitlog-v512-sheet-incline-db.png` · `fitlog-v512-detail-hammer.png` · `fitlog-v512-custom-sheet.png` · `fitlog-v512-editor-dbcurl.png`.
+같은 날 Firestore 과거 기록 3건(`2026-11-30 lateral-raise` · `2026-12-03 incline-db` · `2026-12-04 hammer-curl`)의 `opts.perSide`를 `true`로 맞췄습니다(무게 숫자 그대로, 진행 중인 세션은 손대지 않음).
 
 ---
 
