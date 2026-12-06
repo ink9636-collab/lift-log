@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Fitlog v5.1.1 · 운동 기록</title>
+<title>Fitlog v5.1.2 · 운동 기록</title>
 <meta name="description" content="성원 님 개인용 운동 기록 앱 Fitlog — 웨이트·풋살 기록 · 세트 유형 · 휴식 타이머 · 종목 도감 · 주간 분석">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
@@ -12,17 +12,17 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <!-- PWA / 홈 화면 추가용 -->
-<link rel="manifest" href="./manifest.webmanifest?v=55">
+<link rel="manifest" href="./manifest.webmanifest?v=56">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Fitlog">
 <meta name="application-name" content="Fitlog">
-<link rel="apple-touch-icon" sizes="180x180" href="./assets/app-icon-180.png?v=55">
-<link rel="apple-touch-icon" sizes="512x512" href="./assets/app-icon.png?v=55">
-<link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png?v=55">
-<link rel="icon" type="image/png" sizes="512x512" href="./assets/fitlog-logo.png?v=55">
-<link rel="shortcut icon" href="./assets/fitlog-logo.png?v=55">
+<link rel="apple-touch-icon" sizes="180x180" href="./assets/app-icon-180.png?v=56">
+<link rel="apple-touch-icon" sizes="512x512" href="./assets/app-icon.png?v=56">
+<link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png?v=56">
+<link rel="icon" type="image/png" sizes="512x512" href="./assets/fitlog-logo.png?v=56">
+<link rel="shortcut icon" href="./assets/fitlog-logo.png?v=56">
 <style>
 /* ── tokens · light (기본) ─────────────────────────────── */
 :root{
@@ -2513,7 +2513,7 @@ html[data-theme="dark"] .wo-chip.dark{ color:#060714; }
 </defs></svg>
 <div class="app" id="app">
   <header class="topbar" id="topbar">
-    <img class="logo" src="./assets/fitlog-mark.png?v=55" alt="Fitlog">
+    <img class="logo" src="./assets/fitlog-mark.png?v=56" alt="Fitlog">
     <div class="brand">
       <p class="hd-date" id="hdrSub">운동 기록</p>
     </div>
@@ -4755,7 +4755,7 @@ function normalHeaderHTML(){
     ? '<div class="hdr-badge live"><span class="pulse"></span><span id="hdrTimer">' + fmtClock(sessionElapsed(S.active)) + '</span></div>'
     : '<div class="hdr-badge">이번 주 ' + weeklyFreq() + '회</div>';
   var sub = live ? (routineName(S.active.routine) + ' 진행 중') : fmtDateLong(todayISO());
-  return '<img class="logo" src="./assets/fitlog-mark.png?v=55" alt="Fitlog">' +
+  return '<img class="logo" src="./assets/fitlog-mark.png?v=56" alt="Fitlog">' +
     '<div class="brand"><p class="hd-name">Fitlog</p></div>' +
     badge +
     '<button class="ico-btn" data-act="settings" aria-label="설정">' +
@@ -5670,7 +5670,7 @@ function exFig(ex){
   var fb = ex.svg || muscleMap(ex.part);
   var art = exArtName(ex);
   return '<span class="exfig' + (art.indexOf('part-') === 0 ? ' art' : '') + '">' +
-    '<img class="eximg" src="./assets/' + art + '.png?v=55" alt="' + esc(ex.name) + '" loading="lazy" decoding="async" onerror="this.parentNode.classList.add(\'nofig\');this.remove()">' +
+    '<img class="eximg" src="./assets/' + art + '.png?v=56" alt="' + esc(ex.name) + '" loading="lazy" decoding="async" onerror="this.parentNode.classList.add(\'nofig\');this.remove()">' +
     fb + '</span>';
 }
 
@@ -5864,7 +5864,7 @@ function dayWorkoutListHTML(date){
     var isF = s.kind === 'futsal';
     var part = isF ? null : s.routine;
     var thumb = (!isF && part && PART_IMG[part])
-      ? '<img src="./assets/' + PART_IMG[part] + '.png?v=55" alt="" decoding="async">'
+      ? '<img src="./assets/' + PART_IMG[part] + '.png?v=56" alt="" decoding="async">'
       : '<span class="ball-ic">⚽</span>';
     var title = isF ? '풋살' : routineName(s.routine);
     var meta = isF
@@ -5913,7 +5913,7 @@ function todayHomeHTML(){
   }
   h += '<button class="home-link" data-act="tab" data-tab="record">' + ICON.lift + recentTxt +
     '<span class="go">기록</span></button>';
-  h += '<div class="note" style="text-align:center;margin-top:22px;opacity:.7">Fitlog v5.1.1 · 아이폰 홈 화면에 추가해 쓰세요</div>';
+  h += '<div class="note" style="text-align:center;margin-top:22px;opacity:.7">Fitlog v5.1.2 · 아이폰 홈 화면에 추가해 쓰세요</div>';
   return h;
 }
 
@@ -6141,7 +6141,7 @@ function workoutHTML(){
 
   h += '<div class="memo-row"><span class="memo-k">메모</span><input type="text" id="memoInput" data-memo="1" placeholder="기구 세팅 · 컨디션" value="' + esc(en.memo) + '"></div>';
   h += '<div class="opt-row">' +
-      '<button class="opt ' + (en.opts.perSide ? 'on' : '') + '" data-act="opt" data-v="perSide">한 쪽 횟수</button>' +
+      '<button class="opt ' + (en.opts.perSide ? 'on' : '') + '" data-act="opt" data-v="perSide">한쪽 무게 (×2)</button>' +
       '<button class="opt ' + (en.opts.platesOnly ? 'on' : '') + '" data-act="opt" data-v="platesOnly">원판 무게만</button>' +
       '<div class="unit-seg"><button class="' + (en.unit === 'kg' ? 'on' : '') + '" data-act="unit" data-v="kg">kg</button>' +
         '<button class="' + (en.unit === 'lbs' ? 'on' : '') + '" data-act="unit" data-v="lbs">lbs</button></div>' +
@@ -6150,7 +6150,7 @@ function workoutHTML(){
   h += '<div class="wo-sub" style="margin:10px 2px 0">' + prevTxt + '</div>';
 
   h += '<div class="sl">';
-  h += '<div class="sl-head"><span>세트</span><span>무게 (' + unitName(en.unit) + ')</span><span>' + (en.opts.perSide ? '횟수(한쪽)' : '횟수') + '</span><span>완료</span></div>';
+  h += '<div class="sl-head"><span>세트</span><span>무게 (' + unitName(en.unit) + ')</span><span>횟수</span><span>완료</span></div>';
   en.sets.forEach(function(s, i){ h += setRowHTML(en, i, si); if (i === si) h += quickStepHTML(en, steps); });
   h += '</div>';
   h += '<div class="note" style="text-align:center;margin-top:11px">완료한 세트도 <b>무게·횟수를 눌러</b> 고칠 수 있고, <b>✓를 다시 누르면</b> 완료가 풀려요</div>';
@@ -6787,7 +6787,7 @@ function statsHTML(){
     return '<div class="hist-row"><span class="d">' + fmtDate(s.date) + '</span><span class="n">' + esc(s.kind === 'futsal' ? '풋살' : routineName(s.routine)) + '</span><span class="v">' + (s.kind === 'futsal' ? (s.minutes || 90) + '분' : fmtNum(sessionVolume(s)) + 'kg') + '</span></div>';
   }).join('') : '<div class="note" style="margin:0">기록이 없습니다.</div>') + '</div>';
 
-  h += '<div class="note" style="text-align:center;margin-top:16px;opacity:.8">Fitlog v5.1.1 · 단일 HTML · 기기 저장 + 클라우드 동기화</div>';
+  h += '<div class="note" style="text-align:center;margin-top:16px;opacity:.8">Fitlog v5.1.2 · 단일 HTML · 기기 저장 + 클라우드 동기화</div>';
   return h;
 }
 
@@ -6851,7 +6851,7 @@ function openSettings(){
     '<button class="tool wide" data-act="reset" style="color:var(--fail)">모든 기록 초기화</button>' +
   '</div>' +
     '<div class="note" style="margin-top:8px">내보낸 파일은 다른 기기에서 그대로 불러올 수 있어요. <b>모든 기록 초기화</b>는 되돌릴 수 없습니다.</div></div>';
-  h += '<div class="det-sec"><h4>정보</h4><div class="note">Fitlog v5.1.1 · 종목 ' + allExList().length + '개(내 종목 ' + customExList().length + ') · 식단 ' + (S.dietLogs || []).length + '건 · 기록은 이 기기에 저장되고 로그인 시 클라우드에 백업</div></div>';
+  h += '<div class="det-sec"><h4>정보</h4><div class="note">Fitlog v5.1.2 · 종목 ' + allExList().length + '개(내 종목 ' + customExList().length + ') · 식단 ' + (S.dietLogs || []).length + '건 · 기록은 이 기기에 저장되고 로그인 시 클라우드에 백업</div></div>';
   h += '</div>';
   openSheet(h);
 }
@@ -6906,7 +6906,7 @@ function edNote(en, s){
   var p = [];
   if (s.done) p.push('이미 완료한 세트 · 고친 값은 바로 저장돼요');
   if (en.unit === 'lbs') p.push('≈ ' + (Math.round(kgOf(s.kg, 'lbs') * 10) / 10) + 'kg');
-  if (en.opts.perSide) p.push('한 쪽 횟수 기준');
+  if (en.opts.perSide) p.push('한쪽 무게 (×2) 기준');
   if (en.opts.platesOnly) p.push('원판 무게만');
   if (!p.length) p.push('숫자를 눌러 무게/횟수를 바꿔요');
   return p.join(' · ');
@@ -7017,7 +7017,7 @@ function openDetail(id){
   h += '<div class="sheet-body" style="flex:1;min-height:0">';
   h += '<div class="det-pic">' + exFig(ex) + '</div>';
   h += '<div class="det-meta"><span class="tag">' + ex.short + '</span><span class="tag">휴식 ' + fmtRest(ex.rest) + '</span>' +
-    (ex.perSide ? '<span class="tag">한 쪽 횟수</span>' : '') + (ex.platesOnly ? '<span class="tag">원판 무게만</span>' : '') +
+    (ex.perSide ? '<span class="tag">한쪽 무게 (×2)</span>' : '') + (ex.platesOnly ? '<span class="tag">원판 무게만</span>' : '') +
     (ex.bw ? '<span class="tag">맨몸</span>' : '') + '<span class="tag">' + unitName(unit) + '</span></div>';
   h += '<div class="det-sec"><h4>자세 포인트</h4><p>1. ' + esc((ex.cues && ex.cues[0]) || '') + '</p>' + ((ex.cues && ex.cues[1]) ? '<p>2. ' + esc(ex.cues[1]) + '</p>' : '') + '</div>';
   h += '<div class="det-sec"><h4>기구 세팅 메모</h4><input class="setup-input" value="' + esc(setup || '') + '" data-setup="' + ex.id + '" placeholder="시트 높이 · 핀 위치 등"></div>';
@@ -7050,10 +7050,10 @@ function openCustomSheet(){
       return '<button class="' + (d.unit === u[0] ? 'on' : '') + '" data-act="cus-unit" data-v="' + u[0] + '">' + u[1] + '</button>';
     }).join('') + '</div>';
   h += '<label>기록 방식</label><div class="cus-opt">' +
-    '<button class="chip ' + (d.perSide ? 'on' : '') + '" data-act="cus-opt" data-v="perSide">한 쪽씩 기록</button>' +
+    '<button class="chip ' + (d.perSide ? 'on' : '') + '" data-act="cus-opt" data-v="perSide">한쪽 무게 (×2)</button>' +
     '<button class="chip ' + (d.platesOnly ? 'on' : '') + '" data-act="cus-opt" data-v="platesOnly">원판 무게만</button>' +
   '</div>';
-  h += '<div class="note">한 쪽씩 = 덤벨·원암처럼 한쪽 무게만 적고 총 볼륨은 2배로 계산 · 원판 무게만 = 바 무게를 빼고 원판만 적기</div>';
+  h += '<div class="note">한쪽 무게 (×2) = 덤벨·원암처럼 한쪽 무게만 적고 총 볼륨은 2배로 계산 · 원판 무게만 = 바 무게를 빼고 원판만 적기</div>';
   h += '</div>';
   h += '<button class="fut-save" style="margin-top:16px" data-act="custom-save">종목 추가</button>';
   h += '<div class="note" style="text-align:center">추가한 종목은 <b>S.customExercises</b>에 저장되고 Google 로그인 시 클라우드에도 같이 동기화돼요.</div>';
