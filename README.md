@@ -1,10 +1,30 @@
-# Fitlog — 운동 기록 웹앱 (v5.2.0)
+# Fitlog — 운동 기록 웹앱 (v5.2.1)
 
 성원 님 개인용 운동 기록 앱 **Fitlog**입니다. 빌드도 서버도 필요 없이 **`index.html` + `assets/*.png`** 만으로 동작합니다.
 (순수 HTML + CSS + Vanilla JS · `localStorage` 저장 · 종목 그림은 3D 일러스트 PNG · 앱 아이콘은 흰 바탕 + 검정 통통한 F 심볼)
 
-- 파일: `work/weight-log-prototype/` · `work/lift-log-repo/` (동일 — `index.html` + `manifest.webmanifest` + `assets/` 58장 = 종목 45 + 부위 5 + 앱 아이콘·로고 8(앱 아이콘 512·180·192·1024·maskable · 파비콘 · 헤더 마크 · 예전 워드마크))
+- 파일: `work/lift-log-repo/` (작업 기준) — `index.html` + `manifest.webmanifest` + `assets/` 59장 = 종목 46 + 부위 5 + 앱 아이콘·로고 8(앱 아이콘 512·180·192·1024·maskable · 파비콘 · 헤더 마크 · 예전 워드마크)
 - 배포: https://ink9636-collab.github.io/lift-log/
+
+---
+
+## 0-15. v5.2.1 — 등 '인클라인 로우 머신' 추가 (2026-12-07)
+
+성원 님이 12/7 저녁 등 운동을 하며 `"인클라인 덤벨로우가 아니라 인클라인 로우 머신인데 종목이 없어요"`, `"네 바꿔주시고 원판무게에요"`라고 했습니다. 등에 **인클라인 로우 머신**(체스트 서포트 T바 로우 머신)을 넣고, 같은 날 기록도 새 종목으로 바꿨습니다.
+
+| 항목 | 내용 |
+|---|---|
+| 종목 | `incline-row-machine` · 이름 **인클라인 로우 머신** · `part:'back'` · `short:'상부 등'` · `muscle:'상부 등 · 광배 · 이두'` · `rest:120` · `platesOnly:true` · `perSide` 없음 |
+| 입력 기준 | 원판 무게만 입력(`원판 무게만` 태그, 바·기구 무게 제외), 한쪽×2 아님 → 볼륨은 적은 무게 × 횟수 그대로. 티바 로우·스미스와 같은 기준 |
+| 세팅 메모 | `시트 2~3단 · 원판 무게만 · 체스트 서포트`, 자세 포인트 2줄(가슴을 패드에 붙이고 핸들을 배 옆으로 당기기 / 정점에서 견갑 모으고 1초) |
+| 일러스트 | `assets/incline-row-machine.png` — 기존 등 일러스트와 같은 톤(회색 3D 마네킹 · 검정 반바지 · 등 초록 하이라이트 · 순백 배경 · 원판 로딩 머신). 360×270 · 256색 PNG · 41KB |
+| 버전 | `Fitlog v5.2.1`, 서비스워커 캐시 `fitlog-v5.2.1`, 자산 쿼리 `?v=59` |
+| 당일 기록 교체 | Firestore `data.sessions` 의 12/7 등 세션 `smxd9b2rcnux` 네 번째 항목을 `incline-db-row` → `incline-row-machine`, `opts {perSide:false, platesOnly:true}` 로 교체. 세트(5×12 @120kg)·단위·메모·나머지 3종목은 그대로 |
+| 볼륨 | 그 항목이 한쪽×2로 잡혀 14,400kg 이던 것이 7,200kg 으로 바로잡혀, 세션 총 볼륨 **26,650.6kg → 19,450.6kg** (나머지 종목 2,290.6 + 8,520 + 1,440) |
+
+검증(Playwright · `https://ink9636-collab.github.io/lift-log/?v=59`, 21:51 KST): 타이틀·푸터 `Fitlog v5.2.1`, `EX` 46종목·등 13종목에 인클라인 로우 머신 포함, `?v=59` 로 `assets/incline-row-machine.png` 200(360×270), 등 종목 고르기 시트에 `인클라인 로우 머신 · 상부 등` 행, 세트 화면에서 `원판 무게만` 켜짐·`한쪽 무게 (×2)` 꺼짐·kg, 종목 상세 태그 `상부 등 · 휴식 2:00 · 원판 무게만 · kg`, 도감 47종목(내 종목 1 포함). 화면 캡처 `downloads/fitlog-v521-detail.png`.
+
+Firestore 패치는 `currentDocument.updateTime` 선조건 + `updateMask: data.sessions, updatedAt` 로 했고, 백업 `work/fitlog-state-backup-1207-incline-row.json`, 반영 스크립트 `work/fitlog_1207_incline_row.py`. PATCH 후 재조회에서 바뀐 data 필드는 `sessions` 하나뿐(19개 그대로)이고, `python3 work/read_fitlog.py --date 2026-12-07` 로 `4종목 20세트 · 볼륨 19,450.6kg`·`인클라인 로우 머신 120kg` 확인.
 
 ---
 
