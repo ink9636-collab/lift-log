@@ -1,4 +1,4 @@
-# Fitlog — 운동 기록 웹앱 (v5.2.1)
+# Fitlog — 운동 기록 웹앱 (v5.2.2)
 
 성원 님 개인용 운동 기록 앱 **Fitlog**입니다. 빌드도 서버도 필요 없이 **`index.html` + `assets/*.png`** 만으로 동작합니다.
 (순수 HTML + CSS + Vanilla JS · `localStorage` 저장 · 종목 그림은 3D 일러스트 PNG · 앱 아이콘은 흰 바탕 + 검정 통통한 F 심볼)
